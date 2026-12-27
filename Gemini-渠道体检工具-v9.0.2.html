@@ -1039,6 +1039,22 @@
     .spinner.dark { border-color: rgba(91, 92, 230, 0.25); border-top-color: var(--primary); }
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    /* 顶部免责声明横幅 */
+    .disclaimer-banner {
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+      border: 1px solid #c7d2fe;
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #334155;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+    .disclaimer-banner-icon { font-size: 15px; line-height: 1.35; flex-shrink: 0; }
+    .disclaimer-banner b { color: #312e81; }
+
     footer { text-align: center; font-size: 11px; color: var(--text-muted); padding: 8px 0 20px; }
   </style>
 </head>
@@ -1075,6 +1091,14 @@
         <p id="fatalErrorDesc" class="error-desc"></p>
       </div>
       <button id="dismissFatalBtn" type="button" class="fatal-close">✕ 关闭</button>
+    </section>
+
+    <!-- 免责声明 -->
+    <section class="disclaimer-banner" aria-label="免责声明">
+      <span class="disclaimer-banner-icon" aria-hidden="true">📌</span>
+      <div>
+        <b>免责声明：</b>本项目由 <b>yi 与 Gemini 宝宝</b>一起完成，纯前端本地浏览器直连运行，不收集或上传任何 API Key 与测试数据。受黑盒探测边界与上游策略动态变化影响，<b>所有检测结果仅供参考</b>，不构成对任何第三方渠道或服务商的绝对定性依据。
+      </div>
     </section>
 
     <!-- 1. 配置与模型拉取 -->
@@ -1872,7 +1896,7 @@
     </details>
 
     <footer>
-      Gemini 渠道体检工具 v9.0.2 · 作者：yi &amp; gemini宝宝 · 23 项全栈探针 · Gemini 4 元素 DNA 旗舰版 · 纯前端零依赖本地运行 · API Key 与节点域名已自动脱敏
+      Gemini 渠道体检工具 v9.0.2 · 本项目由 yi 与 Gemini 宝宝一起完成 · 检测结果仅供参考 · 纯前端零依赖本地运行 · API Key 与节点域名已自动脱敏
     </footer>
   </main>
 
