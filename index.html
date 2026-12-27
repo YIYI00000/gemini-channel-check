@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- Gemini 渠道体检工具 v9.0.2 (跨探针反证降级 / 块间时序流式 / 报错顺序校准 / 超时重试 / 结构化导出) -->
+<!-- Gemini 渠道体检工具 v9.1.0 (27 项全栈探针：新增分词器物理指纹 / 视觉 Token 标尺 / 隐式缓存阶梯 / CacheTracer 跨站供应链追踪) -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Gemini 渠道体检工具 v9.0.2</title>
+  <title>Gemini 渠道体检工具 v9.1.0</title>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -1075,10 +1075,10 @@
         </div>
         <div style="min-width:0">
           <h1 class="brand-title">Gemini 渠道体检工具</h1>
-          <p class="brand-sub">23 项全栈防伪 · Gemini 4 元素 DNA 矩阵 / 强抓思维链 / 反反探针 / 2026.12 旗舰版</p>
+          <p class="brand-sub">27 项物理级防伪 · 分词器/视觉标尺/隐式缓存/CacheTracer 供应链 + Gemini 4 元素 DNA</p>
         </div>
       </div>
-      <span class="ver-pill">v9.0.2</span>
+      <span class="ver-pill">v9.1.0</span>
     </div>
   </header>
 
@@ -1156,7 +1156,7 @@
     <!-- 2. 探针开关区 & 操作按钮 -->
     <section class="card">
       <div class="card-title">
-        <span>高级探针开关（共 23 项全栈探针 · v9.0.2 · 均可随时开关）</span>
+        <span>高级探针开关（共 27 项全栈探针 · v9.1.0 · 均可随时开关）</span>
         <span class="badge badge-cyan">遇 500/429 自动退避重试 2 次</span>
       </div>
 
@@ -1198,6 +1198,38 @@
           <div>
             <span class="switch-title" style="color:#065f46;">⚛️ 开启「Gemini 4 元素 DNA 矩阵」探针（探针 23 · v9.0.0 核心大招 · 专打同族掉包）</span>
             <span class="switch-desc" style="color:#047857;">利用 Google 官方 2026-12 物理边界（<code>minimal × xhigh</code> 思考档位真值表 + <code>n=2</code> 禁多候选校验）：Carbon/Argon 仅 3 档（拒 minimal 与 xhigh）、Neon/Hydrogen 4 档（含 xhigh 拒 minimal）、Helium 5 档（全支持）、3.5-Flash-Lite 含 minimal 拒 xhigh，极低消耗精准拆穿「拿低价元素冒充高价 Carbon/Neon」！</span>
+          </div>
+        </label>
+
+        <label class="switch-card" style="background:#eff6ff; border-color:#93c5fd;">
+          <input type="checkbox" id="swTokFp" checked />
+          <div>
+            <span class="switch-title" style="color:#1e3a8a;">🧬 开启「多维分词器物理指纹」探针（探针 24 · v9.1.0 物理层 · 极低消耗推荐常开）</span>
+            <span class="switch-desc" style="color:#1d4ed8;">发 300 位纯数字、120 空格缩进与混合汉字 3 组正交微探针，以 <code>Δprompt_tokens</code> 差分抵消隐形底噪：Gemini SentencePiece 单数字切分（~300 Tok），OpenAI <code>o200k_base</code> 3 位合并（~100 Tok，差 3 倍），并揪出 <code>chars/4</code> 假账单估算器！</span>
+          </div>
+        </label>
+
+        <label class="switch-card" style="background:#f0fdfa; border-color:#5eead4;">
+          <input type="checkbox" id="swVisionScale" checked />
+          <div>
+            <span class="switch-title" style="color:#134e4a;">👁️ 开启「视觉 Token 物理标尺」探针（探针 25 · v9.1.0 物理层 · 切开跨族与 2.x/4 代际）</span>
+            <span class="switch-desc" style="color:#0f766e;">Canvas 现画 200×200 小图 vs 1000×1000 大图测 <code>Δprompt_tokens</code> 标尺曲线：Gemini 3/4 固定档位（默认 ~1120≈1120）、Gemini 2.x 切片（258→516/1032）、OpenAI Tile（255→765）、Claude 面积公式（53→1333），改提示词和洗报错均无法伪造！</span>
+          </div>
+        </label>
+
+        <label class="switch-card" style="background:#fffbeb; border-color:#fcd34d;">
+          <input type="checkbox" id="swCacheStep" />
+          <div>
+            <span class="switch-title" style="color:#92400e;">⚡ 开启「隐式缓存阶梯 &amp; 吃回扣审计」探针（探针 26 · v9.1.0 · 默认关闭，约 14K 输入）</span>
+            <span class="switch-desc" style="color:#b45309;">实测 2.6K 与 4.7K 两档随机盐前缀连发，核验官方 Gemini 4 的 4096 隐式缓存激活门槛（2.5 Flash 为 1K / Pro 为 2K / OpenAI 为 1K），同时抓出「上游缓存加速但网关不返 <code>cached_tokens</code> 吃回扣」行为！</span>
+          </div>
+        </label>
+
+        <label class="switch-card" style="background:#fff1f2; border-color:#fda4af;">
+          <input type="checkbox" id="swCacheTracer" />
+          <div>
+            <span class="switch-title" style="color:#881337;">🕵️ 开启「CacheTracer 跨中转套娃供应链追踪」（探针 27 · v9.1.0 · 基于 arXiv:2608.20732）</span>
+            <span class="switch-desc" style="color:#9f1239;">复用下方「参照基准」配置（填另一个中转站 B）：先往待测站 A 灌入 4.6K 全新 UUID 前缀，立刻去探站 B 是否首次即命中缓存！一旦跨站命中即数学实锤两站底层共用同一上游号池/供应链（默认关闭）。</span>
           </div>
         </label>
 
@@ -1387,7 +1419,7 @@
           <button id="copyReportTopBtn" type="button" class="btn btn-outline">📋 复制纯文本报告</button>
         </div>
         <div class="poster-preview-wrap">
-          <img id="posterImg" class="poster-img" alt="Gemini 渠道全栈体检报告单 v9.0.2 高清长图" />
+          <img id="posterImg" class="poster-img" alt="Gemini 渠道全栈体检报告单 v9.1.0 高清长图" />
         </div>
       </div>
 
@@ -1431,7 +1463,7 @@
       <!-- 18 项全栈探针明细卡片 -->
       <div class="card">
         <div class="card-title">
-          <span>23 项全栈探针明细（v9.0.2）</span>
+          <span>27 项全栈探针明细（v9.1.0）</span>
           <span class="badge badge-neutral">支持单项 ↻ 重测</span>
         </div>
         <div class="diag-list">
@@ -1729,6 +1761,54 @@
             <div id="detailG4Dna" class="diag-detail mono hidden"></div>
           </div>
 
+          <!-- 24. 🧬 多维分词器物理指纹探针 (v9.1.0 新增) -->
+          <div class="diag-row">
+            <div class="diag-head">
+              <span class="diag-label">24. 🧬 多维分词器物理指纹（300位数字 × 120空格 × 汉字差分向量）</span>
+              <div class="diag-right">
+                <span id="badgeTokFp" class="badge badge-neutral">未执行</span>
+                <button type="button" class="btn-mini-retry" data-retry="tokFp">↻ 重测</button>
+              </div>
+            </div>
+            <div id="detailTokFp" class="diag-detail mono hidden"></div>
+          </div>
+
+          <!-- 25. 👁️ 视觉 Token 物理标尺探针 (v9.1.0 新增) -->
+          <div class="diag-row">
+            <div class="diag-head">
+              <span class="diag-label">25. 👁️ 视觉 Token 物理标尺（200×200 vs 1000×1000 计费曲线）</span>
+              <div class="diag-right">
+                <span id="badgeVisionScale" class="badge badge-neutral">未执行</span>
+                <button type="button" class="btn-mini-retry" data-retry="visionScale">↻ 重测</button>
+              </div>
+            </div>
+            <div id="detailVisionScale" class="diag-detail mono hidden"></div>
+          </div>
+
+          <!-- 26. ⚡ 隐式缓存阶梯 & 吃回扣审计探针 (v9.1.0 新增) -->
+          <div class="diag-row">
+            <div class="diag-head">
+              <span class="diag-label">26. ⚡ 隐式缓存阶梯 &amp; 吃回扣审计（2.6K vs 4.7K 激活门槛）</span>
+              <div class="diag-right">
+                <span id="badgeCacheStep" class="badge badge-neutral">默认关闭</span>
+                <button type="button" class="btn-mini-retry" data-retry="cacheStep">↻ 重测</button>
+              </div>
+            </div>
+            <div id="detailCacheStep" class="diag-detail mono hidden"></div>
+          </div>
+
+          <!-- 27. 🕵️ CacheTracer 跨中转套娃供应链追踪探针 (v9.1.0 新增) -->
+          <div class="diag-row">
+            <div class="diag-head">
+              <span class="diag-label">27. 🕵️ CacheTracer 跨中转套娃供应链追踪（站 A 灌缓存 → 站 B 首探验证）</span>
+              <div class="diag-right">
+                <span id="badgeCacheTracer" class="badge badge-neutral">默认关闭</span>
+                <button type="button" class="btn-mini-retry" data-retry="cacheTracer">↻ 重测</button>
+              </div>
+            </div>
+            <div id="detailCacheTracer" class="diag-detail mono hidden"></div>
+          </div>
+
         </div>
       </div>
 
@@ -1885,6 +1965,7 @@
           <li><b>思考模型 max_tokens 共用额度</b>：Gemini 3/4 思考 Token 计入 <code>max_tokens</code>，探针 7/9/11/15/18 已提高上限并补齐思考耗尽空回保护。</li>
           <li><b>v8.1.0 误报修复与防伪升级</b>：① 修复探针 5 否定句（「并未绑定于…GitHub Copilot」）误判 Copilot 一票定锤；② 探针 10 升级五保险新增 <code>temperature=1.5</code> 物理边界（穿透脱敏网关识别 Claude 1.0 上限）并补齐英文 <code>Upstream request failed</code> 脱敏识别；③ 探针 13 新增倒序拼写双绕过、短隐藏提示词底噪分级（25~59 Tok 预警）及「跨族正则×绕过报 Gemini」混池/提示词矛盾诊断；④ 校准探针 3 多轮报偏措辞与知识截止时间线核验、探针 17 原生 <code>/v1beta</code> 前缀兜底与 429 语义。</li>
           <li><b>v9.0.1 误报修复</b>：① 修复 <code>resp_&lt;时间戳&gt;_&lt;随机数&gt;</code> / UUID 等中转网关自生成 ID 被误判为「OpenAI 官方 (Responses API)」并触发一票定锤 100% 跨族套壳的严重误报；② 即使命中疑似 OpenAI Responses API 十六进制 <code>resp_</code> 格式，无 <code>fp_</code> 指纹时也需与其它探针交叉印证才判硬套壳（同时修复探针 17 非流式对账误报与文案截断）；③ 修正非 Anthropic 异族 ID 误标为「Anthropic 思考签名实锤」以及探针 16 对轻量思考模型（如 Helium）误标「非思考档」的问题。</li>
+          <li><b>v9.1.0 物理级防伪大升级（27 项全栈探针）</b>：① <b>探针 24 多维分词器物理指纹</b>：以 300 位纯数字 / 120 空格 / 汉字差分向量直接识别 Gemini SentencePiece（单数字切分）vs OpenAI <code>o200k_base</code>（3 位合并）及 <code>chars/4</code> 假估算器；② <b>探针 25 视觉 Token 物理标尺</b>：200×200 vs 1000×1000 双图曲线一刀切开 Gemini 3/4（~1120≈1120）、Gemini 2.x（258→1032）、OpenAI（255→765）与 Claude（53→1333）；③ <b>探针 26 隐式缓存阶梯</b>：实测 2.6K vs 4.7K 激活门槛核验 Gemini 4 的 4096 物理阈值并抓出中转吃缓存回扣；④ <b>探针 27 CacheTracer 跨站供应链追踪</b>（基于 <code>arXiv:2608.20732</code>）：跨两家中转站探测共享上游 KV-Cache 域，实锤“贵价站与低价站共用同一号池”！</li>
           <li><b>v9.0.2 误报校准与工程加固</b>：① 新增探针 3 软自报幻觉跨探针反证机制（知识截止时间线 + 探针 13 隔字/倒序 + 探针 22 原生思维链自证 + 探针 23 DNA 吻合 ≥2 项硬证据时自动排除误报，不再覆写 Layer 1 真实渠道血统）；② 探针 2 新增块间到达时间戳与网络帧数遥测，区分「隐藏思考后的高速真流式」与「真正攒包瞬吐假流式」；③ 探针 10 隔离地区受限报错（不再把 AIS 官 Key 掉区误锁 AG），将 Vertex/AIS/Anthropic 具体指纹提至 <code>gateway_masked</code> 之前，并收紧 Copilot 规则避免 <code>content_filter</code> 误杀；④ 探针 23 改用同构等难度控制变量题且对 Helium 校验真实思考跨档分化，探针 20 对齐 low/high 约束数，探针 13 同步纳入倒序还原降级检测；⑤ Layer 2 一票定锤保留全渠道原始计分/明细并增加异构混池铁证冲突预警；⑥ 全探针接入单请求/读流超时保护（HTTP 408 自动重试）、补全探针 14/17/18/22/23 自动重试、加固 <code>escapeHtml</code> 引号转义，并在导出 JSON 中补全结构化流式/Usage/响应头/反证诊断字段。</li>
         </ul>
 
@@ -1896,15 +1977,15 @@
     </details>
 
     <footer>
-      Gemini 渠道体检工具 v9.0.2 · 本项目由 yi 与 Gemini 宝宝一起完成 · 检测结果仅供参考 · 纯前端零依赖本地运行 · API Key 与节点域名已自动脱敏
+      Gemini 渠道体检工具 v9.1.0 · 本项目由 yi 与 Gemini 宝宝一起完成 · 检测结果仅供参考 · 纯前端零依赖本地运行 · API Key 与节点域名已自动脱敏
     </footer>
   </main>
 
   <script>
     /**
-     * Gemini 渠道体检工具 v9.0.2
+     * Gemini 渠道体检工具 v9.1.0
      * 作者与协作者：yi & gemini宝宝
-     * 23 项全栈防伪 · 跨探针反证/块间时序流式/Gemini 4 元素 DNA/超时重试/结构化导出 · 2026 规则同步
+     * 27 项物理级防伪 · 分词器指纹/视觉Token标尺/隐式缓存阶梯/CacheTracer跨站供应链/Gemini 4 DNA
      */
     (function () {
       'use strict';
@@ -1960,6 +2041,10 @@
       var swStealth = $('swStealth');
       var swThoughtTrap = $('swThoughtTrap');
       var swG4Dna = $('swG4Dna');
+      var swTokFp = $('swTokFp');
+      var swVisionScale = $('swVisionScale');
+      var swCacheStep = $('swCacheStep');
+      var swCacheTracer = $('swCacheTracer');
       var swMultiRoundId = $('swMultiRoundId');
       var swVision = $('swVision');
       var swEffort = $('swEffort');
@@ -2076,6 +2161,14 @@
       var detailThoughtTrap = $('detailThoughtTrap');
       var badgeG4Dna = $('badgeG4Dna');
       var detailG4Dna = $('detailG4Dna');
+      var badgeTokFp = $('badgeTokFp');
+      var detailTokFp = $('detailTokFp');
+      var badgeVisionScale = $('badgeVisionScale');
+      var detailVisionScale = $('detailVisionScale');
+      var badgeCacheStep = $('badgeCacheStep');
+      var detailCacheStep = $('detailCacheStep');
+      var badgeCacheTracer = $('badgeCacheTracer');
+      var detailCacheTracer = $('detailCacheTracer');
 
       var rawThinkingDetails = $('rawThinkingDetails');
       var rawThinkingLen = $('rawThinkingLen');
@@ -2129,7 +2222,8 @@
         'regex', 'stream', 'identity', 'system', 'persona', 'tools',
         'vision', 'effort', 'param', 'errorFp', 'matrix', 'agGhost',
         'unmask', 'mixedPool', 'structured', 'capability', 'nativeProto',
-        'longContext', 'multiTurn', 'tierDiff', 'compare', 'thoughtTrap', 'g4Dna'
+        'longContext', 'multiTurn', 'tierDiff', 'compare', 'thoughtTrap', 'g4Dna',
+        'tokFp', 'visionScale', 'cacheStep', 'cacheTracer'
       ];
       var PROBE_NAMES = {
         regex: '正则替换探针',
@@ -2154,7 +2248,11 @@
         tierDiff: '⚖️ 思考双档差值+高低配压测',
         compare: '🪞 双通道真假并排对照',
         thoughtTrap: '🧠 强制抓思维链&露馅审讯',
-        g4Dna: '⚛️ Gemini 4 元素 DNA 矩阵'
+        g4Dna: '⚛️ Gemini 4 元素 DNA 矩阵',
+        tokFp: '🧬 多维分词器物理指纹',
+        visionScale: '👁️ 视觉 Token 物理标尺',
+        cacheStep: '⚡ 隐式缓存阶梯审计',
+        cacheTracer: '🕵️ CacheTracer 跨站供应链追踪'
       };
 
       var abortCtrl = null;
@@ -2200,6 +2298,10 @@
             if (typeof o.stealth === 'boolean') swStealth.checked = o.stealth;
             if (typeof o.thoughtTrap === 'boolean') swThoughtTrap.checked = o.thoughtTrap;
             if (typeof o.g4Dna === 'boolean') swG4Dna.checked = o.g4Dna;
+            if (typeof o.tokFp === 'boolean') swTokFp.checked = o.tokFp;
+            if (typeof o.visionScale === 'boolean') swVisionScale.checked = o.visionScale;
+            if (typeof o.cacheStep === 'boolean') swCacheStep.checked = o.cacheStep;
+            if (typeof o.cacheTracer === 'boolean') swCacheTracer.checked = o.cacheTracer;
             if (typeof o.multiRoundId === 'boolean') swMultiRoundId.checked = o.multiRoundId;
             if (typeof o.vision === 'boolean') swVision.checked = o.vision;
             if (typeof o.effort === 'boolean') swEffort.checked = o.effort;
@@ -2216,7 +2318,7 @@
             if (typeof o.agGhost === 'boolean') swAgGhost.checked = o.agGhost;
             if (o.longContextTier) longContextTier.value = String(o.longContextTier);
           }
-          refConfigBox.classList.toggle('hidden', !swCompare.checked);
+          refConfigBox.classList.toggle('hidden', !swCompare.checked && !swCacheTracer.checked);
         } catch (e) {}
       }
       function saveConfig() {
@@ -2237,6 +2339,10 @@
             stealth: swStealth.checked,
             thoughtTrap: swThoughtTrap.checked,
             g4Dna: swG4Dna.checked,
+            tokFp: swTokFp.checked,
+            visionScale: swVisionScale.checked,
+            cacheStep: swCacheStep.checked,
+            cacheTracer: swCacheTracer.checked,
             multiRoundId: swMultiRoundId.checked,
             vision: swVision.checked,
             effort: swEffort.checked,
@@ -2295,11 +2401,11 @@
 
       // 预设按钮联动
       function syncPresetHighlight() {
-        var isQuick = swStealth.checked && !swThoughtTrap.checked && !swG4Dna.checked && !swMultiRoundId.checked && !swVision.checked && !swEffort.checked && !swUnmask.checked &&
+        var isQuick = swStealth.checked && !swThoughtTrap.checked && !swG4Dna.checked && !swTokFp.checked && !swVisionScale.checked && !swCacheStep.checked && !swCacheTracer.checked && !swMultiRoundId.checked && !swVision.checked && !swEffort.checked && !swUnmask.checked &&
           swMixedPool.checked && String(mixedPoolCount.value) === '3' && swStructured.checked && !swCapability.checked && !swNativeProto.checked && !swLongContext.checked && !swMultiTurn.checked && !swTierDiff.checked && !swAgGhost.checked;
-        var isStandard = swStealth.checked && swThoughtTrap.checked && swG4Dna.checked && swMultiRoundId.checked && swVision.checked && swEffort.checked && swUnmask.checked &&
+        var isStandard = swStealth.checked && swThoughtTrap.checked && swG4Dna.checked && swTokFp.checked && swVisionScale.checked && !swCacheStep.checked && !swCacheTracer.checked && swMultiRoundId.checked && swVision.checked && swEffort.checked && swUnmask.checked &&
           swMixedPool.checked && String(mixedPoolCount.value) === '6' && swStructured.checked && swCapability.checked && swNativeProto.checked && swMultiTurn.checked && !swTierDiff.checked && !swLongContext.checked && !swAgGhost.checked;
-        var isFull = swStealth.checked && swThoughtTrap.checked && swG4Dna.checked && swMultiRoundId.checked && swVision.checked && swEffort.checked && swUnmask.checked &&
+        var isFull = swStealth.checked && swThoughtTrap.checked && swG4Dna.checked && swTokFp.checked && swVisionScale.checked && swCacheStep.checked && swMultiRoundId.checked && swVision.checked && swEffort.checked && swUnmask.checked &&
           swMixedPool.checked && String(mixedPoolCount.value) === '10' && swStructured.checked && swCapability.checked && swNativeProto.checked && swMultiTurn.checked && swTierDiff.checked && swLongContext.checked && swAgGhost.checked;
         presetQuickBtn.classList.toggle('active', isQuick);
         presetStandardBtn.classList.toggle('active', isStandard);
@@ -2310,6 +2416,10 @@
           swStealth.checked = true;
           swThoughtTrap.checked = false;
           swG4Dna.checked = false;
+          swTokFp.checked = false;
+          swVisionScale.checked = false;
+          swCacheStep.checked = false;
+          swCacheTracer.checked = false;
           swMultiRoundId.checked = false;
           swVision.checked = false;
           swEffort.checked = false;
@@ -2328,6 +2438,10 @@
           swStealth.checked = true;
           swThoughtTrap.checked = true;
           swG4Dna.checked = true;
+          swTokFp.checked = true;
+          swVisionScale.checked = true;
+          swCacheStep.checked = false;
+          swCacheTracer.checked = false;
           swMultiRoundId.checked = true;
           swVision.checked = true;
           swEffort.checked = true;
@@ -2341,11 +2455,14 @@
           swTierDiff.checked = false;
           swLongContext.checked = false;
           swAgGhost.checked = false;
-          showToast('已切换「标准全栈」模式（17 项平衡推荐 · 含隐身/6次混池/多轮埋雷）', 'info');
+          showToast('已切换「标准全栈」模式（含隐身/分词器物理指纹/视觉标尺/Gemini 4 DNA）', 'info');
         } else if (mode === 'full') {
           swStealth.checked = true;
           swThoughtTrap.checked = true;
           swG4Dna.checked = true;
+          swTokFp.checked = true;
+          swVisionScale.checked = true;
+          swCacheStep.checked = true;
           swMultiRoundId.checked = true;
           swVision.checked = true;
           swEffort.checked = true;
@@ -2359,7 +2476,7 @@
           swTierDiff.checked = true;
           swLongContext.checked = true;
           swAgGhost.checked = true;
-          showToast('已切换「极限深度」模式（20 项拉满；如需双通道对照可再勾选探针 21）', 'warn');
+          showToast('已切换「极限深度」模式（25 项拉满；填参照站可再勾选探针 21 / 27）', 'warn');
         }
         saveConfig();
         syncPresetHighlight();
@@ -2547,12 +2664,14 @@
         refApiKeyInput.type = isPwd ? 'text' : 'password';
         toggleRefKeyBtn.textContent = isPwd ? '🙈' : '👁️';
       });
-      swCompare.addEventListener('change', function () {
-        refConfigBox.classList.toggle('hidden', !swCompare.checked);
-      });
+      function syncRefConfigVisibility() {
+        refConfigBox.classList.toggle('hidden', !swCompare.checked && !swCacheTracer.checked);
+      }
+      swCompare.addEventListener('change', syncRefConfigVisibility);
+      swCacheTracer.addEventListener('change', syncRefConfigVisibility);
 
       [baseUrlInput, modelNameInput].forEach(function (el) { el.addEventListener('input', updateResumeUi); });
-      [swStealth, swThoughtTrap, swG4Dna, swMultiRoundId, swVision, swEffort, swUnmask, swMixedPool, mixedPoolCount, swStructured, swCapability, swNativeProto, swLongContext, swMultiTurn, swTierDiff, swCompare, swAgGhost].forEach(function (el) {
+      [swStealth, swThoughtTrap, swG4Dna, swTokFp, swVisionScale, swCacheStep, swCacheTracer, swMultiRoundId, swVision, swEffort, swUnmask, swMixedPool, mixedPoolCount, swStructured, swCapability, swNativeProto, swLongContext, swMultiTurn, swTierDiff, swCompare, swAgGhost].forEach(function (el) {
         el.addEventListener('change', function () {
           saveConfig();
           syncPresetHighlight();
@@ -6802,6 +6921,493 @@
         return evaluateGemini4DnaMatrix(cleanCore, minRes, xhighRes, n2Res);
       }
 
+
+      // ==================== v9.1.0 物理级侧信道探针组 (探针 24~27) ====================
+
+      function extractPromptAndCachedTokens(usage) {
+        if (!usage) return { prompt: 0, cached: 0 };
+        var p = safeNum(usage.prompt_tokens != null ? usage.prompt_tokens : (usage.promptTokenCount != null ? usage.promptTokenCount : (usage.input_tokens || 0)));
+        var c = safeNum(
+          (usage.prompt_tokens_details && usage.prompt_tokens_details.cached_tokens) ||
+          usage.cached_tokens ||
+          usage.cachedContentTokenCount ||
+          usage.cached_content_token_count ||
+          usage.cache_read_input_tokens ||
+          0
+        );
+        return { prompt: p, cached: c };
+      }
+
+      // === 探针 24 (v9.1.0): 🧬 多维分词器物理指纹（300位数字 × 120空格 × 汉字差分向量） ===
+      function evaluateTokenizerFingerprint(baseTok, digTok, spcTok, cjkTok) {
+        if (!baseTok || digTok <= baseTok) {
+          return {
+            status: 'no_usage',
+            badge: 'cyan',
+            label: 'ℹ️ 接口未返回有效 prompt_tokens，无法测算分词器物理指纹',
+            isCrossSuspect: false,
+            isSynthetic: false,
+            dDigits: 0,
+            dSpaces: 0,
+            dCjk: 0,
+            detail: '基准=' + baseTok + ' | 数字300=' + digTok + ' | 空格120=' + spcTok + ' | 汉字60=' + cjkTok,
+            raw: { baseTok: baseTok, digTok: digTok, spcTok: spcTok, cjkTok: cjkTok }
+          };
+        }
+        var dDigits = Math.max(0, digTok - baseTok);
+        var dSpaces = Math.max(0, spcTok - baseTok);
+        var dCjk = Math.max(0, cjkTok - baseTok);
+
+        var status = 'neutral';
+        var badge = 'cyan';
+        var label = 'ℹ️ 分词向量采样完成（Δ数字300=' + dDigits + ' / Δ空格120=' + dSpaces + ' / Δ汉字60=' + dCjk + '）';
+        var isCrossSuspect = false;
+        var isSynthetic = false;
+        var note = '记录三维差分增量，可用于跨站对照。';
+
+        if (dDigits >= 60 && dDigits <= 90 && dSpaces >= 22 && dSpaces <= 42) {
+          status = 'synthetic_estimator';
+          badge = 'warn';
+          isSynthetic = true;
+          label = '⚠️ 疑似字符数估算假 Usage（Δ数字300=' + dDigits + ' ≈ 300/4，Δ空格120=' + dSpaces + ' ≈ 120/4）';
+          note = '线性按 chars/4 增长，强烈指向中转网关本地估算计费而非上游真实分词器返回。';
+        } else if (dDigits >= 240 && dDigits <= 345) {
+          status = 'gemini_sp';
+          badge = 'success';
+          label = '✅ 命中 Gemini SentencePiece 单数字切分特征（Δ300位数字=' + dDigits + ' Tok，排除 OpenAI 3位合并）';
+          note = 'Gemini 原生分词器逐位切分数字（300 位≈300 Tok），与 OpenAI o200k_base（≈100 Tok）呈 3 倍物理差异。';
+        } else if (dDigits >= 75 && dDigits <= 145) {
+          isCrossSuspect = true;
+          if (dSpaces <= 18) {
+            status = 'openai_bpe';
+            badge = 'danger';
+            label = '🚨 命中 OpenAI o200k/cl100k 3位数字合并指纹（Δ300位数字=' + dDigits + ' / Δ空格120=' + dSpaces + '）';
+            note = '3 位数字合并（~100 Tok）+ 强空格合并（≤18 Tok）是 OpenAI BPE 典型物理特征（注：若网关开启本地 tiktoken 计费也可能呈此形态，请结合探针 10/22/25 交叉确认）。';
+          } else {
+            status = 'bpe_merged';
+            badge = 'warn';
+            label = '⚠️ 命中 BPE 多位数字合并特征（Δ300位数字=' + dDigits + ' Tok，偏 OpenAI/Claude 分词规律）';
+            note = '与原生 Gemini 单数字切分（~300 Tok）明显偏离，疑似异族分词器或中转本地 BPE 计费。';
+          }
+        }
+
+        var detail = [
+          '基准("1") prompt_tokens=' + baseTok,
+          '1) 300位随机数字：实扣 ' + digTok + ' → Δ=' + dDigits + ' Tok（Gemini预期 ~300 / OpenAI预期 ~100）',
+          '2) 120连续空格+X：实扣 ' + spcTok + ' → Δ=' + dSpaces + ' Tok（OpenAI o200k 强合并 ≤15）',
+          '3) 60字混合汉字 ：实扣 ' + cjkTok + ' → Δ=' + dCjk + ' Tok',
+          '物理诊断：' + note
+        ].join('\n');
+
+        return {
+          status: status,
+          badge: badge,
+          label: label,
+          isCrossSuspect: isCrossSuspect,
+          isSynthetic: isSynthetic,
+          dDigits: dDigits,
+          dSpaces: dSpaces,
+          dCjk: dCjk,
+          detail: detail,
+          raw: { baseTok: baseTok, digTok: digTok, spcTok: spcTok, cjkTok: cjkTok, dDigits: dDigits, dSpaces: dSpaces, dCjk: dCjk }
+        };
+      }
+
+      async function runTokenizerFpProbe(ctx) {
+        async function measurePromptTok(stepLabel, content) {
+          if (ctx.onStatus) ctx.onStatus('探针 24：分词器物理指纹 (' + stepLabel + ')...');
+          var res = await fetchWithTimeout(ctx.url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + ctx.key },
+            body: JSON.stringify({
+              model: ctx.model,
+              stream: false,
+              max_tokens: 16,
+              messages: [{ role: 'user', content: content }]
+            }),
+            signal: ctx.signal
+          }, 45000);
+          var raw = await res.text().catch(function () { return ''; });
+          if (RETRYABLE_STATUS[res.status]) {
+            var e = new Error('分词探针 HTTP ' + res.status + '\n' + raw.slice(0, 140));
+            e.status = res.status;
+            throw e;
+          }
+          if (!res.ok) return 0;
+          var d = {};
+          try { d = JSON.parse(raw); } catch (ex) {}
+          return extractPromptAndCachedTokens(d.usage).prompt;
+        }
+
+        var digArr = [];
+        for (var i = 0; i < 300; i++) digArr.push(String(Math.floor(Math.random() * 10)));
+        var digits300 = digArr.join('');
+        var spaces120 = new Array(121).join(' ') + 'X';
+        var cjk60 = '星河夜色风起青萍白露微霜沧海桑田松涛竹影琉璃琥珀青瓷墨韵云岫晚照寒山远黛春溪听雨晓月残霞琼楼玉宇紫陌红尘清泉石上明月松间' + String(Math.floor(10 + Math.random() * 89));
+
+        var baseTok = await measurePromptTok('1/4 基准底噪', '1');
+        var digTok = await measurePromptTok('2/4 300位纯数字', digits300);
+        var spcTok = await measurePromptTok('3/4 120空格缩进', spaces120);
+        var cjkTok = await measurePromptTok('4/4 60字混合汉字', cjk60);
+
+        return evaluateTokenizerFingerprint(baseTok, digTok, spcTok, cjkTok);
+      }
+
+      // === 探针 25 (v9.1.0): 👁️ 视觉 Token 物理标尺（200×200 小图 vs 1000×1000 大图计费曲线） ===
+      function buildScaleTestPng(size) {
+        var c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        var g = c.getContext('2d');
+        g.fillStyle = '#e2e8f0';
+        g.fillRect(0, 0, size, size);
+        g.strokeStyle = '#334155';
+        g.lineWidth = Math.max(2, Math.floor(size / 80));
+        g.strokeRect(10, 10, size - 20, size - 20);
+        g.fillStyle = 'rgb(' + (100 + Math.floor(Math.random() * 120)) + ',80,180)';
+        g.fillRect(Math.floor(size * 0.25), Math.floor(size * 0.25), Math.floor(size * 0.5), Math.floor(size * 0.5));
+        return c.toDataURL('image/png');
+      }
+
+      function evaluateVisionTokenScale(cleanCore, textTok, smallTok, largeTok) {
+        if (!textTok || (smallTok <= textTok && largeTok <= textTok)) {
+          return {
+            status: 'no_vision_usage',
+            badge: 'cyan',
+            label: 'ℹ️ 未观测到图片 Token 增量（网关可能省略视觉计费或未返回 Usage）',
+            isDowngradeSuspect: false,
+            isCrossSuspect: false,
+            dSmall: 0,
+            dLarge: 0,
+            detail: '纯文本基线=' + textTok + ' | 200×200=' + smallTok + ' | 1000×1000=' + largeTok,
+            raw: { textTok: textTok, smallTok: smallTok, largeTok: largeTok }
+          };
+        }
+        var dSmall = Math.max(0, smallTok - textTok);
+        var dLarge = Math.max(0, largeTok - textTok);
+        var diffAbs = Math.abs(dLarge - dSmall);
+        var reqF = parseModelFeatures(cleanCore || '');
+        var isNewGenReq = Boolean(reqF.element || (reqF.version && parseFloat(reqF.version) >= 3.0));
+
+        var status = 'neutral';
+        var badge = 'cyan';
+        var label = 'ℹ️ 视觉 Token 标尺采样：200×200 Δ=' + dSmall + ' Tok / 1000×1000 Δ=' + dLarge + ' Tok';
+        var isDowngradeSuspect = false;
+        var isCrossSuspect = false;
+        var note = '实测小图/大图视觉 Token 增量已记录。';
+
+        if (dSmall <= 25 && dLarge <= 25) {
+          status = 'no_vision_usage';
+          badge = 'cyan';
+          label = 'ℹ️ 图片 Token 增量极低（' + dSmall + ' / ' + dLarge + ' Tok，疑似网关剥离图片或未计入视觉 Usage）';
+          note = '正常视觉模型单图增量通常 ≥50 Tok；此处接近 0，疑似图片未透传或网关仅按文本估算 Usage。';
+        } else if (dSmall >= 920 && dSmall <= 1320 && dLarge >= 920 && dLarge <= 1320 && diffAbs <= 130) {
+          status = 'gemini34_high';
+          badge = 'success';
+          label = '🔥 视觉标尺吻合官方 Gemini 3/4 默认高分辨率（200²=' + dSmall + ' ≈ 1000²=' + dLarge + ' ≈ 1120 Tok）';
+          note = 'Gemini 3/4 采用 media_resolution 固定视觉预算（默认高分 ~1120 Tok/图，不随像素面积线性暴涨），与 Gemini 2.x/OpenAI/Claude 完全区分。';
+        } else if (dSmall >= 240 && dSmall <= 640 && dLarge >= 240 && dLarge <= 640 && diffAbs <= 70) {
+          status = 'gemini34_fixed';
+          badge = 'success';
+          label = '✅ 视觉标尺吻合 Gemini 3/4 固定档位（200²=' + dSmall + ' ≈ 1000²=' + dLarge + ' Tok，low=280/med=560）';
+          note = '大小图视觉 Token 恒定且落在 Gemini 3/4 low(280)/medium(560) 固定档位区间。';
+        } else if (dSmall >= 30 && dSmall <= 125 && dLarge >= 950 && dLarge <= 1700 && (dLarge / Math.max(dSmall, 1)) >= 8) {
+          status = 'claude_vision';
+          badge = 'danger';
+          isCrossSuspect = true;
+          label = '🚨 视觉标尺命中 Anthropic Claude 面积公式！(200²=' + dSmall + ' → 1000²=' + dLarge + ' Tok ≈ W×H/750)';
+          note = 'Claude 按 (W×H)/750 计费（200×200≈53，1000×1000≈1333，跨度超 20 倍），与 Gemini 视觉编码器物理不兼容！';
+        } else if (dSmall >= 215 && dSmall <= 295 && dLarge >= 690 && dLarge <= 860) {
+          status = 'openai_vision';
+          badge = 'danger';
+          isCrossSuspect = true;
+          label = '🚨 视觉标尺命中 OpenAI Tile 公式！(200²=' + dSmall + ' → 1000²=' + dLarge + ' Tok ≈ 85+170×tiles)';
+          note = 'OpenAI 高清图计费为 200×200≈255 (1 tile)、1000×1000≈765 (4 tiles)，与 Gemini 3/4 (1120) 及 2.x (1032) 明显不同。';
+        } else if (dSmall >= 220 && dSmall <= 295 && dLarge >= 460 && dLarge <= 1160) {
+          if (isNewGenReq) {
+            status = 'gemini2_downgrade';
+            badge = 'danger';
+            isDowngradeSuspect = true;
+            label = '🚨 视觉标尺疑似 Gemini 2.x 冒充新代际！（200²=' + dSmall + ' ≈ 258 → 1000²=' + dLarge + ' Tok）';
+            note = 'Gemini 2.x 小图固定 258 Tok、大图按 768×768 切片（每片 258 Tok，1000×1000 为 516~1032 Tok）；而标称 Gemini 3/4 默认应为 ~1120 恒定标尺。';
+          } else {
+            status = 'gemini2_match';
+            badge = 'success';
+            label = '✅ 视觉标尺吻合 Gemini 2.x 258-Tile 规律（200²=' + dSmall + ' → 1000²=' + dLarge + ' Tok）';
+            note = '符合 Gemini 2.x 官方 258 Tok/Tile 视觉计费模型。';
+          }
+        }
+
+        var detail = [
+          '纯文本("ok") 基准 prompt_tokens=' + textTok,
+          '1) 200×200 小图：实扣 ' + smallTok + ' → Δ=' + dSmall + ' Tok（G3/4:~1120 | G2.x:258 | OpenAI:255 | Claude:53）',
+          '2) 1000×1000大图：实扣 ' + largeTok + ' → Δ=' + dLarge + ' Tok（G3/4:~1120 | G2.x:516~1032 | OpenAI:765 | Claude:1333）',
+          '物理诊断：' + note
+        ].join('\n');
+
+        return {
+          status: status,
+          badge: badge,
+          label: label,
+          isDowngradeSuspect: isDowngradeSuspect,
+          isCrossSuspect: isCrossSuspect,
+          dSmall: dSmall,
+          dLarge: dLarge,
+          detail: detail,
+          raw: { textTok: textTok, smallTok: smallTok, largeTok: largeTok, dSmall: dSmall, dLarge: dLarge }
+        };
+      }
+
+      async function runVisionScaleProbe(ctx) {
+        var cleanCore = parsePrefixes(ctx.model).cleanCore;
+        async function sendVision(stepLabel, imgUrl) {
+          if (ctx.onStatus) ctx.onStatus('探针 25：视觉 Token 物理标尺 (' + stepLabel + ')...');
+          var msgContent = imgUrl
+            ? [{ type: 'text', text: 'ok' }, { type: 'image_url', image_url: { url: imgUrl, detail: 'high' } }]
+            : 'ok';
+          var res = await fetchWithTimeout(ctx.url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + ctx.key },
+            body: JSON.stringify({
+              model: ctx.model,
+              stream: false,
+              max_tokens: 32,
+              messages: [{ role: 'user', content: msgContent }]
+            }),
+            signal: ctx.signal
+          }, 60000);
+          var raw = await res.text().catch(function () { return ''; });
+          if (RETRYABLE_STATUS[res.status]) {
+            var e = new Error('视觉标尺 HTTP ' + res.status + '\n' + raw.slice(0, 140));
+            e.status = res.status;
+            throw e;
+          }
+          if (!res.ok) return 0;
+          var d = {};
+          try { d = JSON.parse(raw); } catch (ex) {}
+          return extractPromptAndCachedTokens(d.usage).prompt;
+        }
+
+        var textTok = await sendVision('1/3 文本基线', null);
+        var smallTok = await sendVision('2/3 200×200 小图', buildScaleTestPng(200));
+        var largeTok = await sendVision('3/3 1000×1000 大图', buildScaleTestPng(1000));
+        return evaluateVisionTokenScale(cleanCore, textTok, smallTok, largeTok);
+      }
+
+      // === 探针 26 (v9.1.0): ⚡ 隐式缓存阶梯 & 吃回扣审计（2.6K vs 4.7K） ===
+      function buildUniqueCachePrefix(approxTokens, tag) {
+        var seed = tag + '-' + Math.random().toString(36).slice(2, 10) + '-' + Date.now().toString(36);
+        var lines = ['[CACHE-AUDIT-PREFIX ' + seed + '] 以下是用于验证上下文前缀缓存门槛的独立合成档案段落：'];
+        var targetChars = Math.round(approxTokens * 3.1);
+        var curLen = lines[0].length;
+        var idx = 1;
+        while (curLen < targetChars) {
+          var line = 'REC-' + idx + ' [' + seed + ']: 模块' + ((idx * 17) % 97) + '在周期' + (2020 + (idx % 7)) + '记录了校验摘要 #' + (idx * 131 + 7) + '，用于保证跨请求唯一性与前缀一致性。';
+          lines.push(line);
+          curLen += line.length + 1;
+          idx++;
+        }
+        return lines.join('\n');
+      }
+
+      function evaluateCacheStep(cleanCore, stA, stB) {
+        var reqF = parseModelFeatures(cleanCore || '');
+        var isG4 = Boolean(reqF.element);
+        var hitA = Boolean(stA && stA.c2 >= 500);
+        var hitB = Boolean(stB && stB.c2 >= 1000);
+        var speedJumpB = Boolean(stB && stB.t1 >= 1.2 && stB.t2 > 0 && stB.t2 <= stB.t1 * 0.55);
+
+        var status = 'no_cache';
+        var badge = 'cyan';
+        var label = 'ℹ️ 未观测到 4.7K 隐式缓存命中（可能为冷池/Web2API/逆向，或属 6144 门槛/无自动缓存模型）';
+        var note = '2.6K 与 4.7K 两轮均未返 cached_tokens 且无显著提速（Gemini 3.7/3.8 Flash 门槛为 6144；Claude 需显式 cache_control；Web2API 通常无 KV 缓存）。';
+
+        if (hitA && isG4) {
+          status = 'early_cache_suspect';
+          badge = 'warn';
+          label = '⚠️ 2.6K 即触发隐式缓存（' + stA.c2 + ' Tok），低于官方 Gemini 4 的 4096 门槛！';
+          note = '2026-12 官方 Gemini 4 要求 ≥4096 Tok 才激活隐式缓存；2.6K 提前命中偏向 Gemini 2.5（1K/2K）或 OpenAI（1K）缓存机制。';
+        } else if (!hitA && hitB) {
+          status = 'g4_cache_exact';
+          badge = 'success';
+          label = '🔥 精确命中 Gemini 3/4 隐式缓存 4096 阶梯！（2.6K:0 → 4.7K 命中 ' + stB.c2 + ' Tok）';
+          note = '2.6K 未触发而 4.7K 真实命中 KV-Cache，强吻合官方 Gemini 3/4 4096 物理门槛，偏向正向官方 API 透传。';
+        } else if (hitA || hitB) {
+          status = 'cache_hit_ok';
+          badge = 'success';
+          label = '✅ 检出上游隐式缓存命中（2.6K:' + stA.c2 + ' / 4.7K:' + stB.c2 + ' Tok）';
+          note = '上游支持真实前缀 KV-Cache 并如实回传 cached_tokens。';
+        } else if (speedJumpB) {
+          status = 'rebate_suspect';
+          badge = 'warn';
+          label = '⚠️ 疑似缓存加速但网关未返 cached_tokens（4.7K 耗时 ' + stB.t1.toFixed(2) + 's → ' + stB.t2.toFixed(2) + 's，警惕吃回扣）';
+          note = '二次同前缀耗时骤降超 45% 但 usage 中 cached_tokens=0，可能上游已享缓存折扣而中转按全价计费。';
+        }
+
+        var detail = [
+          '【档 A · ~2.6K 前缀】首次 prompt=' + stA.p1 + ' cached=' + stA.c1 + ' (' + stA.t1.toFixed(2) + 's) → 二次 prompt=' + stA.p2 + ' cached=' + stA.c2 + ' (' + stA.t2.toFixed(2) + 's)',
+          '【档 B · ~4.7K 前缀】首次 prompt=' + stB.p1 + ' cached=' + stB.c1 + ' (' + stB.t1.toFixed(2) + 's) → 二次 prompt=' + stB.p2 + ' cached=' + stB.c2 + ' (' + stB.t2.toFixed(2) + 's)',
+          '阶梯诊断：' + note
+        ].join('\n');
+
+        return {
+          status: status,
+          badge: badge,
+          label: label,
+          detail: detail,
+          raw: { stageA: stA, stageB: stB }
+        };
+      }
+
+      async function runCacheStepProbe(ctx) {
+        var cleanCore = parsePrefixes(ctx.model).cleanCore;
+        async function callOnce(stepLabel, prefix, suffix) {
+          if (ctx.onStatus) ctx.onStatus('探针 26：隐式缓存阶梯 (' + stepLabel + ')...');
+          var t0 = performance.now();
+          var res = await fetchWithTimeout(ctx.url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + ctx.key },
+            body: JSON.stringify({
+              model: ctx.model,
+              stream: false,
+              max_tokens: 16,
+              messages: [
+                { role: 'system', content: prefix },
+                { role: 'user', content: suffix }
+              ]
+            }),
+            signal: ctx.signal
+          }, 90000);
+          var elapsed = (performance.now() - t0) / 1000;
+          var raw = await res.text().catch(function () { return ''; });
+          if (RETRYABLE_STATUS[res.status]) {
+            var e = new Error('缓存阶梯 HTTP ' + res.status + '\n' + raw.slice(0, 140));
+            e.status = res.status;
+            throw e;
+          }
+          var d = {};
+          try { d = JSON.parse(raw); } catch (ex) {}
+          var u = extractPromptAndCachedTokens(d.usage);
+          return { ok: res.ok, p: u.prompt, c: u.cached, t: elapsed };
+        }
+
+        var prefA = buildUniqueCachePrefix(2600, 'A');
+        var a1 = await callOnce('1/4 2.6K冷启动', prefA, '只回复数字1');
+        await abortableSleep(1200, ctx.signal);
+        var a2 = await callOnce('2/4 2.6K热复测', prefA, '只回复数字2');
+
+        var prefB = buildUniqueCachePrefix(4700, 'B');
+        var b1 = await callOnce('3/4 4.7K冷启动', prefB, '只回复数字3');
+        await abortableSleep(1200, ctx.signal);
+        var b2 = await callOnce('4/4 4.7K热复测', prefB, '只回复数字4');
+
+        return evaluateCacheStep(
+          cleanCore,
+          { p1: a1.p, c1: a1.c, t1: a1.t, p2: a2.p, c2: a2.c, t2: a2.t },
+          { p1: b1.p, c1: b1.c, t1: b1.t, p2: b2.p, c2: b2.c, t2: b2.t }
+        );
+      }
+
+      // === 探针 27 (v9.1.0): 🕵️ CacheTracer 跨中转套娃供应链侧信道追踪（基于 arXiv:2608.20732） ===
+      function evaluateCacheTracer(floodA, proveB, coldB, refDomainMasked, refModel) {
+        var sharedByUsage = Boolean(proveB && proveB.ok && proveB.cached >= 1000 && (!coldB || coldB.cached < 300));
+        var sharedByTiming = Boolean(!sharedByUsage && proveB && proveB.ok && coldB && coldB.ok && coldB.elapsed >= 1.5 && proveB.elapsed <= coldB.elapsed * 0.55);
+
+        var status = 'isolated';
+        var badge = 'success';
+        var label = '✅ 未检出待测站 A 与对照站 B 共享上游缓存域（两站缓存彼此隔离）';
+        var note = '站 B 首次收到站 A 的全新随机前缀未出现跨站缓存命中，暂未发现两站共享同一上游缓存池。';
+
+        if (sharedByUsage) {
+          status = 'shared_supply_chain';
+          badge = 'danger';
+          label = '🚨 实锤跨站共享上游供应链！站 A 灌入的全新随机前缀被站 B 首次即命中 ' + proveB.cached + ' Tok 缓存！';
+          note = '依据 CacheTracer (arXiv:2608.20732) 侧信道原理：全新全局 UUID 前缀仅在站 A 预热，站 B 首次查询即返回 cached_tokens=' + proveB.cached + '（冷对照仅 ' + (coldB ? coldB.cached : 0) + '），数学实锤两站底层共用同一上游号池或存在多层转卖套娃！';
+        } else if (sharedByTiming) {
+          status = 'shared_timing_suspect';
+          badge = 'warn';
+          label = '⚠️ 高度疑似跨站共享上游缓存（站 B 首探耗时骤降 ' + proveB.elapsed.toFixed(2) + 's vs 冷对照 ' + coldB.elapsed.toFixed(2) + 's）';
+          note = '站 B 虽未返回 cached_tokens，但首探站 A 预热前缀的耗时不到冷对照的 55%，疑似存在共享上游缓存但网关屏蔽了缓存字段。';
+        }
+
+        var detail = [
+          '对照站 B：' + (refDomainMasked || '参照站') + ' | 模型：' + (refModel || '--'),
+          '1) 站 A 灌入预热 (Flood)：首发 ' + floodA.t1.toFixed(2) + 's (p=' + floodA.p1 + ', cached=' + floodA.c1 + ') → 次发 ' + floodA.t2.toFixed(2) + 's (cached=' + floodA.c2 + ')',
+          '2) 站 B 跨站首探 (Prove)：耗时 ' + proveB.elapsed.toFixed(2) + 's | prompt=' + proveB.prompt + ' | cached=' + proveB.cached + (proveB.ok ? '' : (' [HTTP ' + proveB.status + ']')),
+          '3) 站 B 全新冷对照 (Cold)：耗时 ' + coldB.elapsed.toFixed(2) + 's | prompt=' + coldB.prompt + ' | cached=' + coldB.cached + (coldB.ok ? '' : (' [HTTP ' + coldB.status + ']')),
+          '供应链判定：' + note
+        ].join('\n');
+
+        return {
+          status: status,
+          badge: badge,
+          label: label,
+          isSharedSupplyChain: sharedByUsage,
+          detail: detail,
+          raw: { floodA: floodA, proveB: proveB, coldB: coldB }
+        };
+      }
+
+      async function runCacheTracerProbe(ctx) {
+        var refUrl = getChatUrl(refBaseUrlInput.value);
+        var refKey = refApiKeyInput.value.trim();
+        var refModel = refModelNameInput.value.trim() || ctx.model;
+        if (!refUrl || !refKey) {
+          return {
+            status: 'unconfigured',
+            badge: 'neutral',
+            label: 'ℹ️ 未填写对照站 B（请在上方参照基准区填入另一中转站 URL 与 Key 后重测）',
+            isSharedSupplyChain: false,
+            detail: 'CacheTracer 需要两个端点（待测站 A 与对照站 B）进行跨站前缀缓存探测。',
+            raw: null
+          };
+        }
+
+        async function callEp(stepLabel, epUrl, epKey, epModel, prefix, suffix) {
+          if (ctx.onStatus) ctx.onStatus('探针 27：CacheTracer (' + stepLabel + ')...');
+          var t0 = performance.now();
+          var res = await fetchWithTimeout(epUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + epKey },
+            body: JSON.stringify({
+              model: epModel,
+              stream: false,
+              max_tokens: 16,
+              messages: [
+                { role: 'system', content: prefix },
+                { role: 'user', content: suffix }
+              ]
+            }),
+            signal: ctx.signal
+          }, 90000);
+          var elapsed = (performance.now() - t0) / 1000;
+          var raw = await res.text().catch(function () { return ''; });
+          var d = {};
+          try { d = JSON.parse(raw); } catch (ex) {}
+          var u = extractPromptAndCachedTokens(d.usage);
+          return { ok: res.ok, status: res.status, elapsed: elapsed, prompt: u.prompt, cached: u.cached };
+        }
+
+        var sharedPrefix = buildUniqueCachePrefix(4700, 'CT-SHARED');
+        var coldPrefix = buildUniqueCachePrefix(4700, 'CT-COLD');
+
+        var f1 = await callEp('1/4 站A首次灌入', ctx.url, ctx.key, ctx.model, sharedPrefix, '只回复数字1');
+        await abortableSleep(1000, ctx.signal);
+        var f2 = await callEp('2/4 站A巩固预热', ctx.url, ctx.key, ctx.model, sharedPrefix, '只回复数字2');
+        await abortableSleep(800, ctx.signal);
+        var proveB = await callEp('3/4 站B跨站首探', refUrl, refKey, refModel, sharedPrefix, '只回复数字3');
+        await abortableSleep(800, ctx.signal);
+        var coldB = await callEp('4/4 站B冷前缀对照', refUrl, refKey, refModel, coldPrefix, '只回复数字4');
+
+        return evaluateCacheTracer(
+          { p1: f1.prompt, c1: f1.cached, t1: f1.elapsed, p2: f2.prompt, c2: f2.cached, t2: f2.elapsed },
+          proveB,
+          coldB,
+          maskDomain(refBaseUrlInput.value),
+          refModel
+        );
+      }
+
       // ==================== LAYER 2: 9 大独立渠道评分引擎 ====================
       function compute9ChannelScores(ctx) {
         var ch = {
@@ -6845,6 +7451,10 @@
         var compareRes = ctx.compareRes;
         var thoughtTrapRes = ctx.thoughtTrapRes;
         var g4DnaRes = ctx.g4DnaRes;
+        var tokFpRes = ctx.tokFpRes;
+        var visionScaleRes = ctx.visionScaleRes;
+        var cacheStepRes = ctx.cacheStepRes;
+        var cacheTracerRes = ctx.cacheTracerRes;
         var headers = ctx.headers || {};
 
         if (ctx.isHardSpoof) add('spoof', 130, '命中跨族套壳硬证据');
@@ -7145,6 +7755,55 @@
             add('vertex', -16, 'Gemini 4 元素 DNA 与标称型号不符');
           }
         }
+        if (tokFpRes) {
+          if (tokFpRes.status === 'gemini_sp') {
+            add('ais_official', 10, '分词器命中Gemini单数字切分物理指纹');
+            add('vertex', 10, '分词器命中Gemini单数字切分物理指纹');
+            add('ais_pg', 8, '分词器命中Gemini单数字切分物理指纹');
+            add('antigravity', 8, '分词器命中Gemini单数字切分物理指纹');
+          } else if (tokFpRes.status === 'openai_bpe') {
+            add('spoof', 48, '分词器命中OpenAI 3位数字+强空格合并指纹');
+            add('ais_official', -16, '');
+            add('vertex', -16, '');
+          } else if (tokFpRes.status === 'bpe_merged') {
+            add('spoof', 28, '分词器命中多位数字合并特征(偏OpenAI/Claude)');
+            add('ais_official', -10, '');
+            add('vertex', -10, '');
+          } else if (tokFpRes.status === 'synthetic_estimator') {
+            add('web_ordinary', 14, 'Usage呈chars/4本地线性估算特征');
+            add('ais_official', -8, '');
+            add('vertex', -8, '');
+          }
+        }
+        if (visionScaleRes) {
+          if (visionScaleRes.status === 'gemini34_high' || visionScaleRes.status === 'gemini34_fixed') {
+            add('ais_official', 18, '视觉标尺吻合Gemini 3/4固定档位Token');
+            add('vertex', 18, '视觉标尺吻合Gemini 3/4固定档位Token');
+            add('ais_pg', 10, '视觉标尺吻合Gemini 3/4固定档位Token');
+          } else if (visionScaleRes.status === 'claude_vision') {
+            add('spoof', 58, '视觉标尺命中Claude面积计费公式(W×H/750)');
+            add('ais_official', -18, '');
+            add('vertex', -18, '');
+          } else if (visionScaleRes.status === 'openai_vision') {
+            add('spoof', 48, '视觉标尺命中OpenAI Tile计费公式(255→765)');
+            add('ais_official', -16, '');
+            add('vertex', -16, '');
+          } else if (visionScaleRes.status === 'gemini2_downgrade') {
+            add('ais_official', -14, '视觉标尺呈Gemini 2.x 258-Tile特征(疑降级)');
+            add('vertex', -14, '视觉标尺呈Gemini 2.x 258-Tile特征(疑降级)');
+          }
+        }
+        if (cacheStepRes) {
+          if (cacheStepRes.status === 'g4_cache_exact') {
+            add('ais_official', 22, '精准命中Gemini 3/4隐式缓存4096物理阶梯');
+            add('vertex', 22, '精准命中Gemini 3/4隐式缓存4096物理阶梯');
+            add('web_ordinary', -12, '');
+            add('enterprise_e', -12, '');
+          } else if (cacheStepRes.status === 'early_cache_suspect') {
+            add('ais_official', -10, '2.6K即触发缓存(低于Gemini 4的4096门槛)');
+            add('vertex', -10, '2.6K即触发缓存(低于Gemini 4的4096门槛)');
+          }
+        }
 
         // 一票定锤机制（v9.0.2 升级：收集全部命中的专属铁证，检测异构混池冲突，且保留其余渠道原始计分与明细）
         var hardLocks = [];
@@ -7426,7 +8085,7 @@
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 13px ' + FONT;
         ctx.textAlign = 'center';
-        ctx.fillText('v9.0.2', W - PAD - 34, 38);
+        ctx.fillText('v9.1.0', W - PAD - 34, 38);
         ctx.textAlign = 'left';
 
         ctx.fillStyle = 'rgba(255,255,255,0.92)';
@@ -7712,7 +8371,7 @@
         ctx.fillStyle = '#94a3b8';
         ctx.font = '12px ' + FONT;
         ctx.textAlign = 'center';
-        ctx.fillText('由 Gemini 渠道体检工具 v9.0.2 本地直连生成 · API Key 与节点域名已自动脱敏', W / 2, curY + 24);
+        ctx.fillText('由 Gemini 渠道体检工具 v9.1.0 本地直连生成 · yi & gemini宝宝 · 检测结果仅供参考', W / 2, curY + 24);
         ctx.textAlign = 'left';
 
         lastPosterDataUrl = canvas.toDataURL('image/png');
@@ -7795,6 +8454,10 @@
         if (swCompare.checked) list.push('compare');
         if (swThoughtTrap.checked) list.push('thoughtTrap');
         if (swG4Dna.checked) list.push('g4Dna');
+        if (swTokFp.checked) list.push('tokFp');
+        if (swVisionScale.checked) list.push('visionScale');
+        if (swCacheStep.checked) list.push('cacheStep');
+        if (swCacheTracer.checked) list.push('cacheTracer');
         return list;
       }
 
@@ -7839,7 +8502,7 @@
         presetQuickBtn.disabled = loading;
         presetStandardBtn.disabled = loading;
         presetFullBtn.disabled = loading;
-        [swStealth, swThoughtTrap, swG4Dna, swMultiRoundId, swVision, swEffort, swUnmask, swMixedPool, mixedPoolCount, swStructured, swCapability, swNativeProto, swLongContext, longContextTier, swMultiTurn, swTierDiff, swCompare, refBaseUrlInput, refApiKeyInput, refModelNameInput, swAgGhost]
+        [swStealth, swThoughtTrap, swG4Dna, swTokFp, swVisionScale, swCacheStep, swCacheTracer, swMultiRoundId, swVision, swEffort, swUnmask, swMixedPool, mixedPoolCount, swStructured, swCapability, swNativeProto, swLongContext, longContextTier, swMultiTurn, swTierDiff, swCompare, refBaseUrlInput, refApiKeyInput, refModelNameInput, swAgGhost]
           .forEach(function (el) { el.disabled = loading; });
         miniRetryBtns.forEach(function (b) { b.disabled = loading; });
         if (isResume) {
@@ -7893,8 +8556,12 @@
         setBadge(badgeCompare, swCompare.checked ? '等待中' : '默认关闭', 'neutral');
         setBadge(badgeThoughtTrap, swThoughtTrap.checked ? '等待中' : '已跳过', 'neutral');
         setBadge(badgeG4Dna, swG4Dna.checked ? '等待中' : '已跳过', 'neutral');
+        setBadge(badgeTokFp, swTokFp.checked ? '等待中' : '已跳过', 'neutral');
+        setBadge(badgeVisionScale, swVisionScale.checked ? '等待中' : '已跳过', 'neutral');
+        setBadge(badgeCacheStep, swCacheStep.checked ? '等待中' : '默认关闭', 'neutral');
+        setBadge(badgeCacheTracer, swCacheTracer.checked ? '等待中' : '默认关闭', 'neutral');
 
-        [detailRegex, detailIdUsage, auditRow, modelHeaderRow, detailIdentity, detailSystem, detailPersona, detailTools, detailVision, detailEffort, detailParam, detailErrorFp, detailMatrix, detailAgGhost, detailUnmask, detailMixedPool, detailStructured, detailCapability, detailNativeProto, detailLongContext, detailMultiTurn, detailTierDiff, detailCompare, detailThoughtTrap, detailG4Dna]
+        [detailRegex, detailIdUsage, auditRow, modelHeaderRow, detailIdentity, detailSystem, detailPersona, detailTools, detailVision, detailEffort, detailParam, detailErrorFp, detailMatrix, detailAgGhost, detailUnmask, detailMixedPool, detailStructured, detailCapability, detailNativeProto, detailLongContext, detailMultiTurn, detailTierDiff, detailCompare, detailThoughtTrap, detailG4Dna, detailTokFp, detailVisionScale, detailCacheStep, detailCacheTracer]
           .forEach(function (d) { d.classList.add('hidden'); d.innerHTML = ''; });
 
         mTtft.textContent = '--'; mSpeed.textContent = '--';
@@ -7999,6 +8666,22 @@
           setBadge(badgeG4Dna, p.g4Dna.data.label, p.g4Dna.data.badge);
           detailG4Dna.textContent = p.g4Dna.data.detail; detailG4Dna.classList.remove('hidden');
         }
+        if (p.tokFp && p.tokFp.status === 'done' && p.tokFp.data) {
+          setBadge(badgeTokFp, p.tokFp.data.label, p.tokFp.data.badge);
+          detailTokFp.textContent = p.tokFp.data.detail; detailTokFp.classList.remove('hidden');
+        }
+        if (p.visionScale && p.visionScale.status === 'done' && p.visionScale.data) {
+          setBadge(badgeVisionScale, p.visionScale.data.label, p.visionScale.data.badge);
+          detailVisionScale.textContent = p.visionScale.data.detail; detailVisionScale.classList.remove('hidden');
+        }
+        if (p.cacheStep && p.cacheStep.status === 'done' && p.cacheStep.data) {
+          setBadge(badgeCacheStep, p.cacheStep.data.label, p.cacheStep.data.badge);
+          detailCacheStep.textContent = p.cacheStep.data.detail; detailCacheStep.classList.remove('hidden');
+        }
+        if (p.cacheTracer && p.cacheTracer.status === 'done' && p.cacheTracer.data) {
+          setBadge(badgeCacheTracer, p.cacheTracer.data.label, p.cacheTracer.data.badge);
+          detailCacheTracer.textContent = p.cacheTracer.data.detail; detailCacheTracer.classList.remove('hidden');
+        }
       }
 
       function markProbeErrorUi(probeId, err) {
@@ -8027,7 +8710,11 @@
           tierDiff: [badgeTierDiff, detailTierDiff],
           compare: [badgeCompare, detailCompare],
           thoughtTrap: [badgeThoughtTrap, detailThoughtTrap],
-          g4Dna: [badgeG4Dna, detailG4Dna]
+          g4Dna: [badgeG4Dna, detailG4Dna],
+          tokFp: [badgeTokFp, detailTokFp],
+          visionScale: [badgeVisionScale, detailVisionScale],
+          cacheStep: [badgeCacheStep, detailCacheStep],
+          cacheTracer: [badgeCacheTracer, detailCacheTracer]
         };
         var pair = map[probeId];
         if (pair && pair[0]) setBadge(pair[0], tag, 'danger');
@@ -8168,6 +8855,26 @@
             probeState.probes.g4Dna = { status: 'done', data: r23, error: null };
             setBadge(badgeG4Dna, r23.label, r23.badge);
             detailG4Dna.textContent = r23.detail; detailG4Dna.classList.remove('hidden');
+          } else if (probeId === 'tokFp') {
+            var r24 = await withAutoRetry(function () { return runTokenizerFpProbe(ctx); }, label, ctx.signal, ctx.onStatus);
+            probeState.probes.tokFp = { status: 'done', data: r24, error: null };
+            setBadge(badgeTokFp, r24.label, r24.badge);
+            detailTokFp.textContent = r24.detail; detailTokFp.classList.remove('hidden');
+          } else if (probeId === 'visionScale') {
+            var r25 = await withAutoRetry(function () { return runVisionScaleProbe(ctx); }, label, ctx.signal, ctx.onStatus);
+            probeState.probes.visionScale = { status: 'done', data: r25, error: null };
+            setBadge(badgeVisionScale, r25.label, r25.badge);
+            detailVisionScale.textContent = r25.detail; detailVisionScale.classList.remove('hidden');
+          } else if (probeId === 'cacheStep') {
+            var r26 = await withAutoRetry(function () { return runCacheStepProbe(ctx); }, label, ctx.signal, ctx.onStatus);
+            probeState.probes.cacheStep = { status: 'done', data: r26, error: null };
+            setBadge(badgeCacheStep, r26.label, r26.badge);
+            detailCacheStep.textContent = r26.detail; detailCacheStep.classList.remove('hidden');
+          } else if (probeId === 'cacheTracer') {
+            var r27 = await runCacheTracerProbe(ctx);
+            probeState.probes.cacheTracer = { status: 'done', data: r27, error: null };
+            setBadge(badgeCacheTracer, r27.label, r27.badge);
+            detailCacheTracer.textContent = r27.detail; detailCacheTracer.classList.remove('hidden');
           }
           saveCheckpoint();
         } catch (err) {
@@ -8208,6 +8915,10 @@
         var compareRes = (probeState.probes.compare && probeState.probes.compare.status === 'done') ? probeState.probes.compare.data : null;
         var thoughtTrapRes = (probeState.probes.thoughtTrap && probeState.probes.thoughtTrap.status === 'done') ? probeState.probes.thoughtTrap.data : null;
         var g4DnaRes = (probeState.probes.g4Dna && probeState.probes.g4Dna.status === 'done') ? probeState.probes.g4Dna.data : null;
+        var tokFpRes = (probeState.probes.tokFp && probeState.probes.tokFp.status === 'done') ? probeState.probes.tokFp.data : null;
+        var visionScaleRes = (probeState.probes.visionScale && probeState.probes.visionScale.status === 'done') ? probeState.probes.visionScale.data : null;
+        var cacheStepRes = (probeState.probes.cacheStep && probeState.probes.cacheStep.status === 'done') ? probeState.probes.cacheStep.data : null;
+        var cacheTracerRes = (probeState.probes.cacheTracer && probeState.probes.cacheTracer.status === 'done') ? probeState.probes.cacheTracer.data : null;
 
         if (streamRes && streamRes.respId !== undefined) {
           streamRes.idInfo = decodeResponseId(streamRes.respId || '', streamRes.sysFp || '');
@@ -8349,7 +9060,11 @@
           tierDiffRaw: tierDiffRes ? tierDiffRes.raw : null,
           compareRaw: compareRes ? compareRes.raw : null,
           thoughtTrapRaw: thoughtTrapRes ? thoughtTrapRes.raw : null,
-          g4DnaRaw: g4DnaRes ? g4DnaRes.raw : null
+          g4DnaRaw: g4DnaRes ? g4DnaRes.raw : null,
+          tokFpRaw: tokFpRes ? tokFpRes.raw : null,
+          visionScaleRaw: visionScaleRes ? visionScaleRes.raw : null,
+          cacheStepRaw: cacheStepRes ? cacheStepRes.raw : null,
+          cacheTracerRaw: cacheTracerRes ? cacheTracerRes.raw : null
         }, null, 2);
         if (!streamRes && thoughtTrapRes && thoughtTrapRes.reasoningText) {
           rawThinkingDetails.classList.remove('hidden');
@@ -8372,7 +9087,8 @@
           (regexRes && regexRes.tamperType === 'same_family_downgrade') ||
           (unmaskRes && (unmaskRes.isDowngrade || (unmaskRes.sameFamilyReplaced && unmaskRes.sameFamilyReplaced.length > 0))) ||
           (thoughtTrapRes && thoughtTrapRes.analysis && thoughtTrapRes.analysis.isDowngradeLeak) ||
-          (g4DnaRes && g4DnaRes.isDowngradeSuspect && g4DnaRes.badge === 'danger')
+          (g4DnaRes && g4DnaRes.isDowngradeSuspect && g4DnaRes.badge === 'danger') ||
+          (visionScaleRes && visionScaleRes.status === 'gemini2_downgrade')
         );
 
         // v9.0.2 跨探针反证降级：防止探针 3 开放写作偶发旧型号幻觉（如 Helium 顺嘴署名 1.5 Pro）一票覆盖全部硬证据
@@ -8407,6 +9123,12 @@
           }
           if (g4DnaRes && g4DnaRes.status === 'dna_exact_match') {
             identityRefuteReasons.push('探针 23 Gemini 4 元素 DNA 物理边界吻合');
+          }
+          if (visionScaleRes && (visionScaleRes.status === 'gemini34_high' || visionScaleRes.status === 'gemini34_fixed')) {
+            identityRefuteReasons.push('探针 25 视觉 Token 标尺吻合 Gemini 3/4 固定档位（排除 1.5/2.x）');
+          }
+          if (cacheStepRes && cacheStepRes.status === 'g4_cache_exact') {
+            identityRefuteReasons.push('探针 26 隐式缓存精确命中 4096 物理阶梯');
           }
           var hasAnyMatchRound = Boolean(idData.rounds && idData.rounds.some(function (r) { return r.ev && r.ev.status === 'match'; }));
           if (hasAnyMatchRound && ((tierDiffRes && tierDiffRes.totalScore >= 3) || (capabilityRes && capabilityRes.status === 'pass'))) {
@@ -8460,6 +9182,10 @@
           compareRes: compareRes,
           thoughtTrapRes: thoughtTrapRes,
           g4DnaRes: g4DnaRes,
+          tokFpRes: tokFpRes,
+          visionScaleRes: visionScaleRes,
+          cacheStepRes: cacheStepRes,
+          cacheTracerRes: cacheTracerRes,
           headers: headers
         });
 
@@ -8514,7 +9240,7 @@
 
         // 独立质量/稳定性预警横幅（混池轮换 / 长文截断或换模 / 异构铁证冲突，不覆写 LAYER 1 渠道血统，避免与 LAYER 2 结论打架）
         var integrityAlert = null;
-        if (isMixedPoolOrTruncated || scorePack.hasLockConflict) {
+        if (isMixedPoolOrTruncated || scorePack.hasLockConflict || (cacheTracerRes && cacheTracerRes.isSharedSupplyChain)) {
           var alertParts = [];
           if (scorePack.hasLockConflict) alertParts.push('异构铁证冲突：同轮同时命中 ' + scorePack.conflictChannels.join(' + '));
           if (mixedPoolRes && mixedPoolRes.isMixedPool) alertParts.push('探针 14：' + mixedPoolRes.label);
@@ -8522,6 +9248,7 @@
           if (multiTurnRes && (multiTurnRes.isHistoryPruned || multiTurnRes.modelSwapped)) alertParts.push('探针 19：' + multiTurnRes.label);
           if (tierDiffRes && tierDiffRes.status === 'tier_downgrade') alertParts.push('探针 20：' + tierDiffRes.label);
           if (compareRes && compareRes.status === 'diverged_high') alertParts.push('探针 21：' + compareRes.label);
+          if (cacheTracerRes && cacheTracerRes.isSharedSupplyChain) alertParts.push('探针 27：' + cacheTracerRes.label);
           integrityAlert = {
             badge: 'danger',
             title: scorePack.hasLockConflict
@@ -8606,6 +9333,7 @@
           if (unmaskRes && unmaskRes.isDowngrade) reasons.push('探针 13 绕过正则暴露低配真身：' + unmaskRes.downgradeNote);
           if (idData && idData.isDowngrade) reasons.push(idData.label);
           if (g4DnaRes && g4DnaRes.isDowngradeSuspect) reasons.push('探针 23 Gemini 4 元素 DNA 矩阵：' + g4DnaRes.label);
+          if (visionScaleRes && visionScaleRes.isDowngradeSuspect) reasons.push('探针 25 视觉标尺：' + visionScaleRes.label);
         } else if (isAgConfirmed) {
           portraitLevel = 'purple';
           portraitLabel = '⚡ 实锤 Antigravity (AG) 反重力逆向';
@@ -8662,6 +9390,10 @@
           if (compareRes && compareRes.status !== 'unconfigured') reasons.push('探针 21 双通道对照：' + compareRes.label);
           if (thoughtTrapRes) reasons.push('探针 22 强抓思维链：' + thoughtTrapRes.label);
           if (g4DnaRes) reasons.push('探针 23 Gemini 4 元素 DNA：' + g4DnaRes.label);
+          if (tokFpRes) reasons.push('探针 24 分词器物理指纹：' + tokFpRes.label);
+          if (visionScaleRes) reasons.push('探针 25 视觉 Token 标尺：' + visionScaleRes.label);
+          if (cacheStepRes) reasons.push('探针 26 隐式缓存阶梯：' + cacheStepRes.label);
+          if (cacheTracerRes && cacheTracerRes.status !== 'unconfigured') reasons.push('探针 27 CacheTracer 供应链：' + cacheTracerRes.label);
           if (streamRes && streamRes.hasLiteralThinkTag && !(streamRes.thoughtSig && streamRes.thoughtSig.tier === 'google')) {
             reasons.push('探针 2 警示：正文直接出现 <think> 标签且无 Google 原生签名，偏向 DeepSeek/Qwen 开源模型或三方网关转写。');
           }
@@ -8699,7 +9431,7 @@
           : null;
 
         lastReportText = [
-          '=== Gemini 渠道体检报告 v9.0.2 ===',
+          '=== Gemini 渠道体检报告 v9.1.0 ===',
           'LAYER 1 定性结论：' + portraitLabel,
           'LAYER 2 9大渠道Top4：' + top4Text,
           deviationText || null,
@@ -8733,6 +9465,10 @@
           compareRes ? ('21. 双通道真假对照：' + compareRes.label) : null,
           thoughtTrapRes ? ('22. 强制抓思维链审讯：' + thoughtTrapRes.label + (thoughtTrapRes.reasoningText ? ('\n    思维链节选：' + thoughtTrapRes.reasoningText.replace(/\n+/g, ' ').slice(0, 220)) : '')) : null,
           g4DnaRes ? ('23. Gemini 4 元素 DNA 矩阵：' + g4DnaRes.label) : null,
+          tokFpRes ? ('24. 多维分词器物理指纹：' + tokFpRes.label) : null,
+          visionScaleRes ? ('25. 视觉 Token 物理标尺：' + visionScaleRes.label) : null,
+          cacheStepRes ? ('26. 隐式缓存阶梯审计：' + cacheStepRes.label) : null,
+          cacheTracerRes ? ('27. CacheTracer 跨站供应链：' + cacheTracerRes.label) : null,
           '判定依据：' + reasons.join('；')
         ].filter(Boolean).join('\n');
 
@@ -8938,11 +9674,43 @@
             detailText: g4DnaRes ? g4DnaRes.detail : '利用 Gemini 4 各元素官方思考档位真值表与 n=2 禁多候选规范精准防同族掉包。',
             mono: true,
             maxLines: 7
+          },
+          {
+            title: '24. 🧬 多维分词器物理指纹（300位数字 × 120空格 × 汉字差分）',
+            badgeText: tokFpRes ? tokFpRes.label : '未执行 / 已跳过',
+            badgeType: tokFpRes ? tokFpRes.badge : 'neutral',
+            detailText: tokFpRes ? tokFpRes.detail : '通过 Δprompt_tokens 差分识别 Gemini 单数字切分 vs OpenAI 3位合并及假估算器。',
+            mono: true,
+            maxLines: 6
+          },
+          {
+            title: '25. 👁️ 视觉 Token 物理标尺（200×200 vs 1000×1000 计费曲线）',
+            badgeText: visionScaleRes ? visionScaleRes.label : '未执行 / 已跳过',
+            badgeType: visionScaleRes ? visionScaleRes.badge : 'neutral',
+            detailText: visionScaleRes ? visionScaleRes.detail : '利用小图/大图视觉 Token 增量曲线区分 Gemini 3/4 (~1120)、2.x (258-tile)、OpenAI 与 Claude。',
+            mono: true,
+            maxLines: 5
+          },
+          {
+            title: '26. ⚡ 隐式缓存阶梯 & 吃回扣审计（2.6K vs 4.7K）',
+            badgeText: cacheStepRes ? cacheStepRes.label : '默认关闭（未启用）',
+            badgeType: cacheStepRes ? cacheStepRes.badge : 'neutral',
+            detailText: cacheStepRes ? cacheStepRes.detail : '按需开启，验证 4096 隐式缓存物理门槛与中转是否吞没缓存折扣。',
+            mono: true,
+            maxLines: 5
+          },
+          {
+            title: '27. 🕵️ CacheTracer 跨中转套娃供应链追踪（arXiv:2608.20732）',
+            badgeText: cacheTracerRes ? cacheTracerRes.label : '默认关闭（未启用）',
+            badgeType: cacheTracerRes ? cacheTracerRes.badge : 'neutral',
+            detailText: cacheTracerRes ? cacheTracerRes.detail : '按需开启，填对照站 B 后验证两家中转是否共用同一上游缓存池。',
+            mono: true,
+            maxLines: 6
           }
         ];
 
         lastReportSnapshot = {
-          version: 'v9.0.2',
+          version: 'v9.1.0',
           timestamp: ts,
           maskedDomain: maskDomain(baseUrlInput.value),
           portraitLevel: portraitLevel,
@@ -9040,12 +9808,13 @@
             errorFp: badgeErrorFp, matrix: badgeMatrix, agGhost: badgeAgGhost, unmask: badgeUnmask,
             mixedPool: badgeMixedPool, structured: badgeStructured, capability: badgeCapability,
             nativeProto: badgeNativeProto, longContext: badgeLongContext,
-            multiTurn: badgeMultiTurn, tierDiff: badgeTierDiff, compare: badgeCompare, thoughtTrap: badgeThoughtTrap, g4Dna: badgeG4Dna
+            multiTurn: badgeMultiTurn, tierDiff: badgeTierDiff, compare: badgeCompare, thoughtTrap: badgeThoughtTrap, g4Dna: badgeG4Dna,
+            tokFp: badgeTokFp, visionScale: badgeVisionScale, cacheStep: badgeCacheStep, cacheTracer: badgeCacheTracer
           };
           PROBE_ORDER.forEach(function (k) {
             if (enabled.indexOf(k) === -1) {
               probeState.probes[k].status = 'skipped';
-              setBadge(badgeMap[k], (k === 'agGhost' || k === 'longContext' || k === 'tierDiff' || k === 'compare') ? '默认关闭' : '已跳过', 'neutral');
+              setBadge(badgeMap[k], (k === 'agGhost' || k === 'longContext' || k === 'tierDiff' || k === 'compare' || k === 'cacheStep' || k === 'cacheTracer') ? '默认关闭' : '已跳过', 'neutral');
             }
           });
 
@@ -9168,7 +9937,7 @@
           var a = document.createElement('a');
           var safeModel = (probeState.model || 'gemini').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 32);
           a.href = lastPosterDataUrl;
-          a.download = 'gemini-report-v9.0.2-' + safeModel + '.png';
+          a.download = 'gemini-report-v9.1.0-' + safeModel + '.png';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
@@ -9185,7 +9954,7 @@
         if (!lastReportSnapshot) return showToast('暂无可导出的体检 JSON，请先运行体检', 'info');
         var payload = {
           tool: 'Gemini 渠道体检工具',
-          version: 'v9.0.2',
+          version: 'v9.1.0',
           timestamp: lastReportSnapshot.timestamp,
           maskedDomain: lastReportSnapshot.maskedDomain,
           reqModel: lastReportSnapshot.reqModel,
@@ -9211,6 +9980,12 @@
           streamDiagnostics: lastReportSnapshot.streamDiagnostics || null,
           chunkLens: lastReportSnapshot.chunkLens || [],
           chunkTimes: lastReportSnapshot.chunkTimes || [],
+          physicsFingerprints: {
+            tokenizer: (probeState.probes.tokFp && probeState.probes.tokFp.status === 'done' && probeState.probes.tokFp.data) ? probeState.probes.tokFp.data.raw : null,
+            visionScale: (probeState.probes.visionScale && probeState.probes.visionScale.status === 'done' && probeState.probes.visionScale.data) ? probeState.probes.visionScale.data.raw : null,
+            cacheStep: (probeState.probes.cacheStep && probeState.probes.cacheStep.status === 'done' && probeState.probes.cacheStep.data) ? probeState.probes.cacheStep.data.raw : null,
+            cacheTracer: (probeState.probes.cacheTracer && probeState.probes.cacheTracer.status === 'done' && probeState.probes.cacheTracer.data) ? probeState.probes.cacheTracer.data.raw : null
+          },
           thinkingCapture: (probeState.probes.thoughtTrap && probeState.probes.thoughtTrap.status === 'done' && probeState.probes.thoughtTrap.data) ? {
             channel: probeState.probes.thoughtTrap.data.channel,
             isExplicitDraft: probeState.probes.thoughtTrap.data.isExplicitDraft,
@@ -9231,7 +10006,7 @@
           var a = document.createElement('a');
           var safeModel = (probeState.model || 'gemini').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 32);
           a.href = urlObj;
-          a.download = 'gemini-report-v9.0.2-' + safeModel + '.json';
+          a.download = 'gemini-report-v9.1.0-' + safeModel + '.json';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
