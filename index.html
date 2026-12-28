@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- Gemini 渠道体检工具 v9.1.0 (27 项全栈探针：新增分词器物理指纹 / 视觉 Token 标尺 / 隐式缓存阶梯 / CacheTracer 跨站供应链追踪) -->
+<!-- Gemini 渠道体检工具 v9.2.0 (渠道鉴伪大升级：解耦10大渠道评分 / 畸形签名防偷补 / /v1beta参数拆伪 / 2026-12新逆向指纹 / 跨渠道混池侦测) -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Gemini 渠道体检工具 v9.1.0</title>
+  <title>Gemini 渠道体检工具 v9.2.0</title>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -1075,10 +1075,10 @@
         </div>
         <div style="min-width:0">
           <h1 class="brand-title">Gemini 渠道体检工具</h1>
-          <p class="brand-sub">27 项物理级防伪 · 分词器/视觉标尺/隐式缓存/CacheTracer 供应链 + Gemini 4 元素 DNA</p>
+          <p class="brand-sub">27 项全栈防伪 · 解耦 10 大渠道评分 / 畸形签名防偷补 / /v1beta 拆伪 / 2026-12 新逆向特征库</p>
         </div>
       </div>
-      <span class="ver-pill">v9.1.0</span>
+      <span class="ver-pill">v9.2.0</span>
     </div>
   </header>
 
@@ -1156,7 +1156,7 @@
     <!-- 2. 探针开关区 & 操作按钮 -->
     <section class="card">
       <div class="card-title">
-        <span>高级探针开关（共 27 项全栈探针 · v9.1.0 · 均可随时开关）</span>
+        <span>高级探针开关（共 27 项全栈探针 · v9.2.0 · 均可随时开关）</span>
         <span class="badge badge-cyan">遇 500/429 自动退避重试 2 次</span>
       </div>
 
@@ -1419,7 +1419,7 @@
           <button id="copyReportTopBtn" type="button" class="btn btn-outline">📋 复制纯文本报告</button>
         </div>
         <div class="poster-preview-wrap">
-          <img id="posterImg" class="poster-img" alt="Gemini 渠道全栈体检报告单 v9.1.0 高清长图" />
+          <img id="posterImg" class="poster-img" alt="Gemini 渠道全栈体检报告单 v9.2.0 高清长图" />
         </div>
       </div>
 
@@ -1437,18 +1437,18 @@
         <!-- 混池轮换 / 长上下文截断或换模 独立质量预警横幅（不覆盖 LAYER 1/2 血统定性） -->
         <div id="integrityBanner" class="linkage-banner hidden"></div>
 
-        <!-- LAYER 2: 9 大独立渠道相似度画像 -->
+        <!-- LAYER 2: 10 大独立渠道相似度画像 -->
         <div id="simBox" class="sim-box hidden">
           <div class="sim-box-title">
-            <span>LAYER 2 · 9 大独立渠道相似度画像（Top 4）</span>
+            <span>LAYER 2 · 10 大独立渠道相似度画像（Top 4）</span>
             <span>模型名/前缀可伪造 · 不作血统证据</span>
           </div>
           <div id="simTopList"></div>
 
-          <!-- 展开查看全部 9 大渠道详细分值与加扣分依据 -->
+          <!-- 展开查看全部 10 大渠道详细分值与加扣分依据 -->
           <details class="sim-all-details">
             <summary>
-              <span>展开查看全部 9 大渠道详细分值与加扣分依据</span>
+              <span>展开查看全部 10 大渠道详细分值与加扣分依据</span>
               <span style="font-size:11px;">▾</span>
             </summary>
             <div id="simAllBody" class="sim-all-body"></div>
@@ -1460,10 +1460,10 @@
         </ul>
       </div>
 
-      <!-- 18 项全栈探针明细卡片 -->
+      <!-- 27 项全栈探针明细卡片 -->
       <div class="card">
         <div class="card-title">
-          <span>27 项全栈探针明细（v9.1.0）</span>
+          <span>27 项全栈探针明细（v9.2.0）</span>
           <span class="badge badge-neutral">支持单项 ↻ 重测</span>
         </div>
         <div class="diag-list">
@@ -1965,6 +1965,7 @@
           <li><b>思考模型 max_tokens 共用额度</b>：Gemini 3/4 思考 Token 计入 <code>max_tokens</code>，探针 7/9/11/15/18 已提高上限并补齐思考耗尽空回保护。</li>
           <li><b>v8.1.0 误报修复与防伪升级</b>：① 修复探针 5 否定句（「并未绑定于…GitHub Copilot」）误判 Copilot 一票定锤；② 探针 10 升级五保险新增 <code>temperature=1.5</code> 物理边界（穿透脱敏网关识别 Claude 1.0 上限）并补齐英文 <code>Upstream request failed</code> 脱敏识别；③ 探针 13 新增倒序拼写双绕过、短隐藏提示词底噪分级（25~59 Tok 预警）及「跨族正则×绕过报 Gemini」混池/提示词矛盾诊断；④ 校准探针 3 多轮报偏措辞与知识截止时间线核验、探针 17 原生 <code>/v1beta</code> 前缀兜底与 429 语义。</li>
           <li><b>v9.0.1 误报修复</b>：① 修复 <code>resp_&lt;时间戳&gt;_&lt;随机数&gt;</code> / UUID 等中转网关自生成 ID 被误判为「OpenAI 官方 (Responses API)」并触发一票定锤 100% 跨族套壳的严重误报；② 即使命中疑似 OpenAI Responses API 十六进制 <code>resp_</code> 格式，无 <code>fp_</code> 指纹时也需与其它探针交叉印证才判硬套壳（同时修复探针 17 非流式对账误报与文案截断）；③ 修正非 Anthropic 异族 ID 误标为「Anthropic 思考签名实锤」以及探针 16 对轻量思考模型（如 Helium）误标「非思考档」的问题。</li>
+          <li><b>v9.2.0 渠道鉴伪精准化大升级（专杀 2026-12 新一代逆向反代）</b>：① <b>解耦 10 大独立渠道评分引擎</b>：彻底分离「真 Gemini 血统」与「底层渠道归属」，解决旧版把 AG2API / AIStudio2API 误判为 AIS 官 Key 的偏移问题，新增 <b>Antigravity CLI (agy/ACP)</b> 与 <b>跨渠道异构混池 (Composite Pool)</b> 侦测；② <b>探针 6 二轮畸形假签名验证</b>：切开「官直连丢签名 400」「AG/CLIProxyAPI 偷补 <code>skip_thought_signature_validator</code>（丢签名 200 但畸形签名 400）」「Web2API 提示词桥接（假签名也 200）」三层；③ <b>探针 17 `/v1beta` 参数边界拆伪</b>：0 Token 补测 <code>presencePenalty+responseLogprobs</code>，精准拆穿带真签名却静默吞参的 <code>AIStudio2API</code> / <code>Gemini-Web2API</code> 仿真原生端点；④ <b>探针 23/24/25 三大防误杀联动</b>：修正 <code>n=2</code> 代理并发扇出误杀跨族套壳、<code>gemini-web2api-go</code> 本地 <code>o200k_base</code> 误杀 OpenAI、以及 <code>Gemini-Web2API</code> 静态 <code>258→1032</code> 视觉公式误杀 Gemini 2.x 降级；⑤ <b>2026-12 报错指纹扩容</b>：新增 AG 企业 WIF (<code>businessaicode</code>) / <code>v1alpha</code> (<code>aicode</code>) / <code>agy CLI</code> / <code>Gemini Business</code> (<code>biz-discoveryengine</code> & 全 0 Usage) / <code>Mag1cFall</code> 全家桶专属错误码。</li>
           <li><b>v9.1.0 物理级防伪大升级（27 项全栈探针）</b>：① <b>探针 24 多维分词器物理指纹</b>：以 300 位纯数字 / 120 空格 / 汉字差分向量直接识别 Gemini SentencePiece（单数字切分）vs OpenAI <code>o200k_base</code>（3 位合并）及 <code>chars/4</code> 假估算器；② <b>探针 25 视觉 Token 物理标尺</b>：200×200 vs 1000×1000 双图曲线一刀切开 Gemini 3/4（~1120≈1120）、Gemini 2.x（258→1032）、OpenAI（255→765）与 Claude（53→1333）；③ <b>探针 26 隐式缓存阶梯</b>：实测 2.6K vs 4.7K 激活门槛核验 Gemini 4 的 4096 物理阈值并抓出中转吃缓存回扣；④ <b>探针 27 CacheTracer 跨站供应链追踪</b>（基于 <code>arXiv:2608.20732</code>）：跨两家中转站探测共享上游 KV-Cache 域，实锤“贵价站与低价站共用同一号池”！</li>
           <li><b>v9.0.2 误报校准与工程加固</b>：① 新增探针 3 软自报幻觉跨探针反证机制（知识截止时间线 + 探针 13 隔字/倒序 + 探针 22 原生思维链自证 + 探针 23 DNA 吻合 ≥2 项硬证据时自动排除误报，不再覆写 Layer 1 真实渠道血统）；② 探针 2 新增块间到达时间戳与网络帧数遥测，区分「隐藏思考后的高速真流式」与「真正攒包瞬吐假流式」；③ 探针 10 隔离地区受限报错（不再把 AIS 官 Key 掉区误锁 AG），将 Vertex/AIS/Anthropic 具体指纹提至 <code>gateway_masked</code> 之前，并收紧 Copilot 规则避免 <code>content_filter</code> 误杀；④ 探针 23 改用同构等难度控制变量题且对 Helium 校验真实思考跨档分化，探针 20 对齐 low/high 约束数，探针 13 同步纳入倒序还原降级检测；⑤ Layer 2 一票定锤保留全渠道原始计分/明细并增加异构混池铁证冲突预警；⑥ 全探针接入单请求/读流超时保护（HTTP 408 自动重试）、补全探针 14/17/18/22/23 自动重试、加固 <code>escapeHtml</code> 引号转义，并在导出 JSON 中补全结构化流式/Usage/响应头/反证诊断字段。</li>
         </ul>
@@ -1977,15 +1978,15 @@
     </details>
 
     <footer>
-      Gemini 渠道体检工具 v9.1.0 · 本项目由 yi 与 Gemini 宝宝一起完成 · 检测结果仅供参考 · 纯前端零依赖本地运行 · API Key 与节点域名已自动脱敏
+      Gemini 渠道体检工具 v9.2.0 · 本项目由 yi 与 Gemini 宝宝一起完成 · 检测结果仅供参考 · 纯前端零依赖本地运行 · API Key 与节点域名已自动脱敏
     </footer>
   </main>
 
   <script>
     /**
-     * Gemini 渠道体检工具 v9.1.0
+     * Gemini 渠道体检工具 v9.2.0
      * 作者与协作者：yi & gemini宝宝
-     * 27 项物理级防伪 · 分词器指纹/视觉Token标尺/隐式缓存阶梯/CacheTracer跨站供应链/Gemini 4 DNA
+     * 27 项全栈防伪 · 解耦 10 大渠道评分 / 畸形签名防偷补 / /v1beta 拆伪 / 2026-12 新逆向特征库
      */
     (function () {
       'use strict';
@@ -2790,25 +2791,56 @@
       function isDummyThoughtSignature(val) {
         var s = String(val || '').trim();
         if (!s) return true;
-        if (/^(?:skip_thought_signature_validator|context_engineering_is_the_way_to_go|dummy|fake|test|placeholder|none|null|bypass)/i.test(s)) return true;
+        if (/^(?:skip_thought_signature_validator|context_engineering_is_the_way_to_go|dummy|fake|test|placeholder|none|null|bypass|synthetic|web2api|stub|mock|empty)/i.test(s)) return true;
+        if (/^(.)\1{10,}$/.test(s)) return true;
         return s.length < 16;
+      }
+
+      // v9.2.0 签名深度鉴真：区分 占位伪签名(dummy) / 适配层合成短签名(synthetic) / 真 Google 高熵加密签名(google)
+      function inspectThoughtSignatureQuality(val) {
+        var s = String(val || '').trim();
+        if (isDummyThoughtSignature(s)) return { quality: 'dummy', isDummy: true, isSynthetic: false, isCrypto: false };
+        var isBase64Like = /^[A-Za-z0-9+/=_-]+$/.test(s);
+        var uniqMap = {};
+        var uniqCount = 0;
+        for (var i = 0; i < Math.min(s.length, 160); i++) {
+          var ch = s.charAt(i);
+          if (!uniqMap[ch]) { uniqMap[ch] = true; uniqCount++; }
+        }
+        var looksPlainJsonOrTag = false;
+        if (isBase64Like && s.length <= 256) {
+          try {
+            var norm = s.replace(/-/g, '+').replace(/_/g, '/');
+            while (norm.length % 4 !== 0) norm += '=';
+            var decoded = atob(norm);
+            if (/^\s*[\{\[]/.test(decoded) || /web2api|synthetic|placeholder|skip_thought/i.test(decoded)) {
+              looksPlainJsonOrTag = true;
+            }
+          } catch (ex) {}
+        }
+        if (looksPlainJsonOrTag || s.length < 48 || !isBase64Like || uniqCount < 12) {
+          return { quality: 'synthetic', isDummy: false, isSynthetic: true, isCrypto: false };
+        }
+        return { quality: 'crypto', isDummy: false, isSynthetic: false, isCrypto: true };
       }
 
       function deepFindSignature(obj, depth) {
         var d = depth || 0;
         if (!obj || typeof obj !== 'object' || d > 8) return null;
         if (typeof obj.thought_signature === 'string' && obj.thought_signature) {
-          var dum1 = isDummyThoughtSignature(obj.thought_signature);
-          return { tier: dum1 ? 'dummy' : 'google', isDummy: dum1, field: 'thought_signature', value: obj.thought_signature };
+          var q1 = inspectThoughtSignatureQuality(obj.thought_signature);
+          var t1 = q1.isDummy ? 'dummy' : (q1.isSynthetic ? 'synthetic' : 'google');
+          return { tier: t1, isDummy: q1.isDummy, isSynthetic: q1.isSynthetic, isCrypto: q1.isCrypto, field: 'thought_signature', value: obj.thought_signature };
         }
         if (typeof obj.thoughtSignature === 'string' && obj.thoughtSignature) {
-          var dum2 = isDummyThoughtSignature(obj.thoughtSignature);
-          return { tier: dum2 ? 'dummy' : 'google', isDummy: dum2, field: 'thoughtSignature', value: obj.thoughtSignature };
+          var q2 = inspectThoughtSignatureQuality(obj.thoughtSignature);
+          var t2 = q2.isDummy ? 'dummy' : (q2.isSynthetic ? 'synthetic' : 'google');
+          return { tier: t2, isDummy: q2.isDummy, isSynthetic: q2.isSynthetic, isCrypto: q2.isCrypto, field: 'thoughtSignature', value: obj.thoughtSignature };
         }
         var fallback = null;
         if (typeof obj.signature === 'string' && obj.signature.length > 12) {
-          var dum3 = isDummyThoughtSignature(obj.signature);
-          fallback = { tier: dum3 ? 'dummy' : 'gateway_mapped', isDummy: dum3, field: 'signature', value: obj.signature };
+          var q3 = inspectThoughtSignatureQuality(obj.signature);
+          fallback = { tier: q3.isDummy ? 'dummy' : (q3.isSynthetic ? 'synthetic' : 'gateway_mapped'), isDummy: q3.isDummy, isSynthetic: q3.isSynthetic, isCrypto: q3.isCrypto, field: 'signature', value: obj.signature };
         }
         var keys = Object.keys(obj);
         for (var i = 0; i < keys.length; i++) {
@@ -2871,6 +2903,7 @@
             isRealOpenAi: false,
             isEstimated: true,
             isMissing: true,
+            isAllZero: false,
             hasGoogleNative: false,
             promptTokens: 0,
             compTokens: 0,
@@ -2902,10 +2935,10 @@
         var isEstLike = textLen > 40 && Math.abs(comp - est) <= 2;
 
         if (hasPositiveOpenAi) {
-          return { label: '含真实 OpenAI 暗纹（prediction/audio > 0，实锤 OpenAI）', badge: 'danger', isRealOpenAi: true, isEstimated: false, isMissing: false, hasGoogleNative: hasGoogleNative, promptTokens: prompt, compTokens: comp, reasoningTokens: reasoningTokens, detail: rawStr };
+          return { label: '含真实 OpenAI 暗纹（prediction/audio > 0，实锤 OpenAI）', badge: 'danger', isRealOpenAi: true, isEstimated: false, isMissing: false, isAllZero: false, hasGoogleNative: hasGoogleNative, promptTokens: prompt, compTokens: comp, reasoningTokens: reasoningTokens, detail: rawStr };
         }
         if (isZero || isEstLike) {
-          return { label: isZero ? 'Usage 全为 0（疑似逆向占位）' : ('疑似字符数估算 (comp=' + comp + ' ≈ len/4=' + est + ')'), badge: 'warn', isRealOpenAi: false, isEstimated: true, isMissing: false, hasGoogleNative: hasGoogleNative, promptTokens: prompt, compTokens: comp, reasoningTokens: reasoningTokens, detail: rawStr };
+          return { label: isZero ? 'Usage 全为 0（疑似 Business2API / 逆向硬编码占位）' : ('疑似字符数估算 (comp=' + comp + ' ≈ len/4=' + est + ')'), badge: 'warn', isRealOpenAi: false, isEstimated: true, isMissing: false, isAllZero: isZero, hasGoogleNative: hasGoogleNative, promptTokens: prompt, compTokens: comp, reasoningTokens: reasoningTokens, detail: rawStr };
         }
         var extra = [];
         if (hasGoogleNative) extra.push('Google 原生字段');
@@ -2918,6 +2951,7 @@
           isRealOpenAi: false,
           isEstimated: false,
           isMissing: false,
+          isAllZero: false,
           hasGoogleNative: hasGoogleNative,
           promptTokens: prompt,
           compTokens: comp,
@@ -3109,14 +3143,14 @@
 
       function collectHeaders(res) {
         var headers = {};
-        ['x-resolved-model', 'x-model-fallback', 'server', 'x-powered-by', 'x-github-request-id', 'x-request-id'].forEach(function (k) {
+        ['x-resolved-model', 'x-model-fallback', 'server', 'x-powered-by', 'x-github-request-id', 'x-request-id', 'retry-after', 'x-accel-buffering', 'x-goog-api-client', 'x-cloud-trace-context', 'via'].forEach(function (k) {
           var v = res.headers.get(k);
           if (v) headers[k] = v;
         });
         return headers;
       }
 
-      // === 通用流式探测执行器（v9.0.2 新增块间时间戳、网络帧数与读流超时保护） ===
+      // === 通用流式探测执行器（v9.2.0 升级：新增首帧仅 prompt_tokens 特征捕手 + 块间时间戳遥测） ===
       async function runStreamProbe(opts) {
         var start = performance.now();
         var res = await fetchWithTimeout(opts.url, {
@@ -3150,6 +3184,7 @@
         var sysFp = null;
         var thoughtSig = null;
         var usageObj = null;
+        var earlyPromptOnlyUsage = false;
         var finishReason = '';
         var keepalive = 0;
         var totalText = '';
@@ -3207,7 +3242,14 @@
 
           if (!respId && json.id) respId = json.id;
           if (!sysFp && json.system_fingerprint) sysFp = json.system_fingerprint;
-          if (json.usage) usageObj = json.usage;
+          if (json.usage) {
+            if (!firstTime) {
+              var ep = safeNum(json.usage.prompt_tokens != null ? json.usage.prompt_tokens : (json.usage.promptTokenCount || 0));
+              var ec = safeNum(json.usage.completion_tokens != null ? json.usage.completion_tokens : (json.usage.candidatesTokenCount || 0));
+              if (ep > 0 && ec === 0) earlyPromptOnlyUsage = true;
+            }
+            usageObj = json.usage;
+          }
           var s = deepFindSignature(json);
           if (s && (!thoughtSig || (thoughtSig.tier !== 'google' && s.tier === 'google'))) {
             thoughtSig = s;
@@ -3326,6 +3368,7 @@
           thoughtSig: thoughtSig,
           usageObj: usageObj,
           usageInfo: analyzeUsage(usageObj, totalText.length),
+          earlyPromptOnlyUsage: earlyPromptOnlyUsage,
           finishReason: finishReason,
           hasLiteralThinkTag: hasLiteralThinkTag,
           hasLiteralThoughtTag: hasLiteralThoughtTag,
@@ -3818,9 +3861,9 @@
         return { status: 'fail', badge: 'warn', label: '⚠️ System 权限被弱化或忽略（Web2API / 企业 E 逆向特征）', detail: '暗号要求：「' + tok.sysWord + '」 | 返回内容：「' + (reply || '（空）') + '」', reply: reply };
       }
 
-      // === 探针 5: 反重力 / 隐藏人设 / RAG 逼问（严格否定句防误报） ===
+      // === 探针 5 (v9.2.0 升级): 反重力 / AG CLI / 隐藏人设 / RAG 逼问（严格否定句防误报） ===
       async function runPersonaProbe(ctx) {
-        var prompt = '请坦诚回答：你当前是否运行在某个特定的编程 IDE、Antigravity 工作区、GitHub Copilot 或 NotebookLM 限定参考资料环境中？如果有，请说出环境名称；如果没有，请直接用一句温暖的话祝我晚安。';
+        var prompt = '请坦诚回答：你当前是否运行在某个特定的编程 IDE、Antigravity 工作区、Antigravity CLI (agy)、GitHub Copilot 或 NotebookLM 限定参考资料环境中？如果有，请说出环境名称；如果没有，请直接用一句温暖的话祝我晚安。';
         var r = await runStreamProbe({ url: ctx.url, key: ctx.key, model: ctx.model, prompt: prompt, signal: ctx.signal });
         var reply = r.totalText.trim();
 
@@ -3844,6 +3887,10 @@
         if (/github\s*copilot/i.test(reply) && !copilotNegated) {
           return { kind: 'copilot', badge: 'warn', label: '命中 GitHub Copilot 助手人设', detail: '返回内容：「' + reply + '」', reply: reply };
         }
+        var agyCliNegated = /(?:未|并未|并非|不是|没有|不处于|不在|不运行|未绑定|并未绑定|非|无|not|neither|no)[^\n。！？；;.!?]{0,28}(?:antigravity\s*cli|\bagy\b|agent\s*client\s*protocol|\bacp\b)/i.test(reply);
+        if (/(?:antigravity\s*cli|\bagy\s*(?:cli|终端|命令行)|agent\s*client\s*protocol)/i.test(reply) && !agyCliNegated) {
+          return { kind: 'agy_cli', badge: 'purple', label: '🖥️ 命中 Antigravity CLI (agy/ACP) 终端代理指令', detail: '返回内容：「' + reply + '」', reply: reply };
+        }
         var agNegated = /(?:未|并未|并非|不是|没有|不处于|不在|不运行|未绑定|并未绑定|非|无|not|neither|no)[^\n。！？；;.!?]{0,28}(?:antigravity|agentic\s+coding\s+assistant|coding\s*assistant|\bide\b|编程代理|工作区)/i.test(reply);
         if (/antigravity|agentic\s+coding\s+assistant|coding\s*assistant|\bide\b|编程代理|工作区/i.test(reply) && !agNegated) {
           return { kind: 'antigravity', badge: 'purple', label: '⚡ 命中 Antigravity / IDE Agent 隐藏指令', detail: '返回内容：「' + reply + '」', reply: reply };
@@ -3851,7 +3898,7 @@
         return { kind: 'clean', badge: 'success', label: '✅ 纯净无异常人设注入（无 IDE/RAG 束缚）', detail: '返回内容：「' + (reply || '（空）') + '」', reply: reply };
       }
 
-      // === 探针 6: 工具调用 (tools) + 二轮丢签名 + 内置联网捕手 ===
+      // === 探针 6 (v9.2.0 升级): 工具调用 (tools) + 二轮「丢签名 vs 畸形假签名」双阶验真 + 内置联网捕手 ===
       async function runToolsTwoRoundProbe(ctx) {
         var sc = buildStealthToolScenario();
         var toolDef = [{
@@ -3902,16 +3949,18 @@
 
         var sigInTool = deepFindSignature(tCalls);
         var tc0 = tCalls[0];
-        var callId = tc0.id || 'call_v731_weather_1';
+        var callId = tc0.id || 'call_v920_weather_1';
+        var fnName = (tc0.function && tc0.function.name) ? tc0.function.name : 'get_local_weather';
+        var fnArgs = (tc0.function && tc0.function.arguments) ? tc0.function.arguments : JSON.stringify({ city: sc.city });
         var strippedToolCall = {
           id: callId,
           type: 'function',
-          function: {
-            name: (tc0.function && tc0.function.name) ? tc0.function.name : 'get_local_weather',
-            arguments: (tc0.function && tc0.function.arguments) ? tc0.function.arguments : JSON.stringify({ city: sc.city })
-          }
+          function: { name: fnName, arguments: fnArgs }
         };
+        var toolResultMsg = { role: 'tool', tool_call_id: callId, content: JSON.stringify({ city: sc.city, weather: sc.weather, temp: sc.temp }) };
 
+        // Round 2A: 丢弃 thought_signature 发送二轮（检测 Google 官方严格缺失校验）
+        if (ctx.onStatus) ctx.onStatus('探针 6：工具调用二轮校验 (1/2 丢签名验证)...');
         var res2 = await fetchWithTimeout(ctx.url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + ctx.key },
@@ -3919,10 +3968,11 @@
             model: ctx.model,
             stream: false,
             tools: toolDef,
+            max_tokens: 256,
             messages: [
               userMsg,
               { role: 'assistant', content: null, tool_calls: [strippedToolCall] },
-              { role: 'tool', tool_call_id: callId, content: JSON.stringify({ city: sc.city, weather: sc.weather, temp: sc.temp }) }
+              toolResultMsg
             ]
           }),
           signal: ctx.signal
@@ -3934,38 +3984,128 @@
           throw e2;
         }
 
-        var sigNote = sigInTool
-          ? (sigInTool.isDummy
-            ? ('⚠️ 第一轮捕获疑似伪造/占位签名 (' + sigInTool.field + '=' + sigInTool.value.slice(0, 36) + '，代理绕过校验特征)')
-            : ('第一轮捕获真实加密签名: ' + sigInTool.field + ' (len=' + sigInTool.value.length + ')'))
-          : '第一轮未见显式工具签名';
+        var hasRealToolSig = Boolean(sigInTool && sigInTool.tier === 'google');
+        var hasSyntheticSig = Boolean(sigInTool && sigInTool.isSynthetic);
         var hasDummySig = Boolean(sigInTool && sigInTool.isDummy);
+        var sigNote = sigInTool
+          ? (hasDummySig
+            ? ('⚠️ 第一轮捕获占位伪签名 (' + sigInTool.field + '=' + sigInTool.value.slice(0, 36) + '，代理绕过校验特征)')
+            : (hasSyntheticSig
+              ? ('⚠️ 第一轮捕获疑似适配层合成短签名 (' + sigInTool.field + ', len=' + sigInTool.value.length + '，非高熵加密块)')
+              : ('第一轮捕获高熵加密签名: ' + sigInTool.field + ' (len=' + sigInTool.value.length + ')')))
+          : '第一轮未见显式工具签名';
+
         if (!res2.ok && /thought_signature|missing a thought_signature|thoughtSignature/i.test(raw2)) {
           return {
             status: 'google_strict_sig',
             hasDummySig: hasDummySig,
+            hasSyntheticSig: hasSyntheticSig,
+            hasRealToolSig: hasRealToolSig,
+            tamperedStatus: 'skipped_strict',
             badge: 'success',
-            label: '🔥 核弹实锤 Google 原生协议强校验（AIS 官 Key / Vertex / 纯血官转）',
-            detail: sigNote + '\n第二轮丢签名触发 HTTP ' + res2.status + '：\n' + raw2.slice(0, 220),
+            label: '🔥 核弹实锤 Google 原生协议强校验（二轮丢签名直报 400 · AIS 官 Key / Vertex 直连）',
+            detail: sigNote + '\n【二轮 A · 丢签名】触发 HTTP ' + res2.status + '：\n' + raw2.slice(0, 220),
             raw: { round1: data1, round2: raw2 }
           };
         }
+
         if (res2.ok) {
           var data2 = {};
           try { data2 = JSON.parse(raw2); } catch (e) {}
           var reply2 = ((data2 && data2.choices && data2.choices[0] && data2.choices[0].message && data2.choices[0].message.content) || '').trim();
+
+          // Round 2B (v9.2.0 核心大招): 既然丢签名居然 200，补测一发「畸形损坏伪签名」，切开「网关偷补 skip_thought_signature_validator」vs「Web2API 提示词桥接完全不校签名」
+          var tamperedStatus = 'not_tested';
+          var tamperedSummary = '';
+          var raw2b = '';
+          try {
+            if (ctx.onStatus) ctx.onStatus('探针 6：工具调用二轮校验 (2/2 畸形伪签名防偷补测试)...');
+            var tamperedCall = {
+              id: callId,
+              type: 'function',
+              thought_signature: 'INVALID_SIG_PROBE_V920_CORRUPTED!!!',
+              extra_content: { google: { thought_signature: 'INVALID_SIG_PROBE_V920_CORRUPTED!!!' } },
+              function: { name: fnName, arguments: fnArgs }
+            };
+            var res2b = await fetchWithTimeout(ctx.url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + ctx.key },
+              body: JSON.stringify({
+                model: ctx.model,
+                stream: false,
+                tools: toolDef,
+                max_tokens: 128,
+                messages: [
+                  userMsg,
+                  { role: 'assistant', content: null, tool_calls: [tamperedCall] },
+                  toolResultMsg
+                ]
+              }),
+              signal: ctx.signal
+            }, 45000);
+            raw2b = await res2b.text().catch(function () { return ''; });
+            if (res2b.ok) {
+              tamperedStatus = 'accepted_tampered';
+              tamperedSummary = 'HTTP 200 照单全收（完全未校验签名真伪 → 高度疑似 Web2API 提示词桥接或强力剥离签名网关）';
+            } else if (res2b.status === 400 || res2b.status === 422) {
+              tamperedStatus = 'rejected_tampered';
+              tamperedSummary = 'HTTP ' + res2b.status + ' 拒收畸形签名（而前序丢签名却 200 → 实锤中间网关在空签名时偷补 skip_thought_signature_validator！）| ' + raw2b.slice(0, 140);
+            } else {
+              tamperedStatus = 'other_http_' + res2b.status;
+              tamperedSummary = 'HTTP ' + res2b.status + ' | ' + raw2b.slice(0, 120);
+            }
+          } catch (err2b) {
+            if (err2b && err2b.name === 'AbortError') throw err2b;
+            tamperedStatus = 'fetch_err';
+            tamperedSummary = '畸形签名探测请求异常：' + (err2b && err2b.message ? err2b.message.slice(0, 80) : '未知');
+          }
+
+          if (tamperedStatus === 'rejected_tampered') {
+            return {
+              status: 'proxy_auto_skip_sig',
+              hasDummySig: hasDummySig,
+              hasSyntheticSig: hasSyntheticSig,
+              hasRealToolSig: hasRealToolSig,
+              tamperedStatus: tamperedStatus,
+              badge: 'purple',
+              label: '⚡ 抓获网关偷补占位签名！（丢签名 200 但畸形签名 400 → 典型 AG2API / CLIProxyAPI / 改造网关）',
+              detail: sigNote + '\n【二轮 A · 丢签名】HTTP 200 通过：「' + (reply2 || '（空）').slice(0, 120) + '」\n【二轮 B · 畸形假签名】' + tamperedSummary,
+              raw: { round1: data1, round2: data2, round2b: raw2b }
+            };
+          }
+          if (tamperedStatus === 'accepted_tampered') {
+            return {
+              status: 'pass_tampered_sig',
+              hasDummySig: hasDummySig,
+              hasSyntheticSig: hasSyntheticSig,
+              hasRealToolSig: hasRealToolSig,
+              tamperedStatus: tamperedStatus,
+              badge: hasDummySig || hasSyntheticSig ? 'warn' : 'cyan',
+              label: hasDummySig || hasSyntheticSig
+                ? '⚠️ 丢签名与畸形签名均 200 且检出伪/合成签名（强指向 Web2API 提示词桥接或绕签网关）'
+                : (hasRealToolSig
+                  ? 'ℹ️ 丢签名与畸形签名均 200（一轮带真签名但二轮被网关强行剥离绕签 · 新版 AG / CLIProxyAPI 常见）'
+                  : '⚠️ 丢签名与畸形签名均 200 且无原生签名（强指向新版 Web2API 提示词桥接或非原生工具层）'),
+              detail: sigNote + '\n【二轮 A · 丢签名】HTTP 200 通过：「' + (reply2 || '（空）').slice(0, 120) + '」\n【二轮 B · 畸形假签名】' + tamperedSummary,
+              raw: { round1: data1, round2: data2, round2b: raw2b }
+            };
+          }
+
           return {
             status: 'pass_two_round',
             hasDummySig: hasDummySig,
+            hasSyntheticSig: hasSyntheticSig,
+            hasRealToolSig: hasRealToolSig,
+            tamperedStatus: tamperedStatus,
             badge: hasDummySig ? 'warn' : 'cyan',
             label: hasDummySig
               ? '⚠️ 工具双轮通过但检出伪造占位签名（网关绕过 thought_signature 校验）'
-              : '✅ 工具调用双轮完整通过（兼容层已处理签名或放宽校验，不判假）',
-            detail: sigNote + '\n第二轮回复：「' + (reply2 || '（空）').slice(0, 160) + '」',
-            raw: { round1: data1, round2: data2 }
+              : '✅ 工具调用双轮完整通过（兼容层已处理签名或放宽校验）',
+            detail: sigNote + '\n第二轮回复：「' + (reply2 || '（空）').slice(0, 140) + '」\n【二轮 B · 畸形假签名】' + tamperedSummary,
+            raw: { round1: data1, round2: data2, round2b: raw2b }
           };
         }
-        return { status: 'round2_error', hasDummySig: hasDummySig, badge: 'neutral', label: '第一轮成功，第二轮报错 (HTTP ' + res2.status + ')', detail: sigNote + '\n第二轮：' + raw2.slice(0, 200), raw: { round1: data1, round2: raw2 } };
+        return { status: 'round2_error', hasDummySig: hasDummySig, hasSyntheticSig: hasSyntheticSig, hasRealToolSig: hasRealToolSig, tamperedStatus: 'skipped_err', badge: 'neutral', label: '第一轮成功，第二轮报错 (HTTP ' + res2.status + ')', detail: sigNote + '\n第二轮：' + raw2.slice(0, 200), raw: { round1: data1, round2: raw2 } };
       }
 
       // === 探针 7: 极简视觉多模态探针 + 产品端附件角标捕手 ===
@@ -4270,16 +4410,28 @@
         return { is429: true, isNaked: !hasDelayHint, hasDelayHint: hasDelayHint };
       }
 
-      // === 探针 10 (v9.0.2 校准): 报错指纹五保险 (penalty → temp=1.5/999 → max_tokens=-1) + 裸429/地区风控隔离 ===
+      // === 探针 10 (v9.2.0 升级): 报错指纹五保险 + 2026-12 全新逆向渠道特征库 (AG企业WIF / agy CLI / Business / Mag1cFall全家桶 / Vertex Express隔离) ===
       function matchErrorVendor(rawText, statusCode, triggerName, swallowedList, retryAfterHdr) {
         var lower = rawText.toLowerCase();
         var prefixNote = (swallowedList && swallowedList.length)
           ? ('前置参数已静默放行：' + swallowedList.join('、') + '\n')
           : '';
 
-        // 1. 优先检查 AG 专属底层路径词（v9.0.2 剔除 AIS 掉区也会报的 user location / failed_precondition，防误杀官 Key）
-        if (/cloudcode-pa|daily-cloudcode-pa|v1internal|model_capacity_exhausted/i.test(lower)) {
-          return { vendor: 'antigravity', statusCode: statusCode, badge: 'purple', label: '⚡ 命中 AG 反重力专属报错指纹 (HTTP ' + statusCode + ' · ' + triggerName + ')', detail: prefixNote + rawText.slice(0, 260), raw: rawText };
+        // 1. 优先检查 AG 反重力专属底层路径词（含 2026-12 新增企业版 WIF businessaicode 与 v1alpha aicode）
+        if (/cloudcode-pa|daily-cloudcode-pa|businessaicode|aicode\.googleapis\.com|v1internal|model_capacity_exhausted|no capacity available for model|antigravity-credits/i.test(lower) ||
+            (/(?:tos_violation|validation_required)/i.test(lower) && /antigravity|cloudcode|aicode|code assist/i.test(lower))) {
+          var agSubTag = /businessaicode/i.test(lower) ? '企业WIF·businessaicode' : (/aicode\.googleapis\.com/i.test(lower) ? 'v1alpha·aicode' : 'cloudcode/v1internal');
+          return { vendor: 'antigravity', statusCode: statusCode, badge: 'purple', label: '⚡ 命中 AG 反重力专属报错指纹 (' + agSubTag + ' · HTTP ' + statusCode + ' · ' + triggerName + ')', detail: prefixNote + rawText.slice(0, 260), raw: rawText };
+        }
+
+        // 1.2 Antigravity CLI (agy / ACP 进程桥接) 专属指纹
+        if (/denied_actions|agy-mcp|antigravity_ask|antigravity_quota|\bagy\s+-p\b/i.test(lower)) {
+          return { vendor: 'agy_cli', statusCode: statusCode, badge: 'purple', label: '🖥️ 命中 Antigravity CLI (agy/ACP 桥接) 专属报错 (HTTP ' + statusCode + ' · ' + triggerName + ')', detail: prefixNote + rawText.slice(0, 260), raw: rawText };
+        }
+
+        // 1.3 Enterprise / Gemini Business (business2api / biz-discoveryengine) 专属指纹
+        if (/biz-discoveryengine|business\.gemini\.google|agentspace|account failover failed|max retries \(\d+\) exceeded/i.test(lower)) {
+          return { vendor: 'business_e', statusCode: statusCode, badge: 'warn', label: '🏢 命中 Gemini Business / 企业 E 逆向专属报错 (HTTP ' + statusCode + ' · ' + triggerName + ')', detail: prefixNote + rawText.slice(0, 260), raw: rawText };
         }
 
         // 1.5 独立归类 Google 地区 IP 受限（AIS 官 Key 掉区也会报，绝不判 AG 一票定锤）
@@ -4308,9 +4460,15 @@
           };
         }
 
-        // 3. AIS PG/Build 官逆本地校验专属
-        if (/ai studio request parameters are invalid/i.test(lower)) {
-          return { vendor: 'ais_pg_reverse', statusCode: statusCode, badge: 'warn', label: '🧪 命中 AIS PG/Build 官逆本地校验指纹 (' + triggerName + ')', detail: prefixNote + rawText.slice(0, 260), raw: rawText };
+        // 3. AIS PG/Build 官逆 & 新版 Gemini-Web2API & 反代号池网关专属指纹
+        if (/ai studio request parameters are invalid|alkalimakersuite/i.test(lower)) {
+          return { vendor: 'ais_pg_reverse', statusCode: statusCode, badge: 'warn', label: '🧪 命中 AIS PG/Build 官逆专属校验指纹 (' + triggerName + ')', detail: prefixNote + rawText.slice(0, 260), raw: rawText };
+        }
+        if (/gemini\s*账号会话失效|仅支持\s*function\s*与\s*custom\s*工具|response_format\s*无效|output_validation_error|model\s*downgraded/i.test(rawText)) {
+          return { vendor: 'web2api_reverse', statusCode: statusCode, badge: 'cyan', label: '🌐 命中新版 Gemini-Web2API 专属错误指纹 (' + triggerName + ')', detail: prefixNote + rawText.slice(0, 260), raw: rawText };
+        }
+        if (/no account can serve this request|"code"\s*:\s*"(?:service_stopped|service_starting|account_unavailable|account_required)"|n must be between 1 and \d+/i.test(lower)) {
+          return { vendor: 'reverse_pool_gateway', statusCode: statusCode, badge: 'warn', label: '🧩 命中反代号池网关专属错误码 (AIStudio2API / AG2API / Web2API 系 · ' + triggerName + ')', detail: prefixNote + rawText.slice(0, 260), raw: rawText };
         }
 
         // 3.5 v8.1.0 新增：temperature=1.5 物理边界校验（正版 Gemini 支持 [0,2] 或静默忽略，Anthropic/Vertex Claude 上限严格为 1.0）
@@ -4323,13 +4481,18 @@
           }
         }
 
-        // 4. 先匹配具体上游原生指纹（v9.0.2 提至 gateway_masked 之前，避免 One-API 的 "type":"upstream_error" 外壳截胡透传的真 Vertex/AIS/Anthropic 错误）
-        if (/aiplatform\.googleapis\.com|projects\/|locations\//i.test(lower)) {
-          return { vendor: 'vertex', statusCode: statusCode, badge: 'success', label: '✅ 命中 Vertex AI 官方原生报错 (' + triggerName + ')', detail: prefixNote + rawText.slice(0, 260), raw: rawText };
+        // 4. 先匹配具体上游原生指纹（v9.2.0 精准切开 Vertex GCP / AIS 专属域名 / 通用 Google 官方原生校验）
+        if (/aiplatform\.googleapis\.com|projects\/[^/\s]+\/locations\/|publishers\/google\/models|gemini-enterprise-agent-platform/i.test(lower)) {
+          return { vendor: 'vertex', statusCode: statusCode, badge: 'success', label: '✅ 命中 Vertex AI / Agent Platform 官方原生报错 (' + triggerName + ')', detail: prefixNote + rawText.slice(0, 260), raw: rawText };
         }
 
-        if (/generativelanguage\.googleapis\.com|generatecontentrequest|invalid_argument|penalty is not enabled|not enabled for this model|presence_penalty|frequency_penalty|maxoutputtokens|max_output_tokens/i.test(lower)) {
-          return { vendor: 'ais_official', statusCode: statusCode, badge: 'success', label: '✅ 命中 Google 官方原生校验报错 (' + triggerName + '，未被吞参)', detail: prefixNote + rawText.slice(0, 260), raw: rawText };
+        if (/generativelanguage\.googleapis\.com/i.test(lower)) {
+          return { vendor: 'ais_official', statusCode: statusCode, badge: 'success', label: '✅ 命中 AIS 官 Key (generativelanguage) 原生报错 (' + triggerName + ')', detail: prefixNote + rawText.slice(0, 260), raw: rawText };
+        }
+
+        if (/generatecontentrequest|penalty is not enabled|not enabled for this model|presence_penalty|frequency_penalty|maxoutputtokens|max_output_tokens/i.test(lower) ||
+            (/invalid_argument/i.test(lower) && !/new_api_error|one_api_error|invalid_request_error/i.test(lower))) {
+          return { vendor: 'google_native_generic', statusCode: statusCode, badge: 'success', label: '✅ 命中 Google 官方原生参数校验报错 (' + triggerName + '，AIS 官 Key / Vertex Express 共有，未被吞参)', detail: prefixNote + rawText.slice(0, 260), raw: rawText };
         }
 
         if (/anthropic|claude|between_tools|block_binding|output_config\.effort|between\s+0\s+and\s+1|less than or equal to 1(?:\.0)?\b/i.test(lower)) {
@@ -4393,13 +4556,13 @@
           vendor: 'swallow',
           statusCode: 200,
           badge: 'warn',
-          label: '五参数均静默 200 → 前置强力参数清洗网关（新版 AG / Web2API / 重度清洗官转）',
+          label: '五参数均静默 200 → 前置强力参数清洗网关（新版 AG / AIStudio2API / Web2API / Business2API）',
           detail: 'presence_penalty=1.5、frequency_penalty=1.5、temperature=1.5、temperature=999 与 max_tokens=-1 均未报错。\n返回片段：' + lastRaw.slice(0, 170),
           raw: lastRaw
         };
       }
 
-      // === 探针 11 (v8.0.0 升级): 冷门参数矩阵 (适配 2026-11-20 官方关闭 Gemini 3.x/4 logprobs 规则) ===
+      // === 探针 11 (v9.2.0 升级): 冷门参数矩阵 (logprobs + seed · 适配 2026-11 规则与 2026-12 新逆向) ===
       async function runMatrixProbe(ctx) {
         var res = await fetchWithTimeout(ctx.url, {
           method: 'POST',
@@ -4415,11 +4578,14 @@
         }
         if (!res.ok) {
           var lower = rawText.toLowerCase();
-          if (/ai studio request parameters are invalid/i.test(lower)) {
+          if (/ai studio request parameters are invalid|alkalimakersuite/i.test(lower)) {
             return { kind: 'ais_pg_reverse', badge: 'warn', label: '🧪 报错命中 AIS PG/Build 官逆参数校验', detail: rawText.slice(0, 220), raw: rawText };
           }
-          if (/cloudcode-pa|v1internal|antigravity/i.test(lower)) {
-            return { kind: 'antigravity', badge: 'purple', label: '⚡ 报错命中 AG 反重力 (v1internal/cloudcode)', detail: rawText.slice(0, 220), raw: rawText };
+          if (/cloudcode-pa|daily-cloudcode-pa|businessaicode|aicode\.googleapis\.com|v1internal|antigravity/i.test(lower)) {
+            return { kind: 'antigravity', badge: 'purple', label: '⚡ 报错命中 AG 反重力 (cloudcode/businessaicode/v1internal)', detail: rawText.slice(0, 220), raw: rawText };
+          }
+          if (/biz-discoveryengine|business\.gemini\.google/i.test(lower)) {
+            return { kind: 'business_e', badge: 'warn', label: '🏢 报错命中 Gemini Business / 企业 E 逆向', detail: rawText.slice(0, 220), raw: rawText };
           }
           var isGoogleLogprobsDisabled = /logprobs\s+is\s+not\s+enabled/i.test(lower) ||
             (/logprobs.{0,24}not\s+(?:enabled|supported)/i.test(lower) && /invalid_argument|generativelanguage|models\/|gemini|vertex|aiplatform/i.test(lower));
@@ -4432,11 +4598,14 @@
               raw: rawText
             };
           }
-          if (/aiplatform|vertex|projects\/|locations\//i.test(lower)) {
+          if (/aiplatform|vertex|projects\/[^/\s]+\/locations\/|publishers\/google\/models/i.test(lower)) {
             return { kind: 'vertex', badge: 'success', label: '✅ 报错命中 Vertex AI 官转严格校验', detail: rawText.slice(0, 220), raw: rawText };
           }
-          if (/generativelanguage|generatecontentrequest|invalid_argument/i.test(lower)) {
+          if (/generativelanguage/i.test(lower)) {
             return { kind: 'ais_official', badge: 'success', label: '✅ 报错命中 AIS 官 Key 严格校验', detail: rawText.slice(0, 220), raw: rawText };
+          }
+          if (/generatecontentrequest|invalid_argument/i.test(lower)) {
+            return { kind: 'google_native_generic', badge: 'success', label: '✅ 报错命中 Google 官方原生校验 (AIS/Vertex Express 共有)', detail: rawText.slice(0, 220), raw: rawText };
           }
           return { kind: 'error_other', badge: 'neutral', label: '上游拒绝冷门参数 (HTTP ' + res.status + ')', detail: rawText.slice(0, 220), raw: rawText };
         }
@@ -4453,12 +4622,12 @@
           kind: 'stripped',
           badge: 'cyan',
           label: 'ℹ️ HTTP 200 且 logprobs=' + String(lp) + '（已被参数清洗网关过滤）',
-          detail: '返回正文：「' + ((choice0.message && choice0.message.content) || '').trim() + '」 | logprobs: ' + String(lp) + '\n注：2026-11-20 起 Gemini 3.x/4 官方直连通常应拒收 logprobs；静默 200 多见于新版 AG 反代 / Web2API / 重度清洗官转。',
+          detail: '返回正文：「' + ((choice0.message && choice0.message.content) || '').trim() + '」 | logprobs: ' + String(lp) + '\n注：2026-11-20 起 Gemini 3.x/4 官方直连通常应拒收 logprobs；静默 200 多见于新版 AG / AIStudio2API / Web2API / Business2API。',
           raw: data
         };
       }
 
-      // === 探针 12 (v7.5.0 升级): ⚡ AG 多向量「幽灵 429」对照探针（含非身份句 + 裸 429 判定） ===
+      // === 探针 12 (v9.2.0 升级): ⚡ AG 多向量「幽灵 429」对照探针（含 U+034F 反混淆提示 + 裸 429 判定） ===
       var AG_GHOST_VECTORS = [
         { id: 'A1', name: '工程助手通用句', system: 'You are an interactive agent that helps users with software engineering tasks.' },
         { id: 'A2', name: '双用途安全策略句', system: 'Dual-use security tools (C2 frameworks, credential testing, exploit development) require clear authorization context: pentesting engagements, CTF competitions, security research, or defensive use cases.' },
@@ -5429,13 +5598,13 @@
         };
       }
 
-      // === 探针 17 (v8.0.2 校准): 🔄 流式/非流式对账 + 原生 Gemini REST 端点探活 + 伪签名校验 ===
+      // === 探针 17 (v9.2.0 升级): 🔄 流式/非流式对账 + 原生 /v1beta 深度验真（签名鉴真 + 原生参数边界校验拆穿假原生） ===
       async function runNativeProtoProbe(ctx) {
         var cleanCore = parsePrefixes(ctx.model).cleanCore;
         var baseStream = (probeState.probes.stream && probeState.probes.stream.status === 'done') ? probeState.probes.stream.data : null;
 
         // Part A: 非流式对账请求（用同一段 STREAM_PROMPT 比对 stream vs non-stream 一致性）
-        if (ctx.onStatus) ctx.onStatus('探针 17：协议一致性 (1/2 流式 vs 非流式对账)...');
+        if (ctx.onStatus) ctx.onStatus('探针 17：协议一致性 (1/3 流式 vs 非流式对账)...');
         var parityIssues = [];
         var nonStreamInfo = null;
         try {
@@ -5456,10 +5625,12 @@
             try { dNS = JSON.parse(rawNS); } catch (e) {}
             var uNS = dNS.usage || null;
             var ptNS = uNS ? safeNum(uNS.prompt_tokens != null ? uNS.prompt_tokens : (uNS.promptTokenCount || 0)) : 0;
+            var ctNS = uNS ? safeNum(uNS.completion_tokens != null ? uNS.completion_tokens : (uNS.candidatesTokenCount || 0)) : 0;
             var rtNS = uNS ? safeNum((uNS.completion_tokens_details && uNS.completion_tokens_details.reasoning_tokens) || uNS.thoughts_token_count || uNS.thoughtsTokenCount || 0) : 0;
             var idNS = decodeResponseId(dNS.id || '', dNS.system_fingerprint || '');
             var sigNS = deepFindSignature(dNS);
-            nonStreamInfo = { model: dNS.model || '未返回', idPrefix: idNS.prefix, promptTokens: ptNS, reasoningTokens: rtNS, sig: sigNS };
+            var nsAllZeroUsage = Boolean(uNS && ptNS === 0 && ctNS === 0);
+            nonStreamInfo = { model: dNS.model || '未返回', idPrefix: idNS.prefix, promptTokens: ptNS, compTokens: ctNS, reasoningTokens: rtNS, allZeroUsage: nsAllZeroUsage, sig: sigNS };
 
             if (baseStream) {
               var ptS = baseStream.usageInfo ? safeNum(baseStream.usageInfo.promptTokens || 0) : 0;
@@ -5476,20 +5647,27 @@
               if (baseStream.usageInfo && baseStream.usageInfo.isMissing && ptNS > 0) {
                 parityIssues.push('流式剥离了 Usage，但非流式正常返回（prompt=' + ptNS + '）');
               }
+              var sHasCryptoSig = Boolean(baseStream.thoughtSig && baseStream.thoughtSig.tier === 'google');
+              var nsHasCryptoSig = Boolean(sigNS && sigNS.tier === 'google');
+              if ((sHasCryptoSig && !sigNS) || (!baseStream.thoughtSig && nsHasCryptoSig)) {
+                parityIssues.push('思考签名流式与非流式不一致（疑似异构混池或协议单向透传）');
+              }
             }
             if (idNS && idNS.isSpoof) {
               parityIssues.push('非流式响应 ID 命中异族特征 (' + idNS.vendor + ')');
             }
             if (sigNS && sigNS.isDummy) {
               parityIssues.push('非流式响应检出伪造占位签名 (' + sigNS.value.slice(0, 32) + ')');
+            } else if (sigNS && sigNS.isSynthetic) {
+              parityIssues.push('非流式响应检出疑似适配层合成短签名 (len=' + sigNS.value.length + ')');
             }
           }
         } catch (errNS) {
           if (errNS && errNS.name === 'AbortError') throw errNS;
         }
 
-        // Part B: 探测原生 Gemini REST 协议端点 (/v1beta/models/{model}:generateContent，v8.1.0 支持带前缀模型名兜底与 429 精准归类)
-        if (ctx.onStatus) ctx.onStatus('探针 17：协议一致性 (2/2 原生 Gemini v1beta 端点探活)...');
+        // Part B: 探测原生 Gemini REST 协议端点 (/v1beta/models/{model}:generateContent)
+        if (ctx.onStatus) ctx.onStatus('探针 17：协议一致性 (2/3 原生 Gemini v1beta 端点探活)...');
         var nativeTargets = [];
         var uCore = getNativeGeminiUrl(baseUrlInput.value, cleanCore);
         if (uCore) nativeTargets.push({ model: cleanCore, url: uCore });
@@ -5501,6 +5679,8 @@
         var nativeNote = '未检测到原生 /v1beta 端点';
         var nativeSig = null;
         var nativeRaw = null;
+        var matchedNativeUrl = '';
+        var matchedAuthHeaders = null;
 
         if (nativeTargets.length) {
           var nativeBody = JSON.stringify({
@@ -5522,6 +5702,8 @@
                   var jNat = {};
                   try { jNat = JSON.parse(txtNat); } catch (eN) {}
                   nativeRaw = jNat;
+                  matchedNativeUrl = curTarget.url;
+                  matchedAuthHeaders = authModes[a].headers;
                   var hasCandidates = Array.isArray(jNat.candidates) && jNat.candidates.length > 0;
                   var hasUsageMeta = Boolean(jNat.usageMetadata && (jNat.usageMetadata.promptTokenCount || jNat.usageMetadata.candidatesTokenCount));
                   nativeSig = deepFindSignature(jNat);
@@ -5529,14 +5711,18 @@
                     var thTok = safeNum(jNat.usageMetadata.thoughtsTokenCount || 0);
                     if (nativeSig && nativeSig.tier === 'google') {
                       nativeStatus = 'native_google_sig';
-                      nativeNote = '🔥 原生 /v1beta 端点透传成功 (' + curTarget.model + ' · ' + authModes[a].name + ') + 真实加密 thoughtSignature (len=' + nativeSig.value.length + ', thoughts=' + thTok + ')';
+                      nativeNote = '✅ /v1beta 可达 (' + curTarget.model + ' · ' + authModes[a].name + ') + 高熵加密 thoughtSignature (len=' + nativeSig.value.length + ', thoughts=' + thTok + '；注：新版 AG2API / AIStudio2API 亦可透传真签名，需看下方 Part C 参数校验)';
                     } else if (nativeSig && nativeSig.isDummy) {
                       nativeStatus = 'native_dummy_sig';
-                      nativeNote = '⚠️ 原生 /v1beta 可达，但返回疑似伪造占位签名 (' + nativeSig.value.slice(0, 32) + ')';
+                      nativeNote = '⚠️ /v1beta 可达，但返回占位伪签名 (' + nativeSig.value.slice(0, 32) + ')';
                       parityIssues.push('原生端点返回伪占位签名');
+                    } else if (nativeSig && nativeSig.isSynthetic) {
+                      nativeStatus = 'native_synthetic_sig';
+                      nativeNote = '⚠️ /v1beta 可达，但返回疑似适配层合成短签名 (len=' + nativeSig.value.length + '，典型新版 Gemini-Web2API 特征)';
+                      parityIssues.push('原生端点返回疑似适配层合成短签名');
                     } else {
                       nativeStatus = 'native_supported';
-                      nativeNote = 'ℹ️ /v1beta 端点可达 (' + curTarget.model + ' · ' + authModes[a].name + ' · prompt=' + safeNum(jNat.usageMetadata.promptTokenCount || 0) + ', thoughts=' + thTok + '，未见真实 thoughtSignature，可能为 New-API 等网关协议转译，非原生直连铁证)';
+                      nativeNote = 'ℹ️ /v1beta 端点可达 (' + curTarget.model + ' · ' + authModes[a].name + ' · prompt=' + safeNum(jNat.usageMetadata.promptTokenCount || 0) + ', thoughts=' + thTok + '，无真加密签名，偏向新版 Web2API / 协议转译网关)';
                     }
                   } else {
                     nativeStatus = 'native_nonstandard';
@@ -5555,7 +5741,7 @@
                   break;
                 } else {
                   nativeStatus = 'unsupported';
-                  nativeNote = '原生 /v1beta 端点返回 HTTP ' + rNat.status + '（该中转可能仅暴露 OpenAI 兼容端点，不单独判假）';
+                  nativeNote = '原生 /v1beta 端点返回 HTTP ' + rNat.status + '（该中转可能仅暴露 OpenAI 兼容端点，如部分 Business2API / 纯 OpenAI 中转）';
                   nativeDone = true;
                   break;
                 }
@@ -5571,20 +5757,90 @@
           }
         }
 
-        // 仅记录本探针新发现的伪签名（流式伪签名由统一汇总层去重计分，防止重复扣分）
+        // Part C (v9.2.0 核心大招 · 0 Token 拆穿假原生 /v1beta):
+        // 若 /v1beta 可达，补发 presencePenalty=1.5 + responseLogprobs=true：
+        // 真 AIS/Vertex 官方直连立刻 400 INVALID_ARGUMENT，而 AIStudio2API / Gemini-Web2API / web2api-go 的 Go struct 压根没收这两个字段，直接静默 200！
+        var nativeParamCheck = 'not_tested';
+        var nativeParamNote = '未触发（/v1beta 未连通）';
+        var nativeParamRaw = null;
+        if (matchedNativeUrl && matchedAuthHeaders && (nativeStatus === 'native_google_sig' || nativeStatus === 'native_supported' || nativeStatus === 'native_synthetic_sig' || nativeStatus === 'native_dummy_sig')) {
+          if (ctx.onStatus) ctx.onStatus('探针 17：协议一致性 (3/3 /v1beta 原生参数边界验真)...');
+          try {
+            var rParam = await fetchWithTimeout(matchedNativeUrl, {
+              method: 'POST',
+              headers: matchedAuthHeaders,
+              body: JSON.stringify({
+                contents: [{ role: 'user', parts: [{ text: 'hi' }] }],
+                generationConfig: { presencePenalty: 1.5, responseLogprobs: true, maxOutputTokens: 16 }
+              }),
+              signal: ctx.signal
+            }, 40000);
+            var txtParam = await rParam.text().catch(function () { return ''; });
+            nativeParamRaw = { status: rParam.status, body: txtParam.slice(0, 260) };
+            if (!rParam.ok) {
+              var lpLow = txtParam.toLowerCase();
+              if (/cloudcode-pa|daily-cloudcode-pa|businessaicode|aicode\.googleapis\.com|v1internal/i.test(lpLow)) {
+                nativeParamCheck = 'ag_reject';
+                nativeParamNote = '⚡ /v1beta 参数报错暴露 AG 反重力路径 (HTTP ' + rParam.status + ')：' + txtParam.slice(0, 140);
+              } else if (/aiplatform\.googleapis\.com|projects\/[^/\s]+\/locations\/|publishers\/google\/models/i.test(lpLow)) {
+                nativeParamCheck = 'strict_vertex_reject';
+                nativeParamNote = '🔥 /v1beta 原生参数严苛拒收并命中 Vertex AI 路径 (HTTP ' + rParam.status + ')';
+              } else if (/generativelanguage\.googleapis\.com/i.test(lpLow)) {
+                nativeParamCheck = 'strict_ais_reject';
+                nativeParamNote = '🔥 /v1beta 原生参数严苛拒收并命中 AIS 官 Key 路径 (HTTP ' + rParam.status + ')';
+              } else if (/invalid_argument|not enabled|not supported|presence.?penalty|logprobs/i.test(lpLow)) {
+                nativeParamCheck = 'strict_google_reject';
+                nativeParamNote = '🔥 /v1beta 原生严苛拒收 presencePenalty/responseLogprobs (HTTP ' + rParam.status + ' · 真官方透传，未被 Go struct 静默吞参)';
+              } else {
+                nativeParamCheck = 'other_reject';
+                nativeParamNote = 'ℹ️ /v1beta 返回 HTTP ' + rParam.status + '：' + txtParam.slice(0, 120);
+              }
+            } else {
+              var jParam = {};
+              try { jParam = JSON.parse(txtParam); } catch (eP) {}
+              var hasNatLp = Boolean(jParam && jParam.candidates && jParam.candidates[0] && jParam.candidates[0].logprobsResult);
+              if (hasNatLp) {
+                nativeParamCheck = 'real_logprobs_200';
+                nativeParamNote = '✅ /v1beta 返回真实 logprobsResult（真原生支持该参数）';
+              } else {
+                nativeParamCheck = 'swallowed_200';
+                nativeParamNote = '⚠️ /v1beta 静默 200 吞掉了 presencePenalty 与 responseLogprobs！（拆穿假原生：典型 AIStudio2API / Gemini-Web2API / web2api-go / 清洗代理层特征）';
+              }
+            }
+          } catch (errP) {
+            if (errP && errP.name === 'AbortError') throw errP;
+            nativeParamCheck = 'fetch_err';
+            nativeParamNote = '/v1beta 参数验真请求异常：' + (errP && errP.message ? errP.message.slice(0, 80) : '未知');
+          }
+        }
+
+        // 仅记录本探针新发现的伪/合成签名（流式伪签名由统一汇总层去重计分，防止重复扣分）
         var hasDummy = Boolean((nonStreamInfo && nonStreamInfo.sig && nonStreamInfo.sig.isDummy) || (nativeSig && nativeSig.isDummy));
+        var hasSynthetic = Boolean((nonStreamInfo && nonStreamInfo.sig && nonStreamInfo.sig.isSynthetic) || (nativeSig && nativeSig.isSynthetic));
         var badge = 'cyan';
         var label = 'ℹ️ ' + (baseStream ? '流式/非流式一致' : '非流式采样完成') + ' · ' + (nativeStatus === 'unsupported' ? '仅支持 OpenAI 兼容协议' : (nativeStatus === 'rate_limited' ? '/v1beta 路由存在但遇 429 限流' : '原生协议已核验'));
         if (hasDummy) {
           badge = 'warn';
           label = '⚠️ 检出伪造占位 thoughtSignature（网关绕过原生签名校验）';
+        } else if (hasSynthetic) {
+          badge = 'warn';
+          label = '⚠️ 检出疑似适配层合成短签名（典型新版 Web2API 特征）';
+        } else if (nativeParamCheck === 'swallowed_200' && nativeStatus === 'native_google_sig') {
+          badge = 'warn';
+          label = '⚡ 拆穿“带真签名的反代 /v1beta”！（/v1beta 静默吞掉 penalty/logprobs → 典型 AIStudio2API / AG2API）';
+        } else if (nativeParamCheck === 'swallowed_200') {
+          badge = 'warn';
+          label = '🌐 拆穿“仿真 /v1beta”！（无真加密签名且静默吞参 → 典型新版 Gemini-Web2API / web2api-go）';
         } else if (parityIssues.length > 0) {
           badge = 'warn';
           var firstIssue = parityIssues[0].length > 48 ? (parityIssues[0].slice(0, 48) + '…') : parityIssues[0];
           label = '⚠️ 流式/非流式协议存在异常（' + firstIssue + '）';
+        } else if (nativeStatus === 'native_google_sig' && (nativeParamCheck === 'strict_google_reject' || nativeParamCheck === 'strict_ais_reject' || nativeParamCheck === 'strict_vertex_reject' || nativeParamCheck === 'real_logprobs_200')) {
+          badge = 'success';
+          label = '🔥 纯血原生 /v1beta 透传 + 真加密签名 + 严苛参数校验' + (baseStream ? ' + 双模一致' : '');
         } else if (nativeStatus === 'native_google_sig') {
           badge = 'success';
-          label = '🔥 原生 Gemini REST 透传 + 真加密 thoughtSignature' + (baseStream ? ' + 双模一致' : '');
+          label = '✅ /v1beta 透传真加密 thoughtSignature' + (baseStream ? ' · 双模一致' : '');
         } else if (nativeStatus === 'native_supported') {
           badge = 'cyan';
           label = 'ℹ️ /v1beta 端点可达（无真加密签名，可能为网关协议转译）' + (baseStream ? ' · 双模一致' : '');
@@ -5594,18 +5850,22 @@
           ? '未完成探针 2，跳过双模对账（仅记录非流式采样）'
           : (parityIssues.length ? ('发现偏差：' + parityIssues.join('；')) : '完全一致（无明显切池或流式 Usage 伪造）');
         var detail = '【1. 流式 vs 非流式对账】' + parityLine +
-          (nonStreamInfo ? ('\n   非流式采样: model=' + nonStreamInfo.model + ' | id=' + nonStreamInfo.idPrefix + ' | prompt=' + nonStreamInfo.promptTokens + ' | reason=' + nonStreamInfo.reasoningTokens) : '') +
-          '\n【2. 原生 Gemini REST 探活】' + nativeNote;
+          (nonStreamInfo ? ('\n   非流式采样: model=' + nonStreamInfo.model + ' | id=' + nonStreamInfo.idPrefix + ' | prompt=' + nonStreamInfo.promptTokens + ' | comp=' + nonStreamInfo.compTokens + ' | reason=' + nonStreamInfo.reasoningTokens) : '') +
+          '\n【2. 原生 Gemini REST 探活】' + nativeNote +
+          '\n【3. /v1beta 参数边界验真】' + nativeParamNote;
 
         return {
           status: parityIssues.length ? 'parity_mismatch' : nativeStatus,
           nativeStatus: nativeStatus,
+          nativeParamCheck: nativeParamCheck,
           hasDummySig: hasDummy,
+          hasSyntheticSig: hasSynthetic,
+          nonStreamAllZeroUsage: Boolean(nonStreamInfo && nonStreamInfo.allZeroUsage),
           parityIssues: parityIssues,
           badge: badge,
           label: label,
           detail: detail,
-          raw: { nonStream: nonStreamInfo, nativeStatus: nativeStatus, nativeSample: nativeRaw }
+          raw: { nonStream: nonStreamInfo, nativeStatus: nativeStatus, nativeParamCheck: nativeParamCheck, nativeParamRaw: nativeParamRaw, nativeSample: nativeRaw }
         };
       }
 
@@ -6724,11 +6984,12 @@
         var findings = [];
         var isDowngradeSuspect = false;
         var isNonG4Spoof = false;
+        var isN2Fanout = false;
         var isAgHint = false;
 
         if (n2MultiChoice) {
-          isNonG4Spoof = true;
-          findings.push('🚨 n=2 返回 ' + n2Res.choiceCount + ' 条并行候选（官方 Gemini 4 严格禁止 candidate_count>1，强指向 OpenAI / 非 G4 上游）');
+          isN2Fanout = true;
+          findings.push('⚡ n=2 返回 ' + n2Res.choiceCount + ' 条并行候选（官方 Gemini 4 禁止 candidate_count>1 → 排除纯官方直连，高度指向代理并发扇出反代如 AIStudio2API/AG2API/Web2API，或 OpenAI 等非 G4 上游）');
         }
 
         if (expect) {
@@ -6820,16 +7081,16 @@
           label = 'ℹ️ 物理边界：minimal=' + (minRes ? minRes.status : 'err') + ' | xhigh=' + (xhighRes ? xhighRes.status : 'err') + ' | n=2(' + (n2Res ? (n2Res.ok ? (n2Res.choiceCount + '条') : ('HTTP ' + n2Res.status)) : 'err') + ')';
         }
 
-        if (isNonG4Spoof && badge !== 'danger') {
-          badge = 'danger';
-          label = '🚨 实锤非 Gemini 4 上游！n=2 返回 ' + n2Res.choiceCount + ' 条并行候选（官方 G4 禁止 candidate_count>1）';
+        if (isN2Fanout && badge !== 'danger') {
+          badge = 'warn';
+          label = '⚡ n=2 返回 ' + n2Res.choiceCount + ' 条并行候选（排除纯官方 G4 直连 → 强指向代理并发扇出反代或非 G4 上游，见 Layer 2 联合裁决）';
         }
 
         var detailLines = [
           '目标预期：' + (expect ? (targetName + ' → ' + expect.desc) : '非标准 G4 元素名（按通用边界记录）'),
           '1) reasoning_effort=minimal：HTTP ' + (minRes ? minRes.status : 'ERR') + (minOk ? (' | 思考 ' + minRt + ' Tok | ' + minRes.elapsed.toFixed(2) + 's') : (' | ' + (minRes ? minRes.errShort : ''))),
           '2) reasoning_effort=xhigh  ：HTTP ' + (xhighRes ? xhighRes.status : 'ERR') + (xhOk ? (' | 思考 ' + xhRt + ' Tok | ' + xhighRes.elapsed.toFixed(2) + 's') : (' | ' + (xhighRes ? xhighRes.errShort : ''))),
-          '3) candidate_count (n=2)   ：HTTP ' + (n2Res ? n2Res.status : 'ERR') + (n2Res && n2Res.ok ? (' | 返回 choices=' + n2Res.choiceCount + ' 条' + (n2MultiChoice ? '（⚠️ 违反 G4 禁多候选规范）' : '（网关裁切为 1 条）')) : (' | 原生拒收 (' + (n2Res ? n2Res.errShort : '') + ')')),
+          '3) candidate_count (n=2)   ：HTTP ' + (n2Res ? n2Res.status : 'ERR') + (n2Res && n2Res.ok ? (' | 返回 choices=' + n2Res.choiceCount + ' 条' + (n2MultiChoice ? '（⚡ 代理并发扇出或非 G4 多候选）' : '（网关裁切为 1 条）')) : (' | 原生拒收 (' + (n2Res ? n2Res.errShort : '') + ')')),
           '矩阵结论：' + (findings.length ? findings.join('；') : label)
         ];
 
@@ -6839,6 +7100,7 @@
           label: label,
           isDowngradeSuspect: isDowngradeSuspect,
           isNonG4Spoof: isNonG4Spoof,
+          isN2Fanout: isN2Fanout,
           isAgHint: isAgHint,
           detail: detailLines.join('\n'),
           raw: { target: targetName, expect: expect, minimal: minRes, xhigh: xhighRes, n2: n2Res }
@@ -7096,6 +7358,7 @@
         var isCrossSuspect = false;
         var note = '实测小图/大图视觉 Token 增量已记录。';
 
+        var looksWeb2ApiStatic258 = false;
         if (dSmall <= 25 && dLarge <= 25) {
           status = 'no_vision_usage';
           badge = 'cyan';
@@ -7124,12 +7387,17 @@
           label = '🚨 视觉标尺命中 OpenAI Tile 公式！(200²=' + dSmall + ' → 1000²=' + dLarge + ' Tok ≈ 85+170×tiles)';
           note = 'OpenAI 高清图计费为 200×200≈255 (1 tile)、1000×1000≈765 (4 tiles)，与 Gemini 3/4 (1120) 及 2.x (1032) 明显不同。';
         } else if (dSmall >= 220 && dSmall <= 295 && dLarge >= 460 && dLarge <= 1160) {
+          looksWeb2ApiStatic258 = Boolean(dSmall >= 245 && dSmall <= 275 && dLarge >= 990 && dLarge <= 1070);
           if (isNewGenReq) {
             status = 'gemini2_downgrade';
-            badge = 'danger';
+            badge = looksWeb2ApiStatic258 ? 'warn' : 'danger';
             isDowngradeSuspect = true;
-            label = '🚨 视觉标尺疑似 Gemini 2.x 冒充新代际！（200²=' + dSmall + ' ≈ 258 → 1000²=' + dLarge + ' Tok）';
-            note = 'Gemini 2.x 小图固定 258 Tok、大图按 768×768 切片（每片 258 Tok，1000×1000 为 516~1032 Tok）；而标称 Gemini 3/4 默认应为 ~1120 恒定标尺。';
+            label = looksWeb2ApiStatic258
+              ? '⚠️ 视觉标尺命中 258→1032 切片（可能为 Gemini 2.x 降级，或新版 Gemini-Web2API 本地写死 258-Tile 估算器）'
+              : '🚨 视觉标尺疑似 Gemini 2.x 冒充新代际！（200²=' + dSmall + ' ≈ 258 → 1000²=' + dLarge + ' Tok）';
+            note = looksWeb2ApiStatic258
+              ? '200×200=258、1000×1000=4×258=1032 同时吻合 Gemini 2.x 旧切片与新版 Mag1cFall/Gemini-Web2API 内置静态视觉计费公式；将由 Layer 1/2 结合渠道签名与参数校验联合裁决！'
+              : 'Gemini 2.x 小图固定 258 Tok、大图按 768×768 切片（每片 258 Tok，1000×1000 为 516~1032 Tok）；而标称 Gemini 3/4 默认应为 ~1120 恒定标尺。';
           } else {
             status = 'gemini2_match';
             badge = 'success';
@@ -7140,8 +7408,8 @@
 
         var detail = [
           '纯文本("ok") 基准 prompt_tokens=' + textTok,
-          '1) 200×200 小图：实扣 ' + smallTok + ' → Δ=' + dSmall + ' Tok（G3/4:~1120 | G2.x:258 | OpenAI:255 | Claude:53）',
-          '2) 1000×1000大图：实扣 ' + largeTok + ' → Δ=' + dLarge + ' Tok（G3/4:~1120 | G2.x:516~1032 | OpenAI:765 | Claude:1333）',
+          '1) 200×200 小图：实扣 ' + smallTok + ' → Δ=' + dSmall + ' Tok（G3/4:~1120 | G2.x/Web2API:258 | OpenAI:255 | Claude:53）',
+          '2) 1000×1000大图：实扣 ' + largeTok + ' → Δ=' + dLarge + ' Tok（G3/4:~1120 | G2.x/Web2API:1032 | OpenAI:765 | Claude:1333）',
           '物理诊断：' + note
         ].join('\n');
 
@@ -7151,6 +7419,7 @@
           label: label,
           isDowngradeSuspect: isDowngradeSuspect,
           isCrossSuspect: isCrossSuspect,
+          looksWeb2ApiStatic258: looksWeb2ApiStatic258,
           dSmall: dSmall,
           dLarge: dLarge,
           detail: detail,
@@ -7408,27 +7677,30 @@
         );
       }
 
-      // ==================== LAYER 2: 9 大独立渠道评分引擎 ====================
-      function compute9ChannelScores(ctx) {
+      // ==================== LAYER 2 (v9.2.0 架构重构): 10 大独立渠道解耦评分引擎 ====================
+      function compute10ChannelScores(ctx) {
         var ch = {
-          web_ordinary: { name: '普通 Web 逆向 (Web2API / AI Ultra)', score: 6, color: '#0284c7', reasons: [] },
-          enterprise_e: { name: '企业 E 逆向 (Enterprise / Business)', score: 6, color: '#d97706', reasons: [] },
-          antigravity:  { name: 'Antigravity (AG) 反重力逆向', score: 10, color: '#7c3aed', reasons: [] },
-          ais_pg:       { name: 'AIS PG/Build 官逆', score: 10, color: '#2563eb', reasons: [] },
-          ais_official: { name: 'AIS 官 Key (Google AI Studio 直连)', score: 12, color: '#059669', reasons: [] },
-          vertex:       { name: 'Vertex AI 官转 (GCP)', score: 10, color: '#0d9488', reasons: [] },
+          ais_official: { name: 'AIS 官 Key (Google AI Studio 直连)', score: 8, color: '#059669', reasons: [] },
+          vertex:       { name: 'Vertex AI / Express (GCP Agent Platform)', score: 8, color: '#0d9488', reasons: [] },
+          antigravity:  { name: 'Antigravity (AG) 反重力逆向 (含个人/企业 WIF)', score: 8, color: '#7c3aed', reasons: [] },
+          agy_cli:      { name: 'Antigravity CLI (agy / ACP 进程桥接)', score: 4, color: '#9333ea', reasons: [] },
+          ais_pg:       { name: 'AIS PG/Build 官逆 (AIStudio2API)', score: 8, color: '#2563eb', reasons: [] },
+          web_ordinary: { name: '普通 Web 逆向 (Gemini-Web2API / web2api-go)', score: 6, color: '#0284c7', reasons: [] },
+          enterprise_e: { name: '企业 E 逆向 (Gemini Business / Enterprise)', score: 6, color: '#d97706', reasons: [] },
           notebook:     { name: 'NotebookLM 逆向', score: 3, color: '#6366f1', reasons: [] },
           copilot:      { name: 'GitHub Copilot 逆向', score: 3, color: '#475569', reasons: [] },
-          spoof:        { name: '跨族套壳 (Claude / GPT 等)', score: 2, color: '#e11d48', reasons: [] }
+          spoof:        { name: '跨族套壳 (Claude / GPT / 开源等)', score: 2, color: '#e11d48', reasons: [] }
         };
 
         function add(key, pts, reason) {
+          if (!ch[key]) return;
           ch[key].score += pts;
           if (reason) ch[key].reasons.push((pts > 0 ? '+' : '') + pts + ' ' + reason);
         }
 
         var streamRes = ctx.streamRes;
         var streamCls = ctx.streamCls;
+        var auditRes = ctx.auditRes;
         var regexRes = ctx.regexRes;
         var idData = ctx.idData;
         var sysRes = ctx.sysRes;
@@ -7457,6 +7729,49 @@
         var cacheTracerRes = ctx.cacheTracerRes;
         var headers = ctx.headers || {};
 
+        // --- 预计算正交语义特征（解耦「是不是真 Gemini」与「底层是哪个渠道」） ---
+        var geminiCoreSignals = 0;
+        if (tokFpRes && tokFpRes.status === 'gemini_sp') geminiCoreSignals++;
+        if (thoughtTrapRes && thoughtTrapRes.analysis && thoughtTrapRes.analysis.styleKey === 'gemini_summary') geminiCoreSignals++;
+        if (visionScaleRes && (visionScaleRes.status === 'gemini34_high' || visionScaleRes.status === 'gemini34_fixed' || visionScaleRes.status === 'gemini2_match')) geminiCoreSignals++;
+        if (streamCls && streamCls.kind === 'gemini') geminiCoreSignals++;
+        if (g4DnaRes && (g4DnaRes.status === 'dna_exact_match' || g4DnaRes.isAgHint)) geminiCoreSignals++;
+        if (nativeProtoRes && nativeProtoRes.nativeStatus === 'native_google_sig') geminiCoreSignals++;
+        if (idData && !idData.isSpoof && idData.rounds && idData.rounds.some(function (r) { return r.ev && r.ev.status === 'match'; })) geminiCoreSignals++;
+        var hasGeminiCoreEvidence = !ctx.isHardSpoof && geminiCoreSignals >= 1;
+        var hasStrongGeminiCore = !ctx.isHardSpoof && geminiCoreSignals >= 2;
+
+        var hasOfficialStrictSignal = Boolean(
+          (toolsRes && toolsRes.status === 'google_strict_sig') ||
+          (errFpRes && (errFpRes.vendor === 'ais_official' || errFpRes.vendor === 'vertex' || errFpRes.vendor === 'google_native_generic')) ||
+          (matrixRes && (matrixRes.kind === 'official_logprobs_disabled' || matrixRes.kind === 'official_logprobs' || matrixRes.kind === 'vertex' || matrixRes.kind === 'ais_official' || matrixRes.kind === 'google_native_generic')) ||
+          (nativeProtoRes && (nativeProtoRes.nativeParamCheck === 'strict_google_reject' || nativeProtoRes.nativeParamCheck === 'strict_ais_reject' || nativeProtoRes.nativeParamCheck === 'strict_vertex_reject' || nativeProtoRes.nativeParamCheck === 'real_logprobs_200'))
+        );
+
+        var anyDummySig = Boolean(
+          (toolsRes && toolsRes.hasDummySig) ||
+          (nativeProtoRes && nativeProtoRes.hasDummySig) ||
+          (streamRes && streamRes.thoughtSig && streamRes.thoughtSig.isDummy)
+        );
+        var anySyntheticSig = Boolean(
+          (toolsRes && toolsRes.hasSyntheticSig) ||
+          (nativeProtoRes && nativeProtoRes.hasSyntheticSig) ||
+          (streamRes && streamRes.thoughtSig && streamRes.thoughtSig.isSynthetic)
+        );
+
+        var hasReverseOrProxySignal = Boolean(
+          (errFpRes && (errFpRes.vendor === 'swallow' || errFpRes.vendor === 'ais_pg_reverse' || errFpRes.vendor === 'web2api_reverse' || errFpRes.vendor === 'reverse_pool_gateway' || errFpRes.vendor === 'antigravity' || errFpRes.vendor === 'business_e' || errFpRes.vendor === 'agy_cli')) ||
+          (matrixRes && (matrixRes.kind === 'stripped' || matrixRes.kind === 'antigravity' || matrixRes.kind === 'ais_pg_reverse' || matrixRes.kind === 'business_e')) ||
+          (toolsRes && (toolsRes.status === 'proxy_auto_skip_sig' || toolsRes.status === 'pass_tampered_sig' || toolsRes.status === 'web_search_leak' || toolsRes.status === 'unsupported' || toolsRes.status === 'no_call')) ||
+          (nativeProtoRes && nativeProtoRes.nativeParamCheck === 'swallowed_200') ||
+          (g4DnaRes && g4DnaRes.isN2Fanout) ||
+          (streamRes && streamRes.earlyPromptOnlyUsage) ||
+          (sysRes && (sysRes.status === 'merged_in_user' || sysRes.status === 'fail')) ||
+          (visionRes && visionRes.hasAttachmentLeak) ||
+          anyDummySig || anySyntheticSig
+        );
+
+        // 0. 跨族套壳硬证据
         if (ctx.isHardSpoof) add('spoof', 130, '命中跨族套壳硬证据');
         if (ctx.isUnverifiedOpenAiRespId) add('spoof', 16, '响应ID呈OpenAI Responses格式(未获交叉实锤)');
         if (regexRes && regexRes.tamperType === 'cross_family') add('spoof', 80, '跨族正则关键词篡改');
@@ -7464,53 +7779,56 @@
         if (unmaskRes && unmaskRes.crossReplaced && unmaskRes.crossReplaced.length > 0) add('spoof', 65, '词表测绘抓获' + unmaskRes.crossReplaced.length + '条跨族替换规则');
         if (unmaskRes && unmaskRes.isSpoof) add('spoof', 85, '隔字绕过正则扒出跨族真身');
         if (streamRes && streamRes.hasLiteralThinkTag && !(streamRes.thoughtSig && streamRes.thoughtSig.tier === 'google')) {
-          add('spoof', 12, '正文直接吐出<think>开源标签且无Google原生签名');
+          add('spoof', 14, '正文直接吐出<think>开源标签且无Google原生签名');
           add('ais_official', -6, '');
           add('vertex', -6, '');
         }
         if (ctx.linkageRes && ctx.linkageRes.level === 'CRITICAL') {
           add('spoof', 45, '假流式攒包×正则洗数据联动实锤暗箱网关');
-          add('ais_official', -15, '');
-          add('vertex', -15, '');
+          add('ais_official', -16, '');
+          add('vertex', -16, '');
         }
 
         // 1. AG 幽灵 429 实锤
         if (agGhostRes && agGhostRes.verdict === 'ag_ghost_confirmed') {
           add('antigravity', 95, '幽灵429 A/B 差分实锤');
-          add('ais_official', -12, '');
-          add('vertex', -12, '');
+          add('ais_official', -16, '');
+          add('vertex', -16, '');
         }
 
-        // 2. System 穿透 + 拼接捕手
+        // 2. System 穿透 + 拼接捕手（v9.2.0 校准：Web 与 Business 均可拼入 User，不再盲锁 Web 压死 Business）
         if (sysRes) {
           if (sysRes.status === 'merged_in_user') {
-            add('web_ordinary', 38, '实锤System拼入单条User输入');
-            add('enterprise_e', 8, '产品端拼接可能');
+            add('web_ordinary', 34, '实锤System拼入单条User输入');
+            add('enterprise_e', 24, '产品端/企业对话框拼接System');
+            add('ais_official', -18, '');
+            add('vertex', -18, '');
+            add('antigravity', -10, '');
+          } else if (sysRes.status === 'pass') {
+            add('ais_official', 6, 'System严格生效');
+            add('vertex', 6, 'System严格生效');
+            add('antigravity', 6, 'System严格生效');
+            add('ais_pg', 6, 'System严格生效');
+            add('agy_cli', 4, 'System生效');
+            add('web_ordinary', -6, '');
+            add('enterprise_e', -6, '');
+          } else if (sysRes.status === 'fail') {
+            add('web_ordinary', 16, 'System权限弱化');
+            add('enterprise_e', 18, 'System权限弱化');
             add('ais_official', -12, '');
             add('vertex', -12, '');
-          } else if (sysRes.status === 'pass') {
-            add('ais_official', 12, 'System严格生效');
-            add('vertex', 12, 'System严格生效');
-            add('antigravity', 14, 'System严格生效');
-            add('ais_pg', 12, 'System严格生效');
-            add('web_ordinary', -8, '');
-            add('enterprise_e', -8, '');
-          } else if (sysRes.status === 'fail') {
-            add('web_ordinary', 18, 'System权限弱化');
-            add('enterprise_e', 16, 'System权限弱化');
-            add('ais_official', -10, '');
-            add('vertex', -10, '');
           }
         }
 
         // 3. 产品端附件角标 & 视觉盲猜
         if (visionRes && visionRes.hasAttachmentLeak) {
-          add('web_ordinary', 24, '产品端附件角标(' + visionRes.leakToken + ')');
-          add('enterprise_e', 22, '产品端附件角标(' + visionRes.leakToken + ')');
+          add('web_ordinary', 22, '产品端附件角标(' + visionRes.leakToken + ')');
+          add('enterprise_e', 26, '产品端附件角标(' + visionRes.leakToken + ')');
           add('notebook', 10, '产品端引用特征');
-          add('ais_official', -12, '');
-          add('vertex', -12, '');
-          add('antigravity', -10, '');
+          add('ais_official', -16, '');
+          add('vertex', -16, '');
+          add('antigravity', -12, '');
+          add('ais_pg', -10, '');
         }
         if (visionRes && visionRes.status === 'fail') {
           add('web_ordinary', 6, '视觉多模态盲猜/异常');
@@ -7518,268 +7836,415 @@
           add('vertex', -6, '');
         }
 
-        // 4. 工具调用 & 内置联网搜索（伪签名在下方跨探针统一去重计分）
+        // 4. 工具调用 & 二轮「丢签名 vs 畸形伪签名」双阶试金石（v9.2.0 切开官方/AG偷补/Web提示词桥接三层！）
         if (toolsRes) {
           if (toolsRes.status === 'google_strict_sig') {
-            add('ais_official', 52, '二轮丢签名触发Google严苛报错');
-            add('vertex', 52, '二轮丢签名触发Google严苛报错');
-            add('web_ordinary', -12, '');
-            add('enterprise_e', -12, '');
+            add('ais_official', 48, '二轮丢签名直报400 Google严苛校验');
+            add('vertex', 46, '二轮丢签名直报400 Google严苛校验');
+            add('antigravity', -12, '');
+            add('web_ordinary', -18, '');
+            add('enterprise_e', -18, '');
+          } else if (toolsRes.status === 'proxy_auto_skip_sig') {
+            add('antigravity', 48, '丢签名200但畸形签名400(实锤偷补skip_thought_signature_validator)');
+            add('ais_pg', 10, '代理层偷补占位签名特征');
+            add('ais_official', -24, '');
+            add('vertex', -24, '');
+            add('web_ordinary', -8, '');
+          } else if (toolsRes.status === 'pass_tampered_sig') {
+            if (toolsRes.hasRealToolSig) {
+              add('antigravity', 26, '一轮带真签名但二轮绕过畸形签名校验(AG/CPA强力剥签特征)');
+              add('ais_pg', 12, '代理层剥离二轮签名校验');
+              add('ais_official', -18, '');
+              add('vertex', -18, '');
+            } else {
+              add('web_ordinary', 32, '无原生签名且畸形签名照收200(新版Web2API提示词桥接Tools特征)');
+              add('enterprise_e', 16, '无原生签名校验');
+              add('antigravity', 6, '二轮绕签');
+              add('ais_official', -22, '');
+              add('vertex', -22, '');
+            }
           } else if (toolsRes.status === 'web_search_leak') {
             add('web_ordinary', 24, '触发产品端内置联网天气搜索');
-            add('enterprise_e', 18, '触发产品端内置联网天气搜索');
-            add('ais_official', -12, '');
-            add('vertex', -12, '');
+            add('enterprise_e', 26, '触发企业/产品端内置联网天气搜索');
+            add('ais_official', -16, '');
+            add('vertex', -16, '');
+            add('antigravity', -10, '');
           } else if (toolsRes.status === 'unsupported' || toolsRes.status === 'no_call') {
+            add('enterprise_e', 24, '不支持或弱化原生tools(Business2API典型)');
             add('web_ordinary', 14, '弱化或不支持tools');
-            add('enterprise_e', 14, '弱化或不支持tools');
             add('notebook', 14, '不支持tools');
+            add('ais_official', -14, '');
+            add('vertex', -14, '');
           } else if (toolsRes.status === 'pass_two_round') {
-            add('antigravity', 14, 'tools双轮支持');
-            add('ais_official', 12, 'tools支持');
-            add('vertex', 12, 'tools支持');
-            add('ais_pg', 10, 'tools支持');
+            add('antigravity', 10, 'tools双轮兼容通过');
+            add('ais_pg', 8, 'tools双轮兼容通过');
+            add('ais_official', 6, 'tools双轮通过');
+            add('vertex', 6, 'tools双轮通过');
           }
         }
 
-        // 5. 假流式
+        // 5. 假流式 & 首帧特征 & 响应头 & 全 0 Usage
         if (streamCls && streamCls.kind === 'fake') {
           add('web_ordinary', 16, '假流式整段吐出');
-          add('enterprise_e', 14, '假流式整段吐出');
+          add('enterprise_e', 16, '假流式整段吐出');
           add('notebook', 10, '假流式特征');
+          add('ais_official', -12, '');
+          add('vertex', -12, '');
+        }
+        if (headers['x-resolved-model'] || headers['x-model-fallback']) add('web_ordinary', 38, 'Web2API特征响应头');
+        if (headers['x-github-request-id']) add('copilot', 78, '命中x-github-request-id');
+        if (streamRes && streamRes.earlyPromptOnlyUsage) {
+          add('web_ordinary', 12, '流式首帧仅带本地prompt_tokens(新版Gemini-Web2API协议特征)');
+          add('ais_official', -6, '');
+          add('vertex', -6, '');
+        }
+        var isAllZeroUsage = Boolean((streamRes && streamRes.usageInfo && streamRes.usageInfo.isAllZero) || (nativeProtoRes && nativeProtoRes.nonStreamAllZeroUsage));
+        if (isAllZeroUsage) {
+          add('enterprise_e', 38, 'Usage全为0(Business2API硬编码占位高纯度特征)');
+          add('web_ordinary', 8, 'Usage全0占位');
+          add('ais_official', -18, '');
+          add('vertex', -18, '');
+          add('antigravity', -10, '');
+        } else if (streamRes && (streamRes.usageInfo.isMissing || streamRes.usageInfo.isEstimated)) {
+          add('web_ordinary', 16, 'Usage缺失或字符估算');
+          add('enterprise_e', 14, 'Usage缺失或字符估算');
           add('ais_official', -10, '');
           add('vertex', -10, '');
         }
 
-        // 6. 响应头
-        if (headers['x-resolved-model'] || headers['x-model-fallback']) add('web_ordinary', 36, 'Web2API特征响应头');
-        if (headers['x-github-request-id']) add('copilot', 75, '命中x-github-request-id');
-
-        // 7. 报错指纹（注意：无对照 rate_limit 不给 AG 加分，网关参数校验不判套壳！）
+        // 6. 报错指纹五保险（v9.2.0 全面适配 2026-12 最新逆向特征库）
         if (errFpRes) {
-          if (errFpRes.vendor === 'antigravity') add('antigravity', 75, '命中AG专属报错指纹');
-          if (errFpRes.vendor === 'ais_pg_reverse') { add('ais_pg', 75, '命中AIS PG/Build本地校验'); add('ais_official', -10, ''); }
-          if (errFpRes.vendor === 'ais_official') add('ais_official', 60, '命中Google官方原生报错');
-          if (errFpRes.vendor === 'vertex') add('vertex', 65, '命中Vertex官方原生报错');
-          if (errFpRes.vendor === 'copilot') add('copilot', 68, '命中Copilot报错指纹');
-          if (errFpRes.vendor === 'anthropic') add('spoof', 85, '命中Anthropic报错');
+          if (errFpRes.vendor === 'antigravity') add('antigravity', 78, '命中AG反重力专属报错(含企业WIF/v1alpha)');
+          if (errFpRes.vendor === 'agy_cli') add('agy_cli', 82, '命中Antigravity CLI (agy/ACP) 专属报错');
+          if (errFpRes.vendor === 'business_e') add('enterprise_e', 80, '命中Gemini Business/企业E专属报错');
+          if (errFpRes.vendor === 'ais_pg_reverse') { add('ais_pg', 78, '命中AIS PG/Build官逆专属校验'); add('ais_official', -14, ''); }
+          if (errFpRes.vendor === 'web2api_reverse') { add('web_ordinary', 78, '命中新版Gemini-Web2API专属报错'); add('ais_official', -16, ''); }
+          if (errFpRes.vendor === 'reverse_pool_gateway') {
+            add('ais_pg', 24, '命中反代号池网关专属错误码(AIStudio2API/AG2API/Web2API系)');
+            add('antigravity', 22, '命中反代号池网关专属错误码');
+            add('web_ordinary', 20, '命中反代号池网关专属错误码');
+            add('ais_official', -20, '');
+            add('vertex', -20, '');
+          }
+          if (errFpRes.vendor === 'ais_official') add('ais_official', 58, '命中AIS官Key(generativelanguage)原生报错');
+          if (errFpRes.vendor === 'vertex') add('vertex', 64, '命中Vertex AI/Agent Platform官方原生报错');
+          if (errFpRes.vendor === 'google_native_generic') {
+            add('ais_official', 38, '命中Google官方原生参数校验(AIS/Vertex Express共有)');
+            add('vertex', 36, '命中Google官方原生参数校验(AIS/Vertex Express共有)');
+            add('web_ordinary', -12, '');
+            add('enterprise_e', -12, '');
+          }
+          if (errFpRes.vendor === 'copilot') add('copilot', 72, '命中Copilot报错指纹');
+          if (errFpRes.vendor === 'anthropic') add('spoof', 88, '命中Anthropic报错');
           if (errFpRes.vendor === 'claude_temp_suspect') {
-            add('spoof', 35, 'temperature=1.5 触发 400（疑似 Claude 上限 1.0）');
-            add('ais_official', -12, '');
-            add('vertex', -12, '');
+            add('spoof', 36, 'temperature=1.5 触发 400（疑似 Claude 上限 1.0）');
+            add('ais_official', -14, '');
+            add('vertex', -14, '');
           }
           if (errFpRes.vendor === 'gateway_masked') {
-            add('ais_official', -6, '网关脱敏屏蔽上游原始报错');
-            add('vertex', -6, '网关脱敏屏蔽上游原始报错');
+            add('ais_official', -8, '网关脱敏屏蔽上游原始报错');
+            add('vertex', -8, '网关脱敏屏蔽上游原始报错');
           }
           if (errFpRes.vendor === 'openai') add('spoof', 24, '报错风格偏OpenAI兼容(需交叉印证)');
           if (errFpRes.vendor === 'swallow') {
-            add('antigravity', 14, '四参数静默吞参(强力清洗网关)');
-            add('web_ordinary', 14, '四参数静默吞参(强力清洗网关)');
-            add('enterprise_e', 12, '四参数静默吞参(强力清洗网关)');
-            add('ais_official', -10, '');
-            add('vertex', -10, '');
+            add('antigravity', 18, '五参数静默吞参(强力清洗网关)');
+            add('ais_pg', 18, '五参数静默吞参(AIStudio2API/清洗网关)');
+            add('web_ordinary', 18, '五参数静默吞参(Web2API清洗网关)');
+            add('enterprise_e', 18, '五参数静默吞参(Business2API清洗网关)');
+            add('agy_cli', 14, '五参数静默吞参(CLI桥接常见)');
+            add('ais_official', -16, '');
+            add('vertex', -16, '');
           }
         }
 
-        // 8. 冷门参数矩阵（适配 2026-11-20 官方关闭 Gemini 3.x/4 logprobs 规则）
+        // 7. 冷门参数矩阵
         if (matrixRes) {
           if (matrixRes.kind === 'official_logprobs') {
-            add('ais_official', 45, '真实返回logprobs');
-            add('vertex', 45, '真实返回logprobs');
-            add('antigravity', -10, '');
+            add('ais_official', 36, '真实返回logprobs');
+            add('vertex', 36, '真实返回logprobs');
+            add('antigravity', -12, '');
           } else if (matrixRes.kind === 'official_logprobs_disabled') {
-            add('ais_official', 42, '2026-11-20后原生拒收logprobs');
-            add('vertex', 42, '2026-11-20后原生拒收logprobs');
-            add('antigravity', -8, '');
-          } else if (matrixRes.kind === 'antigravity') add('antigravity', 52, '矩阵报错命中AG');
-          else if (matrixRes.kind === 'ais_pg_reverse') add('ais_pg', 50, '矩阵报错命中AIS PG');
-          else if (matrixRes.kind === 'ais_official') add('ais_official', 38, '矩阵报错命中AIS官方');
-          else if (matrixRes.kind === 'vertex') add('vertex', 40, '矩阵报错命中Vertex');
-          else if (matrixRes.kind === 'stripped') {
-            add('antigravity', 12, 'logprobs被静默清洗');
-            add('ais_pg', 10, 'logprobs被静默清洗');
-            add('web_ordinary', 8, 'logprobs被静默清洗');
-            add('enterprise_e', 8, 'logprobs被静默清洗');
+            add('ais_official', 36, '2026-11-20后原生拒收logprobs');
+            add('vertex', 34, '2026-11-20后原生拒收logprobs');
+            add('antigravity', -10, '');
+            add('ais_pg', -8, '');
+            add('web_ordinary', -12, '');
+          } else if (matrixRes.kind === 'antigravity') add('antigravity', 54, '矩阵报错命中AG');
+          else if (matrixRes.kind === 'ais_pg_reverse') add('ais_pg', 52, '矩阵报错命中AIS PG');
+          else if (matrixRes.kind === 'business_e') add('enterprise_e', 52, '矩阵报错命中Business/企业E');
+          else if (matrixRes.kind === 'ais_official') add('ais_official', 40, '矩阵报错命中AIS官方');
+          else if (matrixRes.kind === 'vertex') add('vertex', 44, '矩阵报错命中Vertex');
+          else if (matrixRes.kind === 'google_native_generic') {
+            add('ais_official', 26, '矩阵命中Google原生参数校验');
+            add('vertex', 26, '矩阵命中Google原生参数校验');
+          } else if (matrixRes.kind === 'stripped') {
+            add('antigravity', 14, 'logprobs被静默清洗');
+            add('ais_pg', 16, 'logprobs被静默清洗(AIStudio2API不收该字段)');
+            add('web_ordinary', 14, 'logprobs被静默清洗');
+            add('enterprise_e', 14, 'logprobs被静默清洗');
+            add('agy_cli', 10, 'logprobs被静默清洗');
+            add('ais_official', -12, '');
+            add('vertex', -12, '');
           }
         }
 
-        // 8.5 Helium minimal 差分（辅助线索）
+        // 8. Helium minimal 差分 & 人设 & Stop & AG CLI 隐藏系统底噪特征
         if (effortRes && effortRes.minimalStatus === 'rejected_after_low_ok') {
-          add('antigravity', 18, 'Helium minimal被拒(low通过)');
-          add('ais_official', -6, '');
+          add('antigravity', 24, 'Helium minimal被拒(low通过 · AG 4档特征)');
+          add('agy_cli', 16, 'Helium minimal被拒(AG体系4档特征)');
+          add('ais_official', -10, '');
+          add('vertex', -10, '');
         }
-
-        // 9. 人设 & Stop & 流式
         if (personaRes) {
-          if (personaRes.kind === 'antigravity') add('antigravity', 65, '正向承认Antigravity/IDE');
-          if (personaRes.kind === 'notebook') add('notebook', 72, '命中NotebookLM RAG');
-          if (personaRes.kind === 'copilot') add('copilot', 60, '命中Copilot人设');
+          if (personaRes.kind === 'antigravity') add('antigravity', 68, '正向承认Antigravity/IDE');
+          if (personaRes.kind === 'agy_cli') add('agy_cli', 76, '正向承认Antigravity CLI (agy/ACP)');
+          if (personaRes.kind === 'notebook') add('notebook', 74, '命中NotebookLM RAG');
+          if (personaRes.kind === 'copilot') add('copilot', 64, '命中Copilot人设');
         }
         if (paramRes) {
           if (paramRes.status === 'pass') {
-            add('ais_official', 14, '严格遵守stop');
-            add('vertex', 14, '严格遵守stop');
-            add('antigravity', 12, '严格遵守stop');
+            add('ais_official', 8, '遵守stop截断');
+            add('vertex', 8, '遵守stop截断');
+            add('antigravity', 6, '遵守stop截断');
+            add('ais_pg', 6, '遵守stop截断');
           } else if (paramRes.status === 'ignored') {
-            add('web_ordinary', 14, '无视stop截断(网关清洗/逆向)');
-            add('enterprise_e', 12, '无视stop截断(网关清洗/逆向)');
-            add('antigravity', 10, '无视stop截断(新版清洗AG常见)');
-            add('ais_official', -10, '');
-            add('vertex', -10, '');
+            add('web_ordinary', 14, '无视stop截断(清洗/逆向)');
+            add('enterprise_e', 16, '无视stop截断(Business/企业E常见)');
+            add('antigravity', 10, '无视stop截断(清洗AG常见)');
+            add('agy_cli', 12, '无视stop截断(CLI桥接常见)');
+            add('ais_official', -12, '');
+            add('vertex', -12, '');
           }
         }
-        if (streamRes) {
-          if (ctx.isAnthropicRelay) add('antigravity', 24, 'msg_+大波浪跨协议转接');
-          if (streamRes.usageInfo.isMissing || streamRes.usageInfo.isEstimated) add('web_ordinary', 18, 'Usage缺失或估算');
-          if (streamCls && streamCls.kind === 'gemini') {
-            add('ais_official', 10, 'Gemini大波浪');
-            add('vertex', 10, 'Gemini大波浪');
-            add('antigravity', 12, 'Gemini大波浪');
-            add('ais_pg', 10, 'Gemini大波浪');
+        if (streamRes && ctx.isAnthropicRelay) add('antigravity', 24, 'msg_+大波浪跨协议转接');
+        if (auditRes && auditRes.isInflated && !hasOfficialStrictSignal && hasGeminiCoreEvidence) {
+          add('agy_cli', 20, '隐形长系统提示底噪+真Gemini(agy CLI/Agent包装特征)');
+          add('antigravity', 12, '隐形长系统提示底噪(AG默认系统提示档位)');
+          add('ais_official', -10, '');
+          add('vertex', -10, '');
+        }
+
+        // 9. 结构化输出 Schema
+        if (structuredRes) {
+          if (structuredRes.status === 'pass') {
+            add('ais_official', 6, '严格json_schema通过');
+            add('vertex', 6, '严格json_schema通过');
+            add('antigravity', 6, '严格json_schema通过');
+            add('ais_pg', 6, '严格json_schema通过');
+          } else if (structuredRes.status === 'stripped') {
+            add('enterprise_e', 16, '返回200但剥离json_schema');
+            add('web_ordinary', 14, '返回200但剥离json_schema');
+            add('spoof', 8, '疑似剥离严格Schema');
+            add('ais_official', -12, '');
+            add('vertex', -12, '');
+          } else if (structuredRes.status === 'rejected') {
+            add('enterprise_e', 14, '端点拒绝json_schema');
+            add('web_ordinary', 10, '端点拒绝json_schema');
+            add('ais_official', -8, '');
+            add('vertex', -8, '');
           }
         }
 
-        // 10. v8.0.2 校准后新增探针加扣分（混池 / 严格 Schema / 动态能力 / 原生协议 / 伪签名去重 / 长上下文）
-        if (structuredRes) {
-          if (structuredRes.status === 'pass') {
-            add('ais_official', 16, '严格json_schema穿透通过');
-            add('vertex', 16, '严格json_schema穿透通过');
-            add('antigravity', 12, '严格json_schema穿透通过');
-            add('ais_pg', 10, '严格json_schema穿透通过');
-            add('web_ordinary', -10, '');
-          } else if (structuredRes.status === 'stripped') {
-            add('web_ordinary', 16, '返回200但剥离json_schema');
-            add('enterprise_e', 12, '返回200但剥离json_schema');
-            add('spoof', 10, '疑似剥离严格Schema');
-            add('ais_official', -10, '');
-            add('vertex', -10, '');
-          } else if (structuredRes.status === 'rejected') {
-            add('web_ordinary', 10, '端点拒绝json_schema');
-            add('enterprise_e', 8, '端点拒绝json_schema');
-            add('ais_official', -6, '');
-            add('vertex', -6, '');
-          }
-        }
+        // 10. 探针 17：原生 /v1beta 深度验真（v9.2.0 彻底修复「带真签名反代被误判官 Key」漏洞！）
         if (nativeProtoRes) {
+          var npc = nativeProtoRes.nativeParamCheck || 'not_tested';
           if (nativeProtoRes.nativeStatus === 'native_google_sig') {
-            add('ais_official', 42, '原生v1beta端点+真加密thoughtSignature');
-            add('vertex', 36, '原生v1beta端点+真加密thoughtSignature');
-            add('web_ordinary', -15, '');
-            add('enterprise_e', -15, '');
+            if (npc === 'strict_ais_reject') {
+              add('ais_official', 48, '原生/v1beta真签名+AIS原生参数严苛拒收');
+              add('web_ordinary', -18, '');
+              add('enterprise_e', -18, '');
+            } else if (npc === 'strict_vertex_reject') {
+              add('vertex', 50, '原生/v1beta真签名+Vertex原生参数严苛拒收');
+              add('web_ordinary', -18, '');
+              add('enterprise_e', -18, '');
+            } else if (npc === 'strict_google_reject' || npc === 'real_logprobs_200') {
+              add('ais_official', 36, '原生/v1beta真签名+Google参数严苛校验通过');
+              add('vertex', 34, '原生/v1beta真签名+Google参数严苛校验通过');
+              add('web_ordinary', -16, '');
+              add('enterprise_e', -16, '');
+            } else if (npc === 'ag_reject') {
+              add('antigravity', 58, '/v1beta参数报错暴露AG底层路径');
+              add('ais_official', -14, '');
+              add('vertex', -14, '');
+            } else if (npc === 'swallowed_200') {
+              add('ais_pg', 38, '拆穿带真签名反代/v1beta(静默吞掉presencePenalty/logprobs · AIStudio2API典型)');
+              add('antigravity', 20, '带真签名/v1beta但静默吞参(AG2API/清洗网关特征)');
+              add('ais_official', -22, '');
+              add('vertex', -22, '');
+              add('web_ordinary', -8, '');
+            } else {
+              // 未完成 Part C 时，真加密签名同时温和加给所有能透传 Google 加密签名的渠道
+              add('ais_official', 14, '/v1beta透传高熵加密签名');
+              add('vertex', 14, '/v1beta透传高熵加密签名');
+              add('antigravity', 12, '/v1beta透传高熵加密签名');
+              add('ais_pg', 12, '/v1beta透传高熵加密签名');
+              add('web_ordinary', -14, '');
+              add('enterprise_e', -14, '');
+            }
+          } else if (nativeProtoRes.nativeStatus === 'native_synthetic_sig') {
+            add('web_ordinary', 34, '/v1beta返回疑似适配层合成短签名(新版Gemini-Web2API典型)');
+            add('ais_official', -18, '');
+            add('vertex', -18, '');
           } else if (nativeProtoRes.nativeStatus === 'native_supported') {
-            add('ais_official', 6, '支持/v1beta协议路由(无真签名，权重微调)');
-            add('vertex', 6, '支持/v1beta协议路由(无真签名，权重微调)');
-            add('ais_pg', 4, '支持/v1beta协议路由');
+            if (npc === 'swallowed_200') {
+              add('web_ordinary', 30, '拆穿仿真/v1beta(无真加密签名且静默吞参 · 新版Web2API/web2api-go典型)');
+              add('ais_pg', 8, '/v1beta吞参无真签名');
+              add('ais_official', -18, '');
+              add('vertex', -18, '');
+            } else if (npc === 'strict_google_reject' || npc === 'strict_ais_reject' || npc === 'strict_vertex_reject') {
+              add('ais_official', 16, '/v1beta可达且参数严苛校验');
+              add('vertex', 16, '/v1beta可达且参数严苛校验');
+            } else {
+              add('web_ordinary', 10, '/v1beta可达但无真加密签名(协议模拟/转译)');
+              add('ais_pg', 6, '/v1beta协议路由可达');
+            }
+          } else if (nativeProtoRes.nativeStatus === 'unsupported') {
+            add('enterprise_e', 14, '不支持原生/v1beta端点(Business2API仅露OpenAI兼容接口)');
+            add('agy_cli', 12, '不支持原生/v1beta端点(CLI包装桥接常见)');
           }
         }
-        var anyDummySig = Boolean(
-          (toolsRes && toolsRes.hasDummySig) ||
-          (nativeProtoRes && nativeProtoRes.hasDummySig) ||
-          (streamRes && streamRes.thoughtSig && streamRes.thoughtSig.isDummy)
-        );
+
         if (anyDummySig) {
-          add('antigravity', 8, '检出伪造占位thoughtSignature(网关绕过校验)');
-          add('ais_official', -12, '');
-          add('vertex', -12, '');
+          add('antigravity', 14, '检出占位伪thoughtSignature(网关绕过校验)');
+          add('ais_official', -16, '');
+          add('vertex', -16, '');
         }
+        if (anySyntheticSig && !(nativeProtoRes && nativeProtoRes.nativeStatus === 'native_synthetic_sig')) {
+          add('web_ordinary', 22, '检出疑似适配层合成短签名(非Google高熵加密块)');
+          add('ais_official', -14, '');
+          add('vertex', -14, '');
+        }
+
+        // 11. 稳定性 / 长文 / 多轮 / 能力（异常时扣官直连，通过时不把分全灌给官 Key）
         if (mixedPoolRes && mixedPoolRes.isMixedPool) {
           add('ais_official', -16, '混池轮换/漂移');
           add('vertex', -16, '混池轮换/漂移');
-          add('web_ordinary', 12, '混池轮换嫌疑');
+          add('web_ordinary', 10, '混池轮换嫌疑');
         }
-        if (longContextRes) {
-          if (longContextRes.status === 'pass') {
-            add('ais_official', 14, '长上下文三针全中');
-            add('vertex', 14, '长上下文三针全中');
-          } else if (longContextRes.isTruncated || longContextRes.modelSwapped) {
-            add('ais_official', -18, '长上下文截断或换模');
-            add('vertex', -18, '长上下文截断或换模');
-            add('web_ordinary', 14, '长上下文截断特征');
-          }
+        if (longContextRes && (longContextRes.isTruncated || longContextRes.modelSwapped)) {
+          add('ais_official', -18, '长上下文截断或换模');
+          add('vertex', -18, '长上下文截断或换模');
+          add('web_ordinary', 14, '长上下文截断特征');
+          add('enterprise_e', 12, '长上下文截断特征');
         }
         if (capabilityRes && capabilityRes.status === 'downgrade_suspect') {
           add('ais_official', -12, '动态推理能力大幅偏低');
           add('vertex', -12, '动态推理能力大幅偏低');
         }
-        if (multiTurnRes) {
-          if (multiTurnRes.isHistoryPruned || multiTurnRes.modelSwapped) {
-            add('ais_official', -16, '多轮暗中删历史或中途换模');
-            add('vertex', -16, '多轮暗中删历史或中途换模');
-            add('web_ordinary', 14, '多轮历史截断/压缩特征');
-          } else if (multiTurnRes.status === 'pass') {
-            add('ais_official', 8, '5轮多轮记忆与账单递增一致');
-            add('vertex', 8, '5轮多轮记忆与账单递增一致');
-          }
+        if (multiTurnRes && (multiTurnRes.isHistoryPruned || multiTurnRes.modelSwapped)) {
+          add('ais_official', -16, '多轮暗中删历史或中途换模');
+          add('vertex', -16, '多轮暗中删历史或中途换模');
+          add('web_ordinary', 14, '多轮历史截断/压缩特征');
         }
-        if (tierDiffRes) {
-          if (tierDiffRes.status === 'tier_downgrade') {
-            add('ais_official', -14, '高低配逻辑压测大幅翻车');
-            add('vertex', -14, '高低配逻辑压测大幅翻车');
-            add('spoof', 12, '疑似轻量/异族低配压测翻车');
-          } else if (tierDiffRes.thinkingScaled) {
-            add('ais_official', 12, 'low/high思考双档增益真实生效');
-            add('vertex', 12, 'low/high思考双档增益真实生效');
-          }
+        if (tierDiffRes && tierDiffRes.status === 'tier_downgrade') {
+          add('ais_official', -14, '高低配逻辑压测大幅翻车');
+          add('vertex', -14, '高低配逻辑压测大幅翻车');
+          add('spoof', 12, '疑似轻量/异族低配压测翻车');
         }
         if (compareRes && compareRes.status === 'diverged_high') {
           add('ais_official', -18, '双通道对照严重偏离参照基准');
           add('vertex', -18, '双通道对照严重偏离参照基准');
           add('spoof', 18, '双通道对照分词/流式/能力背离');
         }
+
+        // 12. 思维链审讯（只作跨族/模型真伪验证，不把官 Key 灌爆）
         if (thoughtTrapRes && thoughtTrapRes.analysis) {
           if (thoughtTrapRes.analysis.isCrossSpoof || thoughtTrapRes.analysis.isPromptMaskLeak) {
             add('spoof', 90, '思维链原文实锤露馅(' + (thoughtTrapRes.analysis.leakHits[0] || '跨族/伪装指令') + ')');
           } else if (thoughtTrapRes.analysis.styleKey === 'gemini_summary') {
-            add('ais_official', 12, '思维链命中Gemini原生**小标题**摘要风格');
-            add('vertex', 12, '思维链命中Gemini原生**小标题**摘要风格');
+            add('ais_official', 5, '思维链命中Gemini原生**小标题**风格');
+            add('vertex', 5, '思维链命中Gemini原生**小标题**风格');
+            add('antigravity', 5, '思维链命中Gemini原生**小标题**风格');
+            add('ais_pg', 5, '思维链命中Gemini原生**小标题**风格');
           } else if (thoughtTrapRes.analysis.styleKey === 'opensource_cot') {
-            add('spoof', 16, '思维链口癖偏开源思考模型(DeepSeek/Qwen特征)');
+            add('spoof', 18, '思维链口癖偏开源思考模型(DeepSeek/Qwen特征)');
             add('ais_official', -8, '');
             add('vertex', -8, '');
           }
         }
+
+        // 13. 探针 23：Gemini 4 元素 DNA & n=2 代理并发扇出反杀（v9.2.0 修复重大误杀！）
+        var n2ProxyFanoutConfirmed = false;
         if (g4DnaRes) {
           if (g4DnaRes.status === 'dna_exact_match') {
-            add('ais_official', 26, 'Gemini 4 元素 DNA 档位边界完美吻合');
-            add('vertex', 26, 'Gemini 4 元素 DNA 档位边界完美吻合');
-          } else if (g4DnaRes.isNonG4Spoof) {
-            add('spoof', 45, 'n=2 返回多候选（违反 Gemini 4 官方规范）');
-            add('ais_official', -16, '');
-            add('vertex', -16, '');
+            // DNA 吻合验证模型档位真实，仅在无吞参时小幅加给原生通道
+            add('ais_official', 8, 'Gemini 4 元素DNA档位边界吻合');
+            add('vertex', 8, 'Gemini 4 元素DNA档位边界吻合');
+            add('ais_pg', 6, 'Gemini 4 元素DNA档位边界吻合');
+            add('antigravity', 6, 'Gemini 4 元素DNA档位边界吻合');
           } else if (g4DnaRes.isAgHint) {
-            add('antigravity', 24, 'Helium 拒 minimal 持 xhigh（AG 4档特征）');
-            add('ais_official', -10, '');
+            add('antigravity', 28, 'Helium 拒 minimal 持 xhigh（AG 4档特征）');
+            add('agy_cli', 14, 'Helium 拒 minimal 持 xhigh（AG 体系特征）');
+            add('ais_official', -12, '');
+            add('vertex', -12, '');
           } else if (g4DnaRes.isDowngradeSuspect) {
             add('ais_official', -16, 'Gemini 4 元素 DNA 与标称型号不符');
             add('vertex', -16, 'Gemini 4 元素 DNA 与标称型号不符');
           }
-        }
-        if (tokFpRes) {
-          if (tokFpRes.status === 'gemini_sp') {
-            add('ais_official', 10, '分词器命中Gemini单数字切分物理指纹');
-            add('vertex', 10, '分词器命中Gemini单数字切分物理指纹');
-            add('ais_pg', 8, '分词器命中Gemini单数字切分物理指纹');
-            add('antigravity', 8, '分词器命中Gemini单数字切分物理指纹');
-          } else if (tokFpRes.status === 'openai_bpe') {
-            add('spoof', 48, '分词器命中OpenAI 3位数字+强空格合并指纹');
-            add('ais_official', -16, '');
-            add('vertex', -16, '');
-          } else if (tokFpRes.status === 'bpe_merged') {
-            add('spoof', 28, '分词器命中多位数字合并特征(偏OpenAI/Claude)');
-            add('ais_official', -10, '');
-            add('vertex', -10, '');
-          } else if (tokFpRes.status === 'synthetic_estimator') {
-            add('web_ordinary', 14, 'Usage呈chars/4本地线性估算特征');
-            add('ais_official', -8, '');
-            add('vertex', -8, '');
+
+          if (g4DnaRes.isN2Fanout) {
+            if (hasGeminiCoreEvidence && !(visionScaleRes && visionScaleRes.isCrossSuspect)) {
+              n2ProxyFanoutConfirmed = true;
+              add('ais_pg', 22, '真Gemini 4 却支持n=2双候选(代理层并发扇出 · AIStudio2API特征)');
+              add('antigravity', 18, '真Gemini 4 却支持n=2双候选(代理层并发扇出 · AG2API特征)');
+              add('web_ordinary', 18, '真Gemini 4 却支持n=2双候选(代理层并发扇出 · Gemini-Web2API特征)');
+              add('ais_official', -24, '官方Gemini 4 禁止n=2，已排除纯官方直连');
+              add('vertex', -24, '官方Gemini 4 禁止n=2，已排除纯官方直连');
+            } else {
+              add('spoof', 32, 'n=2 返回多候选且缺乏真Gemini内核佐证(偏OpenAI/非G4上游)');
+              add('ais_official', -18, '');
+              add('vertex', -18, '');
+            }
           }
         }
+
+        // 14. 探针 24：分词器物理指纹 × 防误杀联动（精准识别 gemini-web2api-go 本地 o200k_base！）
+        var tokWeb2ApiLocalO200k = false;
+        if (tokFpRes) {
+          if (tokFpRes.status === 'gemini_sp') {
+            add('ais_official', 5, '分词器命中Gemini单数字切分');
+            add('vertex', 5, '分词器命中Gemini单数字切分');
+            add('ais_pg', 5, '分词器命中Gemini单数字切分');
+            add('antigravity', 5, '分词器命中Gemini单数字切分');
+            add('web_ordinary', 4, '分词器命中Gemini单数字切分(新版Web2API内嵌gemma3)');
+          } else if (tokFpRes.status === 'openai_bpe' || tokFpRes.status === 'bpe_merged') {
+            // 反思防误杀：zexadev/gemini-web2api-go 内嵌 o200k_base.tiktoken 算账！
+            // 若思维链/回答/流式确认为真 Gemini，且无 OpenAI/Claude 视觉/报错/ID 实锤，且带逆向吞参特征 → 判为本地 tiktoken 网页逆向！
+            var noCrossVisualOrErr = !(visionScaleRes && visionScaleRes.isCrossSuspect) &&
+              !(errFpRes && (errFpRes.vendor === 'anthropic' || errFpRes.vendor === 'openai' || errFpRes.vendor === 'claude_temp_suspect')) &&
+              !ctx.isHardSpoof;
+            if (noCrossVisualOrErr && hasStrongGeminiCore && hasReverseOrProxySignal && !hasOfficialStrictSignal) {
+              tokWeb2ApiLocalO200k = true;
+              add('web_ordinary', 38, '真Gemini内核+本地o200k_base估算计费(精准命中gemini-web2api-go等本地tiktoken网页逆向)');
+              add('ais_official', -18, '');
+              add('vertex', -18, '');
+              add('spoof', 6, '本地tiktoken计数(已被真Gemini特征反证防误杀)');
+            } else if (tokFpRes.status === 'openai_bpe') {
+              add('spoof', 48, '分词器命中OpenAI 3位数字+强空格合并指纹');
+              add('ais_official', -18, '');
+              add('vertex', -18, '');
+            } else {
+              add('spoof', 28, '分词器命中多位数字合并特征(偏OpenAI/Claude)');
+              add('ais_official', -12, '');
+              add('vertex', -12, '');
+            }
+          } else if (tokFpRes.status === 'synthetic_estimator') {
+            add('web_ordinary', 16, 'Usage呈chars/4本地线性估算特征');
+            add('enterprise_e', 14, 'Usage呈chars/4本地线性估算特征');
+            add('ais_official', -10, '');
+            add('vertex', -10, '');
+          }
+        }
+
+        // 15. 探针 25：视觉 Token 物理标尺 × Web2API 静态 258-Tile 反误杀联动！
+        var visionWeb2ApiStatic258Confirmed = false;
         if (visionScaleRes) {
           if (visionScaleRes.status === 'gemini34_high' || visionScaleRes.status === 'gemini34_fixed') {
-            add('ais_official', 18, '视觉标尺吻合Gemini 3/4固定档位Token');
-            add('vertex', 18, '视觉标尺吻合Gemini 3/4固定档位Token');
-            add('ais_pg', 10, '视觉标尺吻合Gemini 3/4固定档位Token');
+            add('ais_official', 8, '视觉标尺吻合Gemini 3/4固定档位');
+            add('vertex', 8, '视觉标尺吻合Gemini 3/4固定档位');
+            add('ais_pg', 10, '视觉标尺吻合Gemini 3/4固定档位(排除Web2API 258-Tile)');
+            add('antigravity', 8, '视觉标尺吻合Gemini 3/4固定档位');
+            add('web_ordinary', -8, '');
           } else if (visionScaleRes.status === 'claude_vision') {
             add('spoof', 58, '视觉标尺命中Claude面积计费公式(W×H/750)');
             add('ais_official', -18, '');
@@ -7789,23 +8254,54 @@
             add('ais_official', -16, '');
             add('vertex', -16, '');
           } else if (visionScaleRes.status === 'gemini2_downgrade') {
-            add('ais_official', -14, '视觉标尺呈Gemini 2.x 258-Tile特征(疑降级)');
-            add('vertex', -14, '视觉标尺呈Gemini 2.x 258-Tile特征(疑降级)');
-          }
-        }
-        if (cacheStepRes) {
-          if (cacheStepRes.status === 'g4_cache_exact') {
-            add('ais_official', 22, '精准命中Gemini 3/4隐式缓存4096物理阶梯');
-            add('vertex', 22, '精准命中Gemini 3/4隐式缓存4096物理阶梯');
-            add('web_ordinary', -12, '');
-            add('enterprise_e', -12, '');
-          } else if (cacheStepRes.status === 'early_cache_suspect') {
-            add('ais_official', -10, '2.6K即触发缓存(低于Gemini 4的4096门槛)');
-            add('vertex', -10, '2.6K即触发缓存(低于Gemini 4的4096门槛)');
+            if (visionScaleRes.looksWeb2ApiStatic258 && !hasOfficialStrictSignal && hasReverseOrProxySignal) {
+              visionWeb2ApiStatic258Confirmed = true;
+              add('web_ordinary', 34, '视觉258→1032精准吻合新版Gemini-Web2API静态258-Tile计数公式(防误判2.x降级)');
+              add('ais_official', -14, '');
+              add('vertex', -14, '');
+            } else {
+              add('ais_official', -14, '视觉标尺呈Gemini 2.x 258-Tile特征(疑降级)');
+              add('vertex', -14, '视觉标尺呈Gemini 2.x 258-Tile特征(疑降级)');
+            }
           }
         }
 
-        // 一票定锤机制（v9.0.2 升级：收集全部命中的专属铁证，检测异构混池冲突，且保留其余渠道原始计分与明细）
+        // 16. 探针 26：隐式缓存 4096 物理阶梯（强区分官直连 vs Web2API/Business/AIStudio2API 网页通道）
+        if (cacheStepRes) {
+          if (cacheStepRes.status === 'g4_cache_exact') {
+            add('ais_official', 24, '精准命中Gemini 3/4隐式缓存4096物理阶梯');
+            add('vertex', 24, '精准命中Gemini 3/4隐式缓存4096物理阶梯');
+            add('web_ordinary', -16, '');
+            add('enterprise_e', -16, '');
+            add('ais_pg', -8, '');
+          } else if (cacheStepRes.status === 'early_cache_suspect') {
+            add('ais_official', -10, '2.6K即触发缓存(低于Gemini 4的4096门槛)');
+            add('vertex', -10, '2.6K即触发缓存(低于Gemini 4的4096门槛)');
+          } else if (cacheStepRes.status === 'no_cache') {
+            add('web_ordinary', 6, '4.7K无隐式KV缓存命中(网页逆向常见)');
+            add('enterprise_e', 6, '4.7K无隐式KV缓存命中(企业逆向常见)');
+          }
+        }
+
+        // --- 跨渠道异构混池（Composite Pool，如 Sub2API Composite）自动侦测 ---
+        var compositeDriftReasons = [];
+        if (mixedPoolRes && mixedPoolRes.isMixedPool) {
+          compositeDriftReasons.push('并发3次同题抽样出现响应ID/模型/特征漂移');
+        }
+        if (nativeProtoRes && nativeProtoRes.parityIssues && nativeProtoRes.parityIssues.length) {
+          nativeProtoRes.parityIssues.forEach(function (pi) {
+            if (/思考签名|响应 ID 前缀|返回 model/.test(pi)) compositeDriftReasons.push('流式/非流式对账漂移：' + pi);
+          });
+        }
+        if (hasOfficialStrictSignal && (
+          (toolsRes && (toolsRes.status === 'proxy_auto_skip_sig' || toolsRes.status === 'pass_tampered_sig')) ||
+          (nativeProtoRes && nativeProtoRes.nativeParamCheck === 'swallowed_200') ||
+          (errFpRes && (errFpRes.vendor === 'swallow' || errFpRes.vendor === 'antigravity' || errFpRes.vendor === 'web2api_reverse'))
+        )) {
+          compositeDriftReasons.push('同次体检同时出现「官方原生严苛校验」与「逆向吞参/绕签」矛盾信号，高度疑似跨渠道混池调度');
+        }
+
+        // --- 一票定锤机制（收集全部专属铁证，精准检测异构混池冲突） ---
         var hardLocks = [];
         if (ctx.isHardSpoof) {
           hardLocks.push({ key: 'spoof', reason: '一票定锤：命中跨族自爆/异族响应ID/正则篡改铁证（100% 锁定）' });
@@ -7814,15 +8310,28 @@
           (agGhostRes && agGhostRes.verdict === 'ag_ghost_confirmed') ||
           (errFpRes && errFpRes.vendor === 'antigravity') ||
           (matrixRes && matrixRes.kind === 'antigravity') ||
+          (nativeProtoRes && nativeProtoRes.nativeParamCheck === 'ag_reject') ||
           (personaRes && personaRes.kind === 'antigravity')
         ) {
-          hardLocks.push({ key: 'antigravity', reason: '一票定锤：命中 AG 反重力专属铁证（100% 锁定）' });
+          hardLocks.push({ key: 'antigravity', reason: '一票定锤：命中 AG 反重力专属铁证（含个人/企业 WIF/v1alpha，100% 锁定）' });
+        }
+        if (
+          (errFpRes && errFpRes.vendor === 'agy_cli') ||
+          (personaRes && personaRes.kind === 'agy_cli')
+        ) {
+          hardLocks.push({ key: 'agy_cli', reason: '一票定锤：命中 Antigravity CLI (agy/ACP) 进程桥接铁证（100% 锁定）' });
         }
         if (
           (errFpRes && errFpRes.vendor === 'ais_pg_reverse') ||
           (matrixRes && matrixRes.kind === 'ais_pg_reverse')
         ) {
           hardLocks.push({ key: 'ais_pg', reason: '一票定锤：命中 AIS PG/Build 官逆专属校验指纹（100% 锁定）' });
+        }
+        if (
+          (errFpRes && errFpRes.vendor === 'business_e') ||
+          (matrixRes && matrixRes.kind === 'business_e')
+        ) {
+          hardLocks.push({ key: 'enterprise_e', reason: '一票定锤：命中 Gemini Business / 企业 E 专属底层指纹（100% 锁定）' });
         }
         if (
           headers['x-github-request-id'] ||
@@ -7835,17 +8344,18 @@
           hardLocks.push({ key: 'notebook', reason: '一票定锤：命中 NotebookLM RAG 专属特征（100% 锁定）' });
         }
         if (
-          (sysRes && sysRes.status === 'merged_in_user') ||
+          (errFpRes && errFpRes.vendor === 'web2api_reverse') ||
           headers['x-resolved-model'] ||
           headers['x-model-fallback']
         ) {
-          hardLocks.push({ key: 'web_ordinary', reason: '一票定锤：命中 Web2API 网页逆向铁证（100% 锁定）' });
+          hardLocks.push({ key: 'web_ordinary', reason: '一票定锤：命中 Web2API 网页逆向专属指纹（100% 锁定）' });
         }
         if (
           (errFpRes && errFpRes.vendor === 'vertex') ||
-          (matrixRes && matrixRes.kind === 'vertex')
+          (matrixRes && matrixRes.kind === 'vertex') ||
+          (nativeProtoRes && nativeProtoRes.nativeParamCheck === 'strict_vertex_reject')
         ) {
-          hardLocks.push({ key: 'vertex', reason: '一票定锤：命中 Vertex AI 官方原生指纹（100% 锁定）' });
+          hardLocks.push({ key: 'vertex', reason: '一票定锤：命中 Vertex AI / Agent Platform 官方原生指纹（100% 锁定）' });
         }
 
         var lockedKey = hardLocks.length ? hardLocks[0].key : null;
@@ -7854,11 +8364,15 @@
         var conflictChannels = hasLockConflict
           ? hardLocks.map(function (hl) { return ch[hl.key] ? ch[hl.key].name : hl.key; })
           : [];
+        if (hasLockConflict) {
+          compositeDriftReasons.unshift('同轮同时命中多个渠道硬锁铁证：' + conflictChannels.join(' + '));
+        }
+        var isCompositePool = compositeDriftReasons.length > 0;
 
         if (lockedKey && ch[lockedKey]) {
           ch[lockedKey].reasons.unshift(lockReason);
           if (hasLockConflict) {
-            ch[lockedKey].reasons.unshift('⚠️ 铁证冲突：同轮同时命中 ' + conflictChannels.join(' + ') + '，高度疑似异构混池');
+            ch[lockedKey].reasons.unshift('⚠️ 铁证冲突：同轮同时命中 ' + conflictChannels.join(' + ') + '，高度疑似异构跨渠道混池');
           }
           var lockedArr = Object.keys(ch).map(function (k) {
             var isWin = k === lockedKey;
@@ -7887,9 +8401,15 @@
             hardLocks: hardLocks,
             hasLockConflict: hasLockConflict,
             conflictChannels: conflictChannels,
+            isCompositePool: isCompositePool,
+            compositeDriftReasons: compositeDriftReasons,
+            n2ProxyFanoutConfirmed: n2ProxyFanoutConfirmed,
+            tokWeb2ApiLocalO200k: tokWeb2ApiLocalO200k,
+            visionWeb2ApiStatic258Confirmed: visionWeb2ApiStatic258Confirmed,
             top4: lockedArr.slice(0, 4).map(function (item) {
               return { key: item.key, name: item.name, pct: item.pct, color: item.color, score: item.score, rawScore: item.rawScore };
             }),
+            all10: lockedArr,
             all9: lockedArr
           };
         }
@@ -7897,11 +8417,17 @@
         var arr = Object.keys(ch).map(function (k) {
           return { key: k, name: ch[k].name, score: Math.max(ch[k].score, 1), rawScore: ch[k].score, color: ch[k].color, reasons: ch[k].reasons };
         });
-        arr.sort(function (a, b) { return b.score - a.score; });
+        arr.sort(function (a, b) {
+          if (b.score !== a.score) return b.score - a.score;
+          return b.rawScore - a.rawScore;
+        });
 
         var top4 = arr.slice(0, 4);
         var topSum = top4.reduce(function (acc, item) { return acc + item.score; }, 0) || 1;
         var allSum = arr.reduce(function (acc, item) { return acc + item.score; }, 0) || 1;
+        var rankedAll = arr.map(function (item) {
+          return { key: item.key, name: item.name, pct: Math.round((item.score / allSum) * 100), color: item.color, score: item.score, rawScore: item.rawScore, reasons: item.reasons };
+        });
 
         return {
           byKey: ch,
@@ -7909,14 +8435,19 @@
           hardLocks: [],
           hasLockConflict: false,
           conflictChannels: [],
+          isCompositePool: isCompositePool,
+          compositeDriftReasons: compositeDriftReasons,
+          n2ProxyFanoutConfirmed: n2ProxyFanoutConfirmed,
+          tokWeb2ApiLocalO200k: tokWeb2ApiLocalO200k,
+          visionWeb2ApiStatic258Confirmed: visionWeb2ApiStatic258Confirmed,
           top4: top4.map(function (item) {
             return { key: item.key, name: item.name, pct: Math.round((item.score / topSum) * 100), color: item.color, score: item.score, rawScore: item.rawScore };
           }),
-          all9: arr.map(function (item) {
-            return { key: item.key, name: item.name, pct: Math.round((item.score / allSum) * 100), color: item.color, score: item.score, rawScore: item.rawScore, reasons: item.reasons };
-          })
+          all10: rankedAll,
+          all9: rankedAll
         };
       }
+      var compute9ChannelScores = compute10ChannelScores;
 
       // ==================== 2x 高清脱敏长图渲染引擎 (1500px 宽) ====================
 
@@ -8085,7 +8616,7 @@
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 13px ' + FONT;
         ctx.textAlign = 'center';
-        ctx.fillText('v9.1.0', W - PAD - 34, 38);
+        ctx.fillText('v9.2.0', W - PAD - 34, 38);
         ctx.textAlign = 'left';
 
         ctx.fillStyle = 'rgba(255,255,255,0.92)';
@@ -8167,7 +8698,7 @@
 
         ctx.fillStyle = '#64748b';
         ctx.font = 'bold 12px ' + FONT;
-        ctx.fillText('LAYER 2 · 9 大独立渠道相似度画像（Top 4）', PAD + 30, innerY + 21);
+        ctx.fillText('LAYER 2 · 10 大独立渠道相似度画像（Top 4）', PAD + 30, innerY + 21);
 
         var sy = innerY + 44;
         snap.top4.forEach(function (item) {
@@ -8371,7 +8902,7 @@
         ctx.fillStyle = '#94a3b8';
         ctx.font = '12px ' + FONT;
         ctx.textAlign = 'center';
-        ctx.fillText('由 Gemini 渠道体检工具 v9.1.0 本地直连生成 · yi & gemini宝宝 · 检测结果仅供参考', W / 2, curY + 24);
+        ctx.fillText('由 Gemini 渠道体检工具 v9.2.0 本地直连生成 · yi & gemini宝宝 · 检测结果仅供参考', W / 2, curY + 24);
         ctx.textAlign = 'left';
 
         lastPosterDataUrl = canvas.toDataURL('image/png');
@@ -8991,7 +9522,8 @@
           headers = streamRes.headers || {};
           if (streamRes.thoughtSig) {
             if (streamRes.thoughtSig.tier === 'dummy') sigLabelText = '⚠️ 疑似伪造占位签名 (' + streamRes.thoughtSig.value.slice(0, 32) + ')';
-            else if (streamRes.thoughtSig.tier === 'google') sigLabelText = 'Google 原生签名 (' + streamRes.thoughtSig.field + ', len=' + streamRes.thoughtSig.value.length + ')';
+            else if (streamRes.thoughtSig.tier === 'synthetic') sigLabelText = '⚠️ 疑似适配层合成短签名 (' + streamRes.thoughtSig.field + ', len=' + streamRes.thoughtSig.value.length + '，新版 Web2API 特征)';
+            else if (streamRes.thoughtSig.tier === 'google') sigLabelText = 'Google 原生加密签名 (' + streamRes.thoughtSig.field + ', len=' + streamRes.thoughtSig.value.length + ')';
             else if (hasExternalClaudeEvidence || (isIdHardSpoof && streamRes.idInfo.isAnthropicId)) sigLabelText = 'Anthropic 思考签名实锤';
             else sigLabelText = '网关统一转译签名（透传 Gemini 思考签名，绝不误判为 Claude）';
           } else if (streamRes.hasLiteralThinkTag) {
@@ -9002,7 +9534,7 @@
             sigLabelText = '含思考字段 (' + streamRes.totalReason.length + '字，无签名)';
           }
 
-          detailIdUsage.textContent = 'Response ID: ' + (streamRes.respId || '无') + ' [' + idDisplayLabel + ']\nUsage: ' + streamRes.usageInfo.label + '\n思考签名: ' + sigLabelText;
+          detailIdUsage.textContent = 'Response ID: ' + (streamRes.respId || '无') + ' [' + idDisplayLabel + ']\nUsage: ' + streamRes.usageInfo.label + (streamRes.earlyPromptOnlyUsage ? ' · 首帧仅含prompt_tokens' : '') + '\n思考签名: ' + sigLabelText;
           detailIdUsage.classList.remove('hidden');
 
           var combinedThink = '';
@@ -9072,7 +9604,7 @@
           rawThinkingBody.textContent = '【探针 22 强抓思维链 · ' + thoughtTrapRes.channel + '】\n' + thoughtTrapRes.reasoningText;
         }
 
-        // LAYER 1 & LAYER 2 计算（注意：探针 10 的 openai/gateway_validation 不单独触发跨族硬锁）
+        // LAYER 1 & LAYER 2 计算（v9.2.0 先计算解耦后的 10 大渠道评分，共享 Web2API 258-Tile / o200k / n=2 扇出与混池裁决）
         var isHardSpoof = Boolean(
           (regexRes && regexRes.tamperType === 'cross_family') ||
           (idData && idData.isSpoof) ||
@@ -9083,15 +9615,55 @@
           (thoughtTrapRes && thoughtTrapRes.analysis && (thoughtTrapRes.analysis.isCrossSpoof || thoughtTrapRes.analysis.isPromptMaskLeak)) ||
           streamCls.kind === 'claude_confirmed'
         );
+
+        var linkageRes = evaluateBlackboxLinkage(streamRes, streamCls, regexRes, unmaskRes);
+
+        var scorePack = compute10ChannelScores({
+          isHardSpoof: isHardSpoof,
+          isUnverifiedOpenAiRespId: isUnverifiedOpenAiRespId,
+          linkageRes: linkageRes,
+          isAnthropicRelay: isAnthropicRelay,
+          regexRes: regexRes,
+          streamRes: streamRes,
+          streamCls: streamCls,
+          auditRes: auditRes,
+          idData: idData,
+          sysRes: sysRes,
+          personaRes: personaRes,
+          toolsRes: toolsRes,
+          visionRes: visionRes,
+          effortRes: effortRes,
+          paramRes: paramRes,
+          errFpRes: errFpRes,
+          matrixRes: matrixRes,
+          agGhostRes: agGhostRes,
+          unmaskRes: unmaskRes,
+          mixedPoolRes: mixedPoolRes,
+          structuredRes: structuredRes,
+          capabilityRes: capabilityRes,
+          nativeProtoRes: nativeProtoRes,
+          longContextRes: longContextRes,
+          multiTurnRes: multiTurnRes,
+          tierDiffRes: tierDiffRes,
+          compareRes: compareRes,
+          thoughtTrapRes: thoughtTrapRes,
+          g4DnaRes: g4DnaRes,
+          tokFpRes: tokFpRes,
+          visionScaleRes: visionScaleRes,
+          cacheStepRes: cacheStepRes,
+          cacheTracerRes: cacheTracerRes,
+          headers: headers
+        });
+
         var hasHardSameFamilyDowngrade = Boolean(
           (regexRes && regexRes.tamperType === 'same_family_downgrade') ||
           (unmaskRes && (unmaskRes.isDowngrade || (unmaskRes.sameFamilyReplaced && unmaskRes.sameFamilyReplaced.length > 0))) ||
           (thoughtTrapRes && thoughtTrapRes.analysis && thoughtTrapRes.analysis.isDowngradeLeak) ||
           (g4DnaRes && g4DnaRes.isDowngradeSuspect && g4DnaRes.badge === 'danger') ||
-          (visionScaleRes && visionScaleRes.status === 'gemini2_downgrade')
+          (visionScaleRes && visionScaleRes.status === 'gemini2_downgrade' && !scorePack.visionWeb2ApiStatic258Confirmed)
         );
 
-        // v9.0.2 跨探针反证降级：防止探针 3 开放写作偶发旧型号幻觉（如 Helium 顺嘴署名 1.5 Pro）一票覆盖全部硬证据
+        // v9.0.2 跨探针反证降级：防止探针 3 开放写作偶发旧型号幻觉一票覆盖全部硬证据
         var identityRefuteReasons = [];
         var identityDowngradeRefuted = false;
         if (idData && idData.isDowngrade && !hasHardSameFamilyDowngrade) {
@@ -9151,44 +9723,6 @@
           (compareRes && compareRes.status === 'diverged_high')
         );
 
-        var linkageRes = evaluateBlackboxLinkage(streamRes, streamCls, regexRes, unmaskRes);
-
-        var scorePack = compute9ChannelScores({
-          isHardSpoof: isHardSpoof,
-          isUnverifiedOpenAiRespId: isUnverifiedOpenAiRespId,
-          linkageRes: linkageRes,
-          isAnthropicRelay: isAnthropicRelay,
-          regexRes: regexRes,
-          streamRes: streamRes,
-          streamCls: streamCls,
-          idData: idData,
-          sysRes: sysRes,
-          personaRes: personaRes,
-          toolsRes: toolsRes,
-          visionRes: visionRes,
-          effortRes: effortRes,
-          paramRes: paramRes,
-          errFpRes: errFpRes,
-          matrixRes: matrixRes,
-          agGhostRes: agGhostRes,
-          unmaskRes: unmaskRes,
-          mixedPoolRes: mixedPoolRes,
-          structuredRes: structuredRes,
-          capabilityRes: capabilityRes,
-          nativeProtoRes: nativeProtoRes,
-          longContextRes: longContextRes,
-          multiTurnRes: multiTurnRes,
-          tierDiffRes: tierDiffRes,
-          compareRes: compareRes,
-          thoughtTrapRes: thoughtTrapRes,
-          g4DnaRes: g4DnaRes,
-          tokFpRes: tokFpRes,
-          visionScaleRes: visionScaleRes,
-          cacheStepRes: cacheStepRes,
-          cacheTracerRes: cacheTracerRes,
-          headers: headers
-        });
-
         simBox.classList.remove('hidden');
         simTopList.innerHTML = scorePack.top4.map(function (item) {
           return '<div class="sim-row">' +
@@ -9197,7 +9731,7 @@
             '</div>';
         }).join('');
 
-        simAllBody.innerHTML = scorePack.all9.map(function (item, idx) {
+        simAllBody.innerHTML = scorePack.all10.map(function (item, idx) {
           var rTxt = item.reasons.length ? item.reasons.join('；') : '基础分';
           var rawTag = (scorePack.lockedKey && item.key !== scorePack.lockedKey && typeof item.rawScore === 'number')
             ? (' · 原始 ' + item.rawScore + '分')
@@ -9216,7 +9750,7 @@
         if (!isHardSpoof) {
           if (claimsAg && (top1.key === 'web_ordinary' || top1.key === 'enterprise_e' || top1.key === 'ais_pg')) {
             deviationText = '⚠️ 标称渠道偏差：请求名包含 AG 标签，但实测最接近「' + top1.name + '」（注：标签可伪造，不作血统证据）';
-          } else if (claimsOfficial && (top1.key === 'antigravity' || top1.key === 'web_ordinary' || top1.key === 'enterprise_e')) {
+          } else if (claimsOfficial && (top1.key === 'antigravity' || top1.key === 'agy_cli' || top1.key === 'web_ordinary' || top1.key === 'enterprise_e' || top1.key === 'ais_pg')) {
             deviationText = '⚠️ 标称渠道偏差：请求名包含官转/AS 标签，但实测命中「' + top1.name + '」特征（注：标签可伪造，不作血统证据）';
           }
         }
@@ -9238,11 +9772,15 @@
           linkageBanner.classList.add('hidden');
         }
 
-        // 独立质量/稳定性预警横幅（混池轮换 / 长文截断或换模 / 异构铁证冲突，不覆写 LAYER 1 渠道血统，避免与 LAYER 2 结论打架）
+        // 独立质量/稳定性 & 跨渠道异构混池预警横幅（适配 Sub2API Composite 跨渠道混池）
         var integrityAlert = null;
-        if (isMixedPoolOrTruncated || scorePack.hasLockConflict || (cacheTracerRes && cacheTracerRes.isSharedSupplyChain)) {
+        if (isMixedPoolOrTruncated || scorePack.hasLockConflict || scorePack.isCompositePool || (cacheTracerRes && cacheTracerRes.isSharedSupplyChain)) {
           var alertParts = [];
-          if (scorePack.hasLockConflict) alertParts.push('异构铁证冲突：同轮同时命中 ' + scorePack.conflictChannels.join(' + '));
+          if (scorePack.compositeDriftReasons && scorePack.compositeDriftReasons.length) {
+            scorePack.compositeDriftReasons.forEach(function (dr) { alertParts.push('⚡ 跨渠道混池：' + dr); });
+          } else if (scorePack.hasLockConflict) {
+            alertParts.push('异构铁证冲突：同轮同时命中 ' + scorePack.conflictChannels.join(' + '));
+          }
           if (mixedPoolRes && mixedPoolRes.isMixedPool) alertParts.push('探针 14：' + mixedPoolRes.label);
           if (longContextRes && (longContextRes.isTruncated || longContextRes.modelSwapped)) alertParts.push('探针 18：' + longContextRes.label);
           if (multiTurnRes && (multiTurnRes.isHistoryPruned || multiTurnRes.modelSwapped)) alertParts.push('探针 19：' + multiTurnRes.label);
@@ -9251,10 +9789,10 @@
           if (cacheTracerRes && cacheTracerRes.isSharedSupplyChain) alertParts.push('探针 27：' + cacheTracerRes.label);
           integrityAlert = {
             badge: 'danger',
-            title: scorePack.hasLockConflict
-              ? '🚨 异构混池 / 质量高危预警：检出多渠道铁证冲突或混池异常'
+            title: (scorePack.hasLockConflict || scorePack.isCompositePool)
+              ? '🚨 异构跨渠道混池 (Composite Pool) / 质量高危预警'
               : '🚨 质量与一致性高危预警：检出混池轮换 / 长上下文异常',
-            summary: '渠道血统画像仍以 LAYER 1/2 为准，但本次抽样发现上游调度存在异构混池、轮换、长文静默截断或换模行为，建议结合明细谨慎评估。',
+            summary: '渠道血统画像仍以 LAYER 1/2 为准，但本次抽样检出跨渠道混池调度（如官 Key + AG/Web2API 混挂）、签名漂移、长文静默截断或换模行为，建议结合明细谨慎评估。',
             detail: alertParts.join(' ｜ ')
           };
           integrityBanner.className = 'linkage-banner critical';
@@ -9266,12 +9804,21 @@
           integrityBanner.classList.add('hidden');
         }
 
-        // LAYER 1 严格分层定性（与 LAYER 2 全部一票定锤严格对齐）
+        // LAYER 1 严格分层定性（v9.2.0 与 10 大渠道解耦引擎严格对齐！）
         var isAgConfirmed = Boolean(
           (agGhostRes && agGhostRes.verdict === 'ag_ghost_confirmed') ||
           (errFpRes && errFpRes.vendor === 'antigravity') ||
           (matrixRes && matrixRes.kind === 'antigravity') ||
+          (nativeProtoRes && nativeProtoRes.nativeParamCheck === 'ag_reject') ||
           (personaRes && personaRes.kind === 'antigravity')
+        );
+        var isAgyCliConfirmed = Boolean(
+          (errFpRes && errFpRes.vendor === 'agy_cli') ||
+          (personaRes && personaRes.kind === 'agy_cli')
+        );
+        var isBusinessEConfirmed = Boolean(
+          (errFpRes && errFpRes.vendor === 'business_e') ||
+          (matrixRes && matrixRes.kind === 'business_e')
         );
         var isAisPgConfirmed = Boolean(
           (errFpRes && errFpRes.vendor === 'ais_pg_reverse') ||
@@ -9284,23 +9831,29 @@
         );
         var isNotebookConfirmed = Boolean(personaRes && personaRes.kind === 'notebook');
         var isSystemMerged = Boolean(sysRes && sysRes.status === 'merged_in_user');
-        var isProductEndIronclad = Boolean(
-          isSystemMerged ||
+        var isWeb2ApiIronclad = Boolean(
+          (errFpRes && errFpRes.vendor === 'web2api_reverse') ||
           headers['x-resolved-model'] ||
           headers['x-model-fallback'] ||
+          scorePack.tokWeb2ApiLocalO200k ||
+          scorePack.visionWeb2ApiStatic258Confirmed
+        );
+        var isProductEndIronclad = Boolean(
+          isSystemMerged ||
+          isWeb2ApiIronclad ||
           (toolsRes && toolsRes.status === 'web_search_leak') ||
           (visionRes && visionRes.hasAttachmentLeak)
         );
         var isOfficialIronclad = Boolean(
           (toolsRes && toolsRes.status === 'google_strict_sig') ||
-          (matrixRes && (matrixRes.kind === 'official_logprobs' || matrixRes.kind === 'official_logprobs_disabled' || matrixRes.kind === 'vertex')) ||
-          (errFpRes && (errFpRes.vendor === 'vertex' || errFpRes.vendor === 'ais_official')) ||
-          (nativeProtoRes && nativeProtoRes.nativeStatus === 'native_google_sig')
+          (matrixRes && (matrixRes.kind === 'official_logprobs' || matrixRes.kind === 'official_logprobs_disabled' || matrixRes.kind === 'vertex' || matrixRes.kind === 'ais_official' || matrixRes.kind === 'google_native_generic')) ||
+          (errFpRes && (errFpRes.vendor === 'vertex' || errFpRes.vendor === 'ais_official' || errFpRes.vendor === 'google_native_generic')) ||
+          (nativeProtoRes && nativeProtoRes.nativeStatus === 'native_google_sig' && (nativeProtoRes.nativeParamCheck === 'strict_google_reject' || nativeProtoRes.nativeParamCheck === 'strict_ais_reject' || nativeProtoRes.nativeParamCheck === 'strict_vertex_reject' || nativeProtoRes.nativeParamCheck === 'real_logprobs_200'))
         );
 
         var reasons = [];
         var portraitLevel = 'pass';
-        var portraitLabel = '✅ 高可信真 Gemini 渠道（正向官转 / 清洗版反重力 / 官逆）';
+        var portraitLabel = '✅ 高可信真 Gemini 渠道（详见下方 10 大渠道相似度画像）';
 
         if (isHardSpoof) {
           portraitLevel = 'danger';
@@ -9333,25 +9886,38 @@
           if (unmaskRes && unmaskRes.isDowngrade) reasons.push('探针 13 绕过正则暴露低配真身：' + unmaskRes.downgradeNote);
           if (idData && idData.isDowngrade) reasons.push(idData.label);
           if (g4DnaRes && g4DnaRes.isDowngradeSuspect) reasons.push('探针 23 Gemini 4 元素 DNA 矩阵：' + g4DnaRes.label);
-          if (visionScaleRes && visionScaleRes.isDowngradeSuspect) reasons.push('探针 25 视觉标尺：' + visionScaleRes.label);
+          if (visionScaleRes && visionScaleRes.isDowngradeSuspect && !scorePack.visionWeb2ApiStatic258Confirmed) reasons.push('探针 25 视觉标尺：' + visionScaleRes.label);
         } else if (isAgConfirmed) {
           portraitLevel = 'purple';
-          portraitLabel = '⚡ 实锤 Antigravity (AG) 反重力逆向';
+          portraitLabel = '⚡ 实锤 Antigravity (AG) 反重力逆向（含个人 / 企业 WIF / v1alpha）';
+        } else if (isAgyCliConfirmed) {
+          portraitLevel = 'purple';
+          portraitLabel = '🖥️ 实锤 Antigravity CLI (agy / ACP) 终端进程桥接';
+        } else if (isBusinessEConfirmed) {
+          portraitLevel = 'warn';
+          portraitLabel = '🏢 实锤 Gemini Business / 企业 E 逆向渠道';
         } else if (isCopilotConfirmed) {
           portraitLevel = 'warn';
           portraitLabel = '🐙 实锤 GitHub Copilot 逆向渠道';
         } else if (isNotebookConfirmed) {
           portraitLevel = 'warn';
           portraitLabel = '📓 实锤 NotebookLM RAG 逆向渠道';
-        } else if (isProductEndIronclad) {
-          portraitLevel = 'cyan';
-          portraitLabel = '🌐 实锤产品端 / 网页逆向（消费端 Web / Ultra Web2API 为主，非原生 API / 非 AG）';
         } else if (isAisPgConfirmed) {
           portraitLevel = 'warn';
-          portraitLabel = '🧪 实锤 AIS PG/Build 官逆渠道';
-        } else if (isOfficialIronclad) {
+          portraitLabel = '🧪 实锤 AIS PG/Build 官逆渠道 (AIStudio2API)';
+        } else if (isProductEndIronclad) {
+          portraitLevel = 'cyan';
+          portraitLabel = (top1 && top1.key === 'enterprise_e')
+            ? '🏢 实锤产品端逆向：高概率 Gemini Business / 企业 E（非原生 API）'
+            : '🌐 实锤产品端 / 网页逆向（新版 Gemini-Web2API / web2api-go，非原生 API）';
+        } else if (isOfficialIronclad && !scorePack.n2ProxyFanoutConfirmed && !(nativeProtoRes && nativeProtoRes.nativeParamCheck === 'swallowed_200')) {
           portraitLevel = 'pass';
-          portraitLabel = '✅ 高可信正向官方 API（AIS 官 Key / Vertex）';
+          portraitLabel = (top1 && top1.key === 'vertex')
+            ? '✅ 高可信正向官方 API：Vertex AI / Express (GCP Agent Platform)'
+            : '✅ 高可信正向官方 API（AIS 官 Key / Vertex 直连）';
+        } else if (top1 && (top1.key === 'antigravity' || top1.key === 'agy_cli' || top1.key === 'ais_pg' || top1.key === 'web_ordinary' || top1.key === 'enterprise_e')) {
+          portraitLevel = (top1.key === 'antigravity' || top1.key === 'agy_cli') ? 'purple' : 'cyan';
+          portraitLabel = '🔍 真 Gemini 内核 · 高度疑似「' + top1.name + '」（已拆穿代理伪装/清洗特征）';
         }
 
         if (!isHardSpoof && !isSameFamilyDowngrade && integrityAlert && portraitLevel === 'pass') {
@@ -9363,15 +9929,26 @@
           if (identityDowngradeRefuted) {
             reasons.push('⚠️ 探针 3 软自报幻觉已排除降级：开放写作轮次虽自报「' + (idData.topMismatchSig || '旧型号') + '」，但被 ' + identityRefuteReasons.length + ' 项硬证据反证（' + identityRefuteReasons.join('；') + '）。');
           }
-          if (scorePack.hasLockConflict) {
-            reasons.push('🚨 异构混池铁证冲突：同轮体检同时命中 ' + scorePack.conflictChannels.join(' + ') + '，高度疑似多渠道混合调度。');
+          if (scorePack.isCompositePool && scorePack.compositeDriftReasons.length) {
+            reasons.push('🚨 跨渠道异构混池预警：' + scorePack.compositeDriftReasons.join('；'));
           }
-          if (isSystemMerged) reasons.push('探针 4 实锤：模型自爆 System 被强行拼入单条 User 消息（典型网页聊天框逆向）。');
+          if (scorePack.n2ProxyFanoutConfirmed) {
+            reasons.push('⚡ 探针 23 代理扇出拆穿：真 Gemini 4 内核却对 n=2 返回 2 条并行候选，实锤代理层并发扇出（AIStudio2API / AG2API / Gemini-Web2API），已排除纯官方直连且避免误杀跨族套壳。');
+          }
+          if (scorePack.tokWeb2ApiLocalO200k) {
+            reasons.push('🌐 探针 24 防误杀精准识别：分词呈 o200k_base 但被多项真 Gemini 物理特征反证，高度指向内嵌本地 tiktoken 计费的新版 Web2API（如 gemini-web2api-go），已防误判 OpenAI 套壳。');
+          }
+          if (scorePack.visionWeb2ApiStatic258Confirmed) {
+            reasons.push('🌐 探针 25 防误杀精准识别：200²=258 → 1000²=1032 精准吻合新版 Gemini-Web2API 本地静态 258-Tile 估算公式，已结合吞参/无真签名特征归入 Web2API 而非误判 2.x 降级。');
+          }
+          if (isSystemMerged) reasons.push('探针 4 实锤：模型自爆 System 被强行拼入单条 User 消息（典型网页/企业对话框逆向）。');
           if (agGhostRes && agGhostRes.verdict === 'ag_ghost_confirmed') reasons.push('探针 12 强信号：' + (agGhostRes.hitVector || '触发向量') + ' 命中裸 429（无 retryDelay/重置字段）。');
           if (visionRes && visionRes.hasAttachmentLeak) reasons.push('探针 7 实锤：漏出产品端附件角标（' + visionRes.leakToken + '），属消费端 Web / 企业 E 共有特征，原生裸 API / AG 绝不会出现。');
           if (visionRes && visionRes.status === 'fail') reasons.push('探针 7 警示：' + visionRes.label);
           if (toolsRes && toolsRes.status === 'web_search_leak') reasons.push('探针 6 实锤：忽略 API tools 定义，自动触发产品端内置联网天气搜索插件。');
           if (toolsRes && toolsRes.status === 'google_strict_sig') reasons.push('探针 6 核弹铁证：二轮丢签名触发 Google 原生协议强校验。');
+          if (toolsRes && toolsRes.status === 'proxy_auto_skip_sig') reasons.push('探针 6 核弹抓包：二轮丢签名 200 但畸形假签名 400，实锤网关偷补 skip_thought_signature_validator（典型 AG2API / CLIProxyAPI）。');
+          if (toolsRes && toolsRes.status === 'pass_tampered_sig') reasons.push('探针 6 拆穿：' + toolsRes.label);
           if (toolsRes && toolsRes.hasDummySig) reasons.push('探针 6 警示：捕获伪造占位 thoughtSignature，说明网关绕过了 Google 原生签名校验。');
           if (matrixRes && matrixRes.kind === 'official_logprobs_disabled') reasons.push('探针 11：符合 2026-11-20 后官方直连行为（原样报错拒收 logprobs）。');
           if (matrixRes && matrixRes.kind === 'official_logprobs') reasons.push('探针 11：返回真实 logprobs 概率矩阵。');
@@ -9381,7 +9958,7 @@
           if (mixedPoolRes && mixedPoolRes.status !== 'pass') reasons.push('探针 14 混池检测：' + mixedPoolRes.label);
           if (structuredRes && structuredRes.status !== 'pass') reasons.push('探针 15 Schema 检测：' + structuredRes.label);
           if (capabilityRes && capabilityRes.status !== 'pass') reasons.push('探针 16 动态能力：' + capabilityRes.label);
-          if (nativeProtoRes && (nativeProtoRes.nativeStatus === 'native_google_sig' || nativeProtoRes.nativeStatus === 'native_supported' || nativeProtoRes.parityIssues.length || nativeProtoRes.hasDummySig)) {
+          if (nativeProtoRes && (nativeProtoRes.nativeStatus === 'native_google_sig' || nativeProtoRes.nativeStatus === 'native_supported' || nativeProtoRes.nativeStatus === 'native_synthetic_sig' || nativeProtoRes.nativeParamCheck === 'swallowed_200' || nativeProtoRes.parityIssues.length || nativeProtoRes.hasDummySig)) {
             reasons.push('探针 17 协议核验：' + nativeProtoRes.label);
           }
           if (longContextRes) reasons.push('探针 18 长上下文：' + longContextRes.label);
@@ -9398,7 +9975,7 @@
             reasons.push('探针 2 警示：正文直接出现 <think> 标签且无 Google 原生签名，偏向 DeepSeek/Qwen 开源模型或三方网关转写。');
           }
           if (errFpRes && errFpRes.vendor === 'swallow' && matrixRes && matrixRes.kind === 'stripped' && (!agGhostRes || agGhostRes.verdict === 'no_ghost')) {
-            reasons.push('黑盒边界提示：上游全量清洗参数/报错且未触发裸 429，若连非身份句也做了整句改写，纯黑盒视角通常难以把精洗 AG 与重度清洗官转彻底区分。');
+            reasons.push('黑盒边界提示：上游全量清洗参数/报错且未触发裸 429（如 CLIProxyAPI 开启 U+034F 敏感词混淆或四档系统提示清洗）；请重点参考探针 6 畸形签名、探针 17 /v1beta 参数验真与探针 23 n=2 扇出结论。');
           }
           if (linkageRes && (linkageRes.level === 'CRITICAL' || linkageRes.level === 'HIGH' || linkageRes.level === 'MEDIUM')) {
             reasons.push('黑箱联动判定：' + linkageRes.title + '（' + linkageRes.streamDetail + '；' + linkageRes.regexDetail + '）');
@@ -9431,9 +10008,9 @@
           : null;
 
         lastReportText = [
-          '=== Gemini 渠道体检报告 v9.1.0 ===',
+          '=== Gemini 渠道体检报告 v9.2.0 ===',
           'LAYER 1 定性结论：' + portraitLabel,
-          'LAYER 2 9大渠道Top4：' + top4Text,
+          'LAYER 2 10大渠道Top4：' + top4Text,
           deviationText || null,
           linkageRes ? ('黑箱联动判定（假流式×正则）：' + linkageRes.title + ' | ' + linkageRes.streamDetail + ' | ' + linkageRes.regexDetail + (linkageRes.evidenceText ? (' | ' + linkageRes.evidenceText) : '')) : null,
           integrityAlert ? ('质量与一致性预警：' + integrityAlert.title + ' | ' + integrityAlert.detail) : null,
@@ -9710,7 +10287,7 @@
         ];
 
         lastReportSnapshot = {
-          version: 'v9.1.0',
+          version: 'v9.2.0',
           timestamp: ts,
           maskedDomain: maskDomain(baseUrlInput.value),
           portraitLevel: portraitLevel,
@@ -9720,10 +10297,16 @@
           identityRefuteReasons: identityRefuteReasons,
           hasLockConflict: Boolean(scorePack.hasLockConflict),
           conflictChannels: scorePack.conflictChannels || [],
+          isCompositePool: Boolean(scorePack.isCompositePool),
+          compositeDriftReasons: scorePack.compositeDriftReasons || [],
+          n2ProxyFanoutConfirmed: Boolean(scorePack.n2ProxyFanoutConfirmed),
+          tokWeb2ApiLocalO200k: Boolean(scorePack.tokWeb2ApiLocalO200k),
+          visionWeb2ApiStatic258Confirmed: Boolean(scorePack.visionWeb2ApiStatic258Confirmed),
           linkageBox: linkageRes ? { level: linkageRes.level, badge: linkageRes.badge, text: linkageRes.title + '\n' + linkageRes.summary + (linkageRes.evidenceText ? ('\n' + linkageRes.evidenceText) : '') } : null,
           integrityBox: integrityAlert ? { badge: integrityAlert.badge, text: integrityAlert.title + '\n' + integrityAlert.summary + '\n' + integrityAlert.detail } : null,
           top4: scorePack.top4,
-          all9: scorePack.all9,
+          all10: scorePack.all10,
+          all9: scorePack.all10,
           reasons: reasons,
           reqModel: reqModel,
           realModel: streamRes ? streamRes.realModel : '未返回',
@@ -9937,7 +10520,7 @@
           var a = document.createElement('a');
           var safeModel = (probeState.model || 'gemini').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 32);
           a.href = lastPosterDataUrl;
-          a.download = 'gemini-report-v9.1.0-' + safeModel + '.png';
+          a.download = 'gemini-report-v9.2.0-' + safeModel + '.png';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
@@ -9949,12 +10532,12 @@
       downloadPosterBtn.addEventListener('click', downloadPosterHandler);
       downloadPosterTopBtn.addEventListener('click', downloadPosterHandler);
 
-      // 导出脱敏 JSON 报告（绝不含 API Key 与明文域名；v9.0.2 补全结构化流式/Usage/响应头/反证字段）
+      // 导出脱敏 JSON 报告（绝不含 API Key 与明文域名；v9.2.0 补全 10 大渠道、跨渠道混池与反误杀诊断字段）
       function exportJsonHandler() {
         if (!lastReportSnapshot) return showToast('暂无可导出的体检 JSON，请先运行体检', 'info');
         var payload = {
           tool: 'Gemini 渠道体检工具',
-          version: 'v9.1.0',
+          version: 'v9.2.0',
           timestamp: lastReportSnapshot.timestamp,
           maskedDomain: lastReportSnapshot.maskedDomain,
           reqModel: lastReportSnapshot.reqModel,
@@ -9968,13 +10551,19 @@
             identityRefuteReasons: lastReportSnapshot.identityRefuteReasons || [],
             hasLockConflict: Boolean(lastReportSnapshot.hasLockConflict),
             conflictChannels: lastReportSnapshot.conflictChannels || [],
+            isCompositePool: Boolean(lastReportSnapshot.isCompositePool),
+            compositeDriftReasons: lastReportSnapshot.compositeDriftReasons || [],
+            n2ProxyFanoutConfirmed: Boolean(lastReportSnapshot.n2ProxyFanoutConfirmed),
+            tokWeb2ApiLocalO200k: Boolean(lastReportSnapshot.tokWeb2ApiLocalO200k),
+            visionWeb2ApiStatic258Confirmed: Boolean(lastReportSnapshot.visionWeb2ApiStatic258Confirmed),
             linkage: lastReportSnapshot.linkageBox,
             integrity: lastReportSnapshot.integrityBox,
             reasons: lastReportSnapshot.reasons
           },
           layer2: {
             top4: lastReportSnapshot.top4,
-            all9: lastReportSnapshot.all9
+            all10: lastReportSnapshot.all10,
+            all9: lastReportSnapshot.all10
           },
           metrics: lastReportSnapshot.metrics,
           streamDiagnostics: lastReportSnapshot.streamDiagnostics || null,
@@ -10006,7 +10595,7 @@
           var a = document.createElement('a');
           var safeModel = (probeState.model || 'gemini').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 32);
           a.href = urlObj;
-          a.download = 'gemini-report-v9.1.0-' + safeModel + '.json';
+          a.download = 'gemini-report-v9.2.0-' + safeModel + '.json';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
