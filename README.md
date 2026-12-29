@@ -7,12 +7,19 @@
 ## 在线使用 / 下载
 
 - **在线打开（GitHub Pages）**：https://yiyi00000.github.io/gemini-channel-check/
-- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.2.1.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
+- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.3.0.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
 
 ## 文件说明
 
-- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.2.1.html` 内容完全一致）
-- `Gemini-渠道体检工具-v9.2.1.html`：单文件离线版（27 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.3.0.html` 内容完全一致）
+- `Gemini-渠道体检工具-v9.3.0.html`：单文件离线版（27 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+
+## v9.3.0 洗脑封口令破壁大升级（专治 New-API 隐藏 System / 封口令 / AWS Kiro & `agy v3.2.5`）
+
+- **探针 22「封口令口癖雷达」**：精准捕获中英文隐藏身份限制话术（如「严格遵守关于身份披露的系统约束」「不透露具体版本或内部配置细节」「遵循既定的身份准则」等），命中即亮红牌并禁止判为官方直连。
+- **探针 13「New-API 隐藏 System 破壁 A/B 测绘」**：基于 `QuantumNous/new-api` 默认「用户提示词优先」覆写机制，补发 1 帧极简中性 `system` 对照，同步捕获：① 顶掉后台洗脑提示词后模型反水暴露异族真身；② 多发 `system` 后 `prompt_tokens` 反而倒挂下降的数学铁证；③ 强制拼接封口令话术实锤。
+- **探针 10 报错指纹扩容**：新增 `antigravity-claude-proxy v3.2.5` / `agy` CLI 专属错误码（`AGY_NOT_INSTALLED` / `AGY_NOT_SIGNED_IN` / `AgyError` / `acc agy login` / `quota will reset after`）及 **AWS Kiro 免费 Claude 池**套壳指纹（`kiro-cli` / `codewhisperer` / `qdeveloper` / `EXTERNAL_IDP`）。
+- **探针 25 & 23 补强**：同步识别 New-API 内置 `image-compress` 图片压缩插件与 `auto-reasoning` 动态降档带来的侧信道特征。
 
 ## v9.2.1 实测防伪加固（专治假 Usage / `msg_01` 二次反代防误杀 / 裸 `tool_code`）
 
