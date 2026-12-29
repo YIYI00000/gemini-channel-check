@@ -7,12 +7,28 @@
 ## 在线使用 / 下载
 
 - **在线打开（GitHub Pages）**：https://yiyi00000.github.io/gemini-channel-check/
-- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.3.2.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
+- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.4.0.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
 
 ## 文件说明
 
-- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.3.2.html` 内容完全一致）
-- `Gemini-渠道体检工具-v9.3.2.html`：单文件离线版（27 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.4.0.html` 内容完全一致）
+- `Gemini-渠道体检工具-v9.4.0.html`：单文件离线版（27 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+
+## v9.4.0 2026-12 全栈反伪大升级（Vertex/AIS 签名二进制鉴真 + P0 精度修复 + 绿灯漏斗封堵）
+
+- **Vertex AI vs AI Studio 零 Token 物理级区分**：
+  - 解码 `thoughtSignature` Base64 二进制封包，直接区分 **Vertex 原始 85B 签名**（无 `0x12...0x0a` 头部）与 **AI Studio / AG Protobuf 封包**（`0x12 0x57 0x0a 0x55 ...`）；
+  - 探针 6 畸形签名报错语义差分（`Invalid thought signature` 倾向 Vertex vs `Corrupted thought signature` 倾向 AI Studio），并加固 `unknown field` 报错防误判；
+  - 探针 17 新增 Part D `serviceTier: "STANDARD"` 0-Token 差分探针（AI Studio 接受 body 传参，Vertex AI 要求请求头而拒收 body 传参）。
+- **两大 P0 精度 Bug 根治**：
+  - **探针 26 隐式缓存阶梯精确校准（2.4K vs 4.8K）**：改用纯英文自然词（约 25 Token/行）生成唯一盐前缀，彻底解决旧版中英数混排实发 ~6,039 Token 导致真 Gemini 4 误报“早触发缓存”的数学 Bug；
+  - **探针 22 思维链抓取适配 Gemini 4 新规**：优先发合规的 `thinking_level: "HIGH"` / `thinkingLevel: "HIGH"`，仅对旧版 2.5 回落 `thinkingBudget: 1024`，修复 Gemini 4 直接 400 的兼容问题。
+- **封堵 Layer 1 绿灯漏斗漏洞**：命中洗脑封口令/破壁反水、Usage 造假缩水、`fake-200` 假成功（HTTP 200 内嵌 error JSON）、或 Layer 2 Top1 为跨族套壳时，强制降级拦截，绝不误放「高度符合纯官方直连」绿牌。
+- **2026-12 最新模型路由与逆向指纹全覆盖**：
+  - 探针 3 同步官方新路由（`gemini-2.5-pro → 3.8-flash`、`3.5-flash → 3.6-flash`、`4-argon → 4-carbon`），并在 R3 零额外请求顺带检验虚构事件幻觉；
+  - 探针 23 扩容 `gemini-3.8-flash`（3 档）与 `gemini-3.6-flash`（4 档）真值表，新增 Antigravity `THINKING_LEVEL_XHIGH` 专属拦截识别；
+  - 探针 2 / 10 接入 `gemini-web2api v1.5.0` 会话头（`x-gemini-session-id` / `x-gemini-session-rollover` / `x-gemini-context-compressed`）与 `BardErrorInfo` / `SNlM0e` / `xsrf_token`、New-API `v1.0.0-rc.50+` 的 `request_rejected`、AG `TOS_VIOLATION` 与 `-n` 尾缀、以及 Kiro 4 池（`ide/runtime/codewhisperer/amazonq`）指纹；
+  - 探针 1 防思考耗尽空回误判并增加 4 字节 UTF-8 Emoji 编码完整性校验；探针 13 恢复 `prompt_tokens` 倒挂实锤并修复隔字还原丢版本号小数点；JSON 导出补全 `g4Dna` / `unmaskBreakout` / `nativeProto` 结构化字段。
 
 ## v9.3.2 权威诚实审计 System 反制洗脑与封口令扩容
 
