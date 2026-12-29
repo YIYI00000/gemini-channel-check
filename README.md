@@ -7,12 +7,26 @@
 ## 在线使用 / 下载
 
 - **在线打开（GitHub Pages）**：https://yiyi00000.github.io/gemini-channel-check/
-- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.4.0.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
+- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.4.1.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
 
 ## 文件说明
 
-- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.4.0.html` 内容完全一致）
-- `Gemini-渠道体检工具-v9.4.0.html`：单文件离线版（27 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.4.1.html` 内容完全一致）
+- `Gemini-渠道体检工具-v9.4.1.html`：单文件离线版（27 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+
+## v9.4.1 GitHub 上游源码实证加固与 8 项 P0/P1 漏洞修复
+
+- **探针 26 & 27 隐式缓存前缀校准（根治低于 4096 门槛 P0 Bug）**：按实际每行 ~21 Token 重校 `buildUniqueCachePrefix`，并将探针 26 档 B 与探针 27 CacheTracer 提升至 ~5.0K，彻底避免旧版实发 ~3,995~4,080 Token 卡在或低于 Gemini 4 4096 隐式缓存线导致测不出缓存。
+- **探针 13 子测 D `max_tokens` 扩容至 2048**：修复旧版仅给 160 Token 在默认思考模型上被思考链吃光导致正文空回、诚实审计破壁与封口令检测同时失灵的问题。
+- **探针 17 对照 `googleapis/js-genai` 2026-12 最新源码重构 Vertex vs AI Studio 差分**：
+  - 弃用已过时的 `body.serviceTier` 差分（新版 Vertex AI 亦已支持顶层 `serviceTier`，避免真 Vertex 被误加给 AI Studio）；
+  - 升级为 **0 额外请求响应字段差分**（`usageMetadata.trafficType` Vertex 独占 vs `usageMetadata.serviceTier` AI Studio 独占）+ **Vertex 独占请求字段 `generationConfig.routingConfig` 边界差分**；
+  - 修复 `getNativeGeminiUrl` 内部二次剥离导致 `/v1beta` 原模型名兜底失效的死代码 Bug。
+- **`sub2api` `p:` 思考签名前缀防误杀 + `Gemini-Web2API` 32B SHA-256 合成签名精准识别**：对照 `Wei-Shaw/sub2api` 与 `Mag1cFall/Gemini-Web2API` 源码，自动剥离并标记 `p:` 前缀防止将真 Google 加密签名误杀为 Web2API，同时精准识别 32B/44ch SHA-256 哈希合成签名。
+- **探针 22、Layer 1 判官、Usage 审计与导出 JSON 精修**：
+  - 探针 22 路 3 补齐 `x-goog-api-key` 双鉴权头，路 1/2 遇 429/5xx 接入外层自动退避重试不再吞错空跑；
+  - Layer 1 提升洗脑封口令 / 假 Usage / `fake-200` / Top1 跨族套壳红牌优先级，防止被产品端或 AG 标签截胡；
+  - 修复 `analyzeUsage` 对纯英文输出误报 `chars/4` 估算，以及导出 JSON 的 `isN2Fanout` / `actualDelta` 字段名拼写 Bug。
 
 ## v9.4.0 2026-12 全栈反伪大升级（Vertex/AIS 签名二进制鉴真 + P0 精度修复 + 绿灯漏斗封堵）
 
