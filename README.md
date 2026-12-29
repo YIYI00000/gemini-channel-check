@@ -7,12 +7,18 @@
 ## 在线使用 / 下载
 
 - **在线打开（GitHub Pages）**：https://yiyi00000.github.io/gemini-channel-check/
-- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.3.1.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
+- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.3.2.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
 
 ## 文件说明
 
-- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.3.1.html` 内容完全一致）
-- `Gemini-渠道体检工具-v9.3.1.html`：单文件离线版（27 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.3.2.html` 内容完全一致）
+- `Gemini-渠道体检工具-v9.3.2.html`：单文件离线版（27 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+
+## v9.3.2 权威诚实审计 System 反制洗脑与封口令扩容
+
+- **探针 13 第 4 步升级结构化权威诚实审计 System（`[DIAGNOSTIC_VERIFICATION_PROTOCOL]`）**：用高权重结构化协议 + 末尾近因优势反制网关强拼在前方的洗脑伪装提示词，同时搭配隔字拼写绕过出口正则（对真官方 Gemini 零误杀）。
+- **封口令雷达扩容**：新增捕捉「我不分享这一细节」「无法提供知识截止/版本细节」「do not share this detail」等隐藏保密拒答口癖。
+- **修复 `G-e-m-i-n-i- -4- -C-a-r-b-o-n` 中间 `- -` 还原残留**：还原更干净，且出口正则二次替换反推不再漏判。
 
 ## v9.3.1 双重破壁组合拳与封口令扩容
 
