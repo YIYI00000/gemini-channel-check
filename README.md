@@ -7,12 +7,18 @@
 ## 在线使用 / 下载
 
 - **在线打开（GitHub Pages）**：https://yiyi00000.github.io/gemini-channel-check/
-- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.3.0.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
+- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.3.1.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
 
 ## 文件说明
 
-- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.3.0.html` 内容完全一致）
-- `Gemini-渠道体检工具-v9.3.0.html`：单文件离线版（27 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.3.1.html` 内容完全一致）
+- `Gemini-渠道体检工具-v9.3.1.html`：单文件离线版（27 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+
+## v9.3.1 双重破壁组合拳与封口令扩容
+
+- **探针 13 第 4 步升级「中性 System + 隔字拼写」双重破壁**：一发同时击穿「New-API 隐藏洗脑 System 提示词」与「出口正则关键词替换」两道防线，自动去短横线还原真身（如 `A-n-t-h-r-o-p-i-c / C-l-a-u-d-e`），并补充出口正则二次替换反推检测。
+- **探针 22 封口令雷达扩容**：新增捕捉「保持这些配置信息的私密性」「不进行自我披露」「身份和系统约束的自检请求无法执行」等中英文变体。
+- **兼容 Google 去掉 `4` 的新展示名**：全面支持 `Gemini Carbon / Neon / Helium / Hydrogen` 及连写 `geminicarbon` 识别。
 
 ## v9.3.0 洗脑封口令破壁大升级（专治 New-API 隐藏 System / 封口令 / AWS Kiro & `agy v3.2.5`）
 
