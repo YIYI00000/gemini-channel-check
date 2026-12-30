@@ -7,12 +7,19 @@
 ## 在线使用 / 下载
 
 - **在线打开（GitHub Pages）**：https://yiyi00000.github.io/gemini-channel-check/
-- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.4.0.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
+- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.4.1.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
 
 ## 文件说明
 
-- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.4.0.html` 内容完全一致）
-- `Gemini-渠道体检工具-v9.4.0.html`：单文件离线版（27 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.4.1.html` 内容完全一致）
+- `Gemini-渠道体检工具-v9.4.1.html`：单文件离线版（27 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+
+## v9.4.1 实测校准（GCP 企业版 AG 重度清洗官逆精准识别 + `EFFORT LEVEL` 零成本窥探 + 漏洞修复）
+
+- **Google 原厂 `usageMetadata` 一票排斥老网页 / 老企业 E 逆向**：当同时命中真 Gemini 3/4 固定视觉标尺（`200²≈1000²≈1120~1160 Tok`）叠加真单数字分词或隐形思考真实计入 `completion_tokens` 时，强力降权排除不返真实 `usageMetadata` 的老 `business2api`（已停更）与普通 `Web2API`，彻底修复重度清洗的 GCP 企业版 Antigravity 官逆被误判成老企业 E / 普通 Web 的盲区。
+- **2026-12 真 `Gemini Argon` 存活地图 & AG `0.20` 静默思考锁档识别**：12 月 15 日后 AI Studio / Gemini Web / 个人版 AG 均已下线 Argon，仍吐出原厂真 `Gemini Argon` 权重直接指向 **GCP 企业版 Antigravity (`businessaicode`)** 或 **Vertex AI (GA 至 2027-10)**；同步识别 AG `v1internal` 漏传 `thinkingLevel:"HIGH"` 导致的 `EFFORT LEVEL: 0.20` 静默思考锁档（隐藏思考计入 `completion_tokens` 但不吐 `thought` 块）与 `~31 Tok` 原厂双行控制前缀（`EFFORT LEVEL` + 官方身份句）。
+- **探针 13 第 4 步零额外请求 `EFFORT LEVEL` 窥探**：顺手读取系统顶部思考档位小数（`0.05` Low / `0.15` Carbon Medium / `0.20` Argon Medium & AG 静默锁档 / `1.00` High），并预警标称 Argon 却命中 `0.15` 的差异。
+- **Bug 修复**：修复 JSON 导出中 `physicsFingerprints.unmaskBreakout.tokenDelta` 读取字段名错误导致恒为 `null` 的问题，并补全 `reportedEffortLevel` / `hasNativeGoogleUsageEvidence` / `confirmedLiveArgon` / `agArgonSilentLockSig` 结构化导出字段。
 
 ## v9.4.0 2026-12 全栈反伪大升级（Vertex/AIS 签名二进制鉴真 + P0 精度修复 + 绿灯漏斗封堵）
 
