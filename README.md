@@ -7,12 +7,25 @@
 ## 在线使用 / 下载
 
 - **在线打开（GitHub Pages）**：https://yiyi00000.github.io/gemini-channel-check/
-- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.4.1.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
+- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.5.0.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
 
 ## 文件说明
 
-- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.4.1.html` 内容完全一致）
-- `Gemini-渠道体检工具-v9.4.1.html`：单文件离线版（27 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.5.0.html` 内容完全一致）
+- `Gemini-渠道体检工具-v9.5.0.html`：单文件离线版（29 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+
+## v9.5.0 跨年末全栈补漏大升级（29 项全栈探针 · 撞墙逼供 + A/B 阴阳路由 + 静默思考全探针校准）
+
+- **新增探针 28：🧱 输出上限撞墙逼供（`max_tokens=9999999`，默认开启 · ~0–10 Tok）**：发合法超大 `max_tokens` 触发上游原生边界校验，直接逼出底层真实输出上限（Gemini 4/2.5 `65536` / `1048576` vs Claude `64000` / `32000` vs DeepSeek `8192`）与原厂报错模型名/域名（直泄异族模型名如 `claude-sonnet-5-6` 即实锤跨族套壳，纯数字上限则温和预警防误杀；同步识别网关静默钳制返回 `200` 与 AG `businessaicode` / `loadCodeAssist` 线索）。
+- **新增探针 29：🎭 A/B 关键词防测分流（默认关闭 · 可手动开启 / 极限深度一键拉满）**：用「A 轮明问身份/截止日期诱饵」对比「B 轮日常无敏生活题」双路流式实测，专杀「检测到你是谁/cutoff 就切官 Key，日常聊天暗切廉价/假模型」的阴阳路由网关；结合静默思考估算与官方路由迁移白名单避免误报。
+- **4 项关键 Bug & 盲区根治**：
+  - **探针 22 第 3 路 `/v1beta` 补齐 `x-goog-api-key` 认证兜底**：`Bearer` 遇 `401/403` 自动切换 Google AI Studio 官方 `x-goog-api-key` 请求头重试，彻底解决官 Key 在 `/v1beta` 强抓思维链失败的问题；
+  - **静默思考计费全探针拉齐**：新增统一 `extractEffectiveThinkingTokens` 估算器并接入探针 2 / 8 / 20 / 23，当 `reasoning_tokens=0` 但 `completion_tokens` 远超可见正文字数（如 AG Argon `0.20` 静默锁档）时，防止被误判为假流式瞬吐、降档或网关清洗；
+  - **修复 JSON 导出字段笔误**：修正 `physicsFingerprints.g4Dna.n2ProxyFanout` 错读字段名导致恒为 `false` 的 Bug（已改为 `g4Data.isN2Fanout`），并补齐 `maxWall` / `abTrap` 与 `hasRedactedThinking` 结构化导出；
+  - **细节打磨**：`parsePrefixes` 补齐 `argon-n` AG 尾缀、`getNativeGeminiUrl` 兼容剥离 `/api/v3` 等带版本号前缀、修正探针 13 进度文案（`1/4`、`2/4`）与历史文案对齐。
+- **2026-12 月底最新逆向与官方指纹（0 额外请求）**：
+  - 接入 **Antigravity 2.42 / `agy` Unified OAuth**（`GOOGLE_TOS_NOT_SUPPORTED_BY_CLIENT`、`X-Aicode-Account-Track`、`loadCodeAssist`、`fetch_config failed`、`g1-plus-tier`）与 **Sub2API `v0.2.31~0.2.33`**（`composite_no_available_accounts`、`openai_first_output_timeout_max_switches`、`invalid_encrypted_content`、`redacted_thinking` 思考块透传识别）；
+  - 同步 2026-12 月底竞品/官方路由特征：`Claude 5.6`、`GLM-5.4 / 5.3-FlashX`、`Kimi K3 / K3.1 / K2.7`、`MiniMax M4`，以及官方白名单 `gemini-omni-1.1-flash → gemini-omni-1.2-flash`。
 
 ## v9.4.1 实测校准（GCP 企业版 AG 重度清洗官逆精准识别 + `EFFORT LEVEL` 零成本窥探 + 漏洞修复）
 
