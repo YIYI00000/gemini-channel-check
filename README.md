@@ -7,12 +7,18 @@
 ## 在线使用 / 下载
 
 - **在线打开（GitHub Pages）**：https://yiyi00000.github.io/gemini-channel-check/
-- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.6.0.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
+- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.6.1.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
 
 ## 文件说明
 
-- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.6.0.html` 内容完全一致）
-- `Gemini-渠道体检工具-v9.6.0.html`：单文件离线版（29 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.6.1.html` 内容完全一致）
+- `Gemini-渠道体检工具-v9.6.1.html`：单文件离线版（29 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+
+## v9.6.1 跨年一手指纹补强（开源 GE 坐席池网关 `Jupiter` / `workbuddy` / `emulated-antigravity` 全收录 · 0 额外 Token）
+
+- **响应头与工具 ID 100% 硬锁定**：响应头白名单新增捕获 `Bright-Liu/Jupiter` 生产级 GE `streamAssist` 网关专属头（`x-jupiter-dropped-params`、`x-jupiter-tool-calling`），探针 6 新增捕获专属模拟工具 ID 前缀 `call_jup_`，命中直接 100% 一票锁定 `enterprise_e`；
+- **探针 6 模拟工具围栏泄露抓捕**：新增识别 `[[LOCAL_ACTION]]`（`workbuddy-streamassist`）、```` ```jupiter-tool-call ```` / `JUPITER_TOOL_SIM_V1`（`Bright-Liu/Jupiter`）与 ```` ```call ````（`emulated-antigravity` 高校 GE 网页逆向）纯文本围栏泄露；
+- **探针 10 / 11 / 28 报错指纹扩容 & 渠道文案对齐**：补齐 `orphan_tool_message`、`caller_rpm_limit_exceeded`、`caller_concurrency_limit_exceeded`、`admission_store_unavailable`，并将 `enterprise_e` 渠道名称同步涵盖 `:streamAssist` 云端逆、新版企业/高校网页端与 Vertex企业。
 
 ## v9.6.0 跨年实战反伪大升级（GCP `Gemini Enterprise :streamAssist` 云端逆 / Vertex企业专属鉴真 + 超光速关键词本地熔断抓捕）
 
