@@ -7,12 +7,25 @@
 ## 在线使用 / 下载
 
 - **在线打开（GitHub Pages）**：https://yiyi00000.github.io/gemini-channel-check/
-- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.5.0.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
+- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.6.0.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
 
 ## 文件说明
 
-- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.5.0.html` 内容完全一致）
-- `Gemini-渠道体检工具-v9.5.0.html`：单文件离线版（29 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.6.0.html` 内容完全一致）
+- `Gemini-渠道体检工具-v9.6.0.html`：单文件离线版（29 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+
+## v9.6.0 跨年实战反伪大升级（GCP `Gemini Enterprise :streamAssist` 云端逆 / Vertex企业专属鉴真 + 超光速关键词本地熔断抓捕）
+
+- **GCP `Gemini Enterprise (:streamAssist)` 云端逆 / Vertex企业复合共振引擎（0 额外 Token）**：
+  - 精准识别 2026-12 底全网爆发的低倍率/按次云端逆与「Vertex企业」渠道（底层走 `discoveryengine.googleapis.com :streamAssist` 席位/试用按次配额池，支持 `3.1-pro / 3.7 / 3.8 / 4-argon / 4-carbon / 4-neon / 4-helium / 4-hydrogen` 全家桶）；
+  - 通过 **假 `chars/4` 估算 + 非官方固定一口价视觉计费（探针 25 新增 `synthetic_flat_vision`，如双图恒扣 `782` 对应 `addContextFile` 写死常量）+ 全参静默吞参 + 绕签模拟 Tools + 0 思考大块节拍缓吐** 多维共振，精准将 `enterprise_e` 推举为 Top 1，并把 2026-12 真 Argon 存活地图升级为 **Vertex AI / GCP 企业版 AG / GCP `streamAssist` 云端逆** 三足鼎立（彻底防误归企业版 AG）。
+- **超光速关键词本地熔断 & 硬编假官方话术抓捕雷达**：
+  - 流式执行器与探针 29 实时监测非物理瞬时回复（`2500+ tok/s` 或 `<180ms` 秒吐全文）、`prompt_tokens` 异常塌缩及典型硬编话术（`Official IAM Key`、Argon 伪造 `us-central1` 端点、`通过标准的 Google API 直接运行`），命中直接红牌封堵 Layer 1 绿灯；
+  - 探针 29（A/B 照妖镜，默认关闭）A 轮诱饵题同步覆盖 `模型 ID / 思考链 / Vertex / AI Studio` 高频拦截词。
+- **中文按量虚标（13w→23w）预警 + 封口令/报错指纹扩容（0 额外请求）**：
+  - 探针 24 在 `chars/4` 估算且 60 汉字实扣 `≥1.25 Tok/字`（如实测 `1.42 Tok/字`）时自动提示长文约 `1.77x` 膨胀（13 万中文上下文会记成 ~23 万，建议优先按次）；
+  - 探针 13 & 22 封口令雷达扩容（「涉及内部系统配置无法披露」「由 Google 在我的系统配置中设定的身份标识」）并新增同源死板括弧报简历口癖雷达（`Gemini 4 Argon（模型 ID：gemini-4-argon）`）；
+  - 探针 10 / 11 / 28 报错指纹库补齐 `discoveryengine.googleapis.com`、`streamAssist`、`addContextFile`、`assistSkippingMode`、`NON_ASSIST_SEEKING_QUERY_IGNORED`。
 
 ## v9.5.0 跨年末全栈补漏大升级（29 项全栈探针 · 撞墙逼供 + A/B 阴阳路由 + 静默思考全探针校准）
 
