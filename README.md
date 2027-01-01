@@ -7,12 +7,27 @@
 ## 在线使用 / 下载
 
 - **在线打开（GitHub Pages）**：https://yiyi00000.github.io/gemini-channel-check/
-- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.6.1.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
+- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.7.0.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
 
 ## 文件说明
 
-- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.6.1.html` 内容完全一致）
-- `Gemini-渠道体检工具-v9.6.1.html`：单文件离线版（29 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.7.0.html` 内容完全一致）
+- `Gemini-渠道体检工具-v9.7.0.html`：单文件离线版（31 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+
+## v9.7.0 2027 元旦大升级（31 项全栈探针 · 云端逆 / 商业池 / New-API 洗头全穿透物理照妖镜）
+
+- **新增探针 30：🕵️「3 轮锚点历史篡改」Session 缓存池照妖镜（默认开启 · ~150 Tok）**：
+  - 基于对 `yukkcat/gemini-business2api`（哈希 `messages[:3]`）、`workbuddy`（最长前缀匹配）、`Bright-Liu/Jupiter`、`Gemini-Enterprise-Bridge` 与商业云端逆池的源码审计，设计 **3 轮锚点篡改法**：第 3 轮保持前 3 条 `[u1, a1, u2]` 纹丝不动，仅把第 2 轮 `assistant` 回复里的暗号偷偷篡改为另一种水果并追问；
+  - 真无状态官方 API 必然如实回答篡改后的新水果；任何服务端复用聊天室 Session 的云端逆 / Web2API / 浏览器桥接都会穿帮答出旧房间记忆，**100% 穿透 New-API 洗头与假 Usage，对无状态 API 零误杀**。
+- **新增探针 31：✂️「18KB 首轮 User 暗号失忆」长文截断照妖镜（默认关闭 · 约 5K–6K Tok，可手动开启 / 极限深度拉满）**：
+  - 针对 `Bright-Liu/Jupiter` `truncateSegments()` 保留短 `system` 先砍首条 `user` 的 16384B 截断策略，精准将随机暗号埋在 **第 1 条 `user` 消息** 中并填充常规日志至 `~19KB`；
+  - 命中 `……（更早的历史消息已截断）……`（`QUERY_TEXT_TRUNCATION_MARKER`）直接 **100% 一票锁定 `enterprise_e`**；仅失忆则强告警假长上下文阉割 / RAG 切片漏抽，并同步给出酒馆/RP/长文防截断避坑建议。
+- **核弹级发现 · 击穿 `QuantumNous/new-api` `tokenkit` 替补假 1120 视觉伪装（0 额外 Token）**：
+  - 溯源 `new-api` 源码发现：上游云端逆（如 `Jupiter` 严禁伪造 Usage）不返 `usage` 时，New-API 会用本地 `tokenkit` 兜底伪造——其 `image.go` 对 `gemini-3*/4*` 写死 `1120` 假视觉 Token（极易骗过视觉标尺），但 `tokenkit.go` 把一整串连续 300 位随机数字合并算作 1 个数字段（`Δdigits ≈ 0~6`，同时 60 汉字 `Δcjk ≈ 56`）；
+  - 探针 24 修复 `digTok <= baseTok` 早退盲区并精准捕获该特征（`isNewApiTokenkitSynth`），叠加探针 25 出现 `1120` 时自动封杀「假 1120」不再给官方/AG 加分，反手直接揭穿「New-API 洗头 + 无 Usage 云端逆/Web2API」！
+- **非流式响应头穿透 + 零额外 Token 深度指纹全补齐**：
+  - 依托 `new-api` `IOCopyBytesGracefully` 非流式透传上游头机制，探针 6 / 17 / 25 / 30 / 31 全量回收非流式响应头并汇总至评分引擎，穿透采集 `x-goog-request-id`（探针 17 核验 `== responseId` 作 2026-12-26 Google GA 正向官直连铁证）与 `x-jupiter-correlation-id / attempt-id / round-id / dropped-params`（缺失永不扣分）；
+  - 探针 25 新增识别发图返回 HTTP 400/422 `image_input_unsupported` / `addContextFile` 拒图；拉取 `/v1/models` 零成本捕获 Jupiter `modalities` / `agy-shell` `input_modalities`；流式探针补齐尾部孤儿 `---` 与 HTTP 200 空流 `SKIPPED`；探针 6 / 10 / 11 / 28 补全 `streamAssist 调用失败`、`通道已冻结`、`invalid_tool_schema`、`schema_too_large`、`本地任务指令生成模式`、A2A `a2a/v1/message:stream` 与 `Gemini-Enterprise-Bridge` 特征。
 
 ## v9.6.1 跨年一手指纹补强（开源 GE 坐席池网关 `Jupiter` / `workbuddy` / `emulated-antigravity` 全收录 · 0 额外 Token）
 
