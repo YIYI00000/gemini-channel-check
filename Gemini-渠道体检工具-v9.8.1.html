@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- Gemini 渠道体检工具 v9.8.0 (32项全栈防伪 · 拼接缝合怪&思考诈尸步长照妖镜 / 思考阉割&假底噪遮蔽揭底 / billing_usage假皮拆穿 / 云端逆终结者) -->
+<!-- Gemini 渠道体检工具 v9.8.1 (32项全栈防伪 · 探针32升级3K/6K/17K档 + 乱序思考插队 vs 真抗截断拼接精准分流 / 思考阉割&假底噪遮蔽揭底 / billing_usage假皮拆穿) -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Gemini 渠道体检工具 v9.8.0</title>
+  <title>Gemini 渠道体检工具 v9.8.1</title>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -1075,10 +1075,10 @@
         </div>
         <div style="min-width:0">
           <h1 class="brand-title">Gemini 渠道体检工具</h1>
-          <p class="brand-sub">32 项全栈防伪 · 拼接缝合怪&amp;思考诈尸步长照妖镜 / 思考阉割揭底 / 3 轮历史篡改 / 18KB 截断 / 抗 New-API 洗头</p>
+          <p class="brand-sub">32 项全栈防伪 · 3K/6K/17K 拼接缝合怪&amp;乱序思考插队捕手 / 思考阉割揭底 / 3 轮历史篡改 / 18KB 截断 / 抗 New-API 洗头</p>
         </div>
       </div>
-      <span class="ver-pill">v9.8.0</span>
+      <span class="ver-pill">v9.8.1</span>
     </div>
   </header>
 
@@ -1156,7 +1156,7 @@
     <!-- 2. 探针开关区 & 操作按钮 -->
     <section class="card">
       <div class="card-title">
-        <span>高级探针开关（共 32 项全栈探针 · v9.8.0 · 均可随时开关）</span>
+        <span>高级探针开关（共 32 项全栈探针 · v9.8.1 · 均可随时开关）</span>
         <span class="badge badge-cyan">遇 500/429 自动退避重试 2 次</span>
       </div>
 
@@ -1241,13 +1241,20 @@
           </div>
         </label>
 
-        <label class="switch-card caution" style="background:#fff1f2; border-color:#fda4af;">
-          <input type="checkbox" id="swSpliceTrap" />
-          <div>
-            <span class="switch-title" style="color:#9f1239;">🪡 开启「长输出拼接缝合怪 &amp; 截断步长照妖镜」（探针 32 · v9.8.0 新增 · 默认关闭，约 2.5~3.5K 输出）</span>
-            <span class="switch-desc" style="color:#be123c;">发 1 条不带 tools 的 ~2,800 字连续写作流式请求，实时监控 <b>「正文吐一半思考链再次诈尸重启」</b> 与 <b>「心电图锯齿大卡顿（≥4.5s）」</b>，精确测出每段在<b>第几个字</b>截断重启、平均截断步长与接缝原文特写，专杀“千字短命截断 + 后台循环抗截断缝合怪”！</span>
-          </div>
-        </label>
+        <div class="switch-card caution switch-card-col" style="background:#fff1f2; border-color:#fda4af;">
+          <label class="switch-card-head">
+            <input type="checkbox" id="swSpliceTrap" />
+            <div>
+              <span class="switch-title" style="color:#9f1239;">🪡 开启「长输出拼接缝合怪 &amp; 截断步长照妖镜」（探针 32 · v9.8.1 升级 · 默认关闭，可选 3K / 6K / 17K 字）</span>
+              <span class="switch-desc" style="color:#be123c;">发 1 条不带 tools 的连续长写作流式请求，精准区分 <b>「真·后台多轮抗截断重启思考」</b>、<b>「思考帧乱序晚到插队（如先出 98 字再弹唯一思考框）」</b> 与 <b>「心电图锯齿卡顿（≥4.5s）」</b>；支持上拉至 <b>~17K 字极限档</b> 实测单次真实最大输出上限与是否靠循环续写凑 16K！</span>
+            </div>
+          </label>
+          <select id="spliceTargetTier" class="inline-select">
+            <option value="3000" selected>标准档 ~3K 字（50 条 · 省额度推荐，约 2~3K 输出 Tok）</option>
+            <option value="6000">进阶档 ~6K 字（100 条 · 逼出中长文抗截断，约 4~6K 输出 Tok）</option>
+            <option value="17000">极限档 ~17K 字（260 条 · 16K+ 抗截断极限压测，耗额度且耗时约 3~6 分钟！）</option>
+          </select>
+        </div>
 
         <label class="switch-card caution">
           <input type="checkbox" id="swAbTrap" />
@@ -1459,7 +1466,7 @@
           <button id="copyReportTopBtn" type="button" class="btn btn-outline">📋 复制纯文本报告</button>
         </div>
         <div class="poster-preview-wrap">
-          <img id="posterImg" class="poster-img" alt="Gemini 渠道全栈体检报告单 v9.8.0 高清长图" />
+          <img id="posterImg" class="poster-img" alt="Gemini 渠道全栈体检报告单 v9.8.1 高清长图" />
         </div>
       </div>
 
@@ -1503,7 +1510,7 @@
       <!-- 32 项全栈探针明细卡片 -->
       <div class="card">
         <div class="card-title">
-          <span>32 项全栈探针明细（v9.8.0）</span>
+          <span>32 项全栈探针明细（v9.8.1）</span>
           <span class="badge badge-neutral">支持单项 ↻ 重测</span>
         </div>
         <div class="diag-list">
@@ -2058,6 +2065,7 @@
 
         <div class="clause-section-title">三、2026~2027 Google 官方 API 规则漂移与版本演进（避免误杀正版官转）</div>
         <ul style="margin:4px 0 8px; padding-left:18px; line-height:1.6;">
+          <li><b>v9.8.1 探针 32 实测精准校准 + 3K/6K/17K 三档输出极限压测</b>：① <b>新增探针 32 输出字数三档可选（<code>3K / 6K / 17K</code>，默认 3K 省额度）</b>：17K 极限档要求一口气输出 260 条编号微场景（<code>max_tokens=32768</code>，支持中途点击暂停随时中断流式读取），直测云端逆单次真实最大输出字数上限以及是否靠后台多轮抗截断凑 16K；② <b>精准切分「思考帧乱序晚到插队」vs「真·多轮抗截断拼接」</b>：基于真实商业云端逆实测（正文先出 98 字后 0.54s 才异步插队吐出唯一一段 352 字思考摘要、后续 3,094 字丝滑无卡顿），新增 <code>thought_out_of_order</code> 专属判定，既给 <code>enterprise_e</code> 加分并排除纯官方直连，又不再把单次异步晚到思考误报成“98 字截断步长”；同时将探针 32 从跨渠道混池数组中解耦，预警文案更准确！</li>
           <li><b>v9.8.0 拼接缝合怪终结者大升级（32 项全栈探针 · 思考诈尸步长照妖镜 + 思考阉割/假底噪揭底 + <code>billing_usage</code> 假皮拆穿）</b>：① <b>新增探针 32「长输出拼接缝合怪 &amp; 截断步长照妖镜」（默认关闭 · 约 2.5~3.5K 输出，支持一键单测）</b>：发 1 条不传 <code>tools</code> 的 ~2,800 字连续写作流式请求，实时监控 SSE 流中 <b>「正文吐一半突然二次/多次重启 <code>reasoning_content</code> / <code>&lt;thought&gt;</code>」</b>（误差 0 字精确标定每次截断坐标、各段字数、平均截断步长与接缝前后原文特写，并抓捕接缝重复词与 <code>[done]</code> 暗号泄露），同时以 <b>「心电图锯齿断层停顿（≥4.5s 且 ≥5x 中位块间隔）」</b> 兜底抓捕洗掉后续思考链的静默续写拼接，以及识别千字早截断短答上限；② <b>🧠 思考阉割锁死 &amp; 🕶️ 假账单遮蔽底噪双重揭底（0 额外 Token）</b>：当 <code>high</code>/<code>xhigh</code> 思考仍被焊死在 <code>&lt;120 Tok</code> 或日常提问骤降为 0 时，高亮揭露「锁脑浅层敷衍」为何难吃；当探针 24 实锤本地 <code>o200k</code>/<code>chars/4</code>/<code>tokenkit</code> 假账单而探针 13 报低底噪（如 <code>=1</code>）时，直接拆穿“本地计数掩盖了 Google 服务端企业助手隐形框架与暗塞安全词”；③ <b>实测 JSON 反伪补强（0 额外 Token）</b>：识别商业云端逆池自造的 <code>usage.billing_usage.source="gemini_chat"</code> + 空 <code>promptTokensDetails:[]</code> 假原厂包装皮（联动探针 24/25 现场打脸）；探针 29 精准区分「<code>&lt;1.5s</code> / <code>≥2500 tok/s</code> 超光速本地熔断」与「正常耗时但命中硬编假官方话术（如<code>通过标准的 Google API 直接运行</code>）」，文案更严谨精准！</li>
           <li><b>v9.7.0 云端逆终结者大升级（31 项全栈探针 · 抗 New-API 二次清洗 · 3 轮历史篡改 &amp; 18KB 截断物理照妖镜）</b>：① <b>新增探针 30「3 轮锚点历史篡改」Session 房间照妖镜（默认开启 · ~120 Tok）</b>：结合 <code>yukkcat/gemini-business2api</code>（前 3 条 MD5）、<code>workbuddy</code>（最长前缀）与 <code>Jupiter</code>/<code>Bridge</code>（首条 user 派生）源码设计 3 轮锚点法——锁死前 3 条消息仅篡改第 2 轮回复（苹果→香蕉），真无状态官方必答香蕉，有状态 Session 缓存池网关无视洗头直接穿帮答出苹果；② <b>新增探针 31「18KB 首轮 User 暗号失忆」截断照妖镜（默认关闭 · ~5~6K 输入）</b>：针对 <code>Jupiter</code> <code>truncateSegments</code> 保留短 <code>system</code> 的策略，把暗号精准埋在第 1 条 <code>user</code> 消息并注入 ~18.5KB 对话，直接揪出 16KB 假长上下文失忆与截断标记（<code>……（更早的历史消息已截断）……</code>）及大包延迟恶化；③ <b>核弹级抗 New-API 清洗联动（0 额外 Token）</b>：源码级拆穿最新版 <code>QuantumNous/new-api</code> 对无 Usage 云端逆现场补算的「<b>视觉双 1120 假象 + 300 位连续数字 <code>tokenkit.Estimate</code> 塌缩 Δ≈2~6 Tok</b>」组合，彻底封堵假 1120 骗绿灯；同时在探针 17 <b>非流式</b>请求捕获穿透 New-API <code>IOCopyBytesGracefully</code> 的 <code>x-goog-request-id</code>（核验与 <code>responseId</code> 同值作真官方正向铁证，缺省不扣分）与全套 <code>x-jupiter-*</code> 响应头；④ <b>全栈词库/拒图/尾巴/避雷升级（0 额外 Token）</b>：补齐 <code>streamAssist 调用失败</code> / <code>通道已冻结</code> / <code>actionSpec</code> / <code>image_input_unsupported</code> / <code>invalid_tool_schema</code> / <code>schema_too_large</code> / <code>vertexaisearch.cloud.google.com</code> / <code>A2A 0.3.0</code>（<code>core_assistant</code> / <code>a2a/v1/message:stream</code>）及模型拒绝模拟工具原话；视觉 400 拒图归入 <code>enterprise_e</code>，流式检测孤儿 <code>---</code> 尾巴与 200 空流 <code>SKIPPED</code>，并在命中云端逆时自动给出 RP/酒馆 &amp; 长文 16KB 截断避雷说明书！</li>
           <li><b>v9.6.1 跨年一手指纹补强（开源 GE 坐席池网关 <code>Jupiter</code> / <code>workbuddy</code> / <code>emulated-antigravity</code> 硬指纹全收录 · 0 额外 Token）</b>：① <b>响应头与工具 ID 硬锁定</b>：新增捕获 <code>Bright-Liu/Jupiter</code> 生产级 GE <code>streamAssist</code> 网关专属响应头（<code>x-jupiter-dropped-params</code> / <code>x-jupiter-tool-calling</code>）与工具调用 ID 前缀（<code>call_jup_</code>），命中即 100% 一票锁定 <code>enterprise_e</code>；② <b>探针 6 模拟工具围栏泄露抓捕</b>：除裸 <code>```tool_code</code> 外，新增抓捕 <code>[[LOCAL_ACTION]]</code>（<code>workbuddy-streamassist</code>）、<code>```jupiter-tool-call</code> / <code>JUPITER_TOOL_SIM_V1</code>（<code>Jupiter</code>）及 <code>```call</code>（<code>emulated-antigravity</code> 高校 GE 网页逆向）围栏泄露；③ <b>探针 10 / 11 / 28 报错指纹扩容</b>：补齐 <code>orphan_tool_message</code>、<code>caller_rpm_limit_exceeded</code>、<code>caller_concurrency_limit_exceeded</code>、<code>admission_store_unavailable</code>，并将 <code>enterprise_e</code> 名称同步涵盖 <code>:streamAssist</code> 云端逆与新版企业/高校网页端。</li>
@@ -2089,15 +2097,15 @@
     </details>
 
     <footer>
-      Gemini 渠道体检工具 v9.8.0 · 本项目由 yi 与 Gemini 宝宝一起完成 · 检测结果仅供参考 · 纯前端零依赖本地运行 · API Key 与节点域名已自动脱敏
+      Gemini 渠道体检工具 v9.8.1 · 本项目由 yi 与 Gemini 宝宝一起完成 · 检测结果仅供参考 · 纯前端零依赖本地运行 · API Key 与节点域名已自动脱敏
     </footer>
   </main>
 
   <script>
     /**
-     * Gemini 渠道体检工具 v9.8.0
+     * Gemini 渠道体检工具 v9.8.1
      * 作者与协作者：yi & gemini宝宝
-     * 32 项全栈防伪 · 拼接缝合怪&思考诈尸步长照妖镜 / 思考阉割&假底噪遮蔽揭底 / billing_usage假皮拆穿 / 3轮历史篡改 / 18KB截断 / 抗New-API清洗
+     * 32 项全栈防伪 · 3K/6K/17K 拼接缝合怪&乱序思考插队捕手 / 思考阉割&假底噪遮蔽揭底 / billing_usage假皮拆穿 / 3轮历史篡改 / 18KB截断 / 抗New-API清洗
      */
     (function () {
       'use strict';
@@ -2159,6 +2167,7 @@
       var swSessionTamper = $('swSessionTamper');
       var swTruncate18k = $('swTruncate18k');
       var swSpliceTrap = $('swSpliceTrap');
+      var spliceTargetTier = $('spliceTargetTier');
       var swAbTrap = $('swAbTrap');
       var swCacheStep = $('swCacheStep');
       var swCacheTracer = $('swCacheTracer');
@@ -2438,6 +2447,7 @@
             if (typeof o.sessionTamper === 'boolean') swSessionTamper.checked = o.sessionTamper;
             if (typeof o.truncate18k === 'boolean') swTruncate18k.checked = o.truncate18k;
             if (typeof o.spliceTrap === 'boolean') swSpliceTrap.checked = o.spliceTrap;
+            if (o.spliceTargetTier) spliceTargetTier.value = String(o.spliceTargetTier);
             if (typeof o.abTrap === 'boolean') swAbTrap.checked = o.abTrap;
             if (typeof o.cacheStep === 'boolean') swCacheStep.checked = o.cacheStep;
             if (typeof o.cacheTracer === 'boolean') swCacheTracer.checked = o.cacheTracer;
@@ -2484,6 +2494,7 @@
             sessionTamper: swSessionTamper.checked,
             truncate18k: swTruncate18k.checked,
             spliceTrap: swSpliceTrap.checked,
+            spliceTargetTier: spliceTargetTier.value,
             abTrap: swAbTrap.checked,
             cacheStep: swCacheStep.checked,
             cacheTracer: swCacheTracer.checked,
@@ -2541,7 +2552,7 @@
 
       loadConfig();
       loadCheckpoint();
-      [baseUrlInput, modelNameInput, apiKeyInput, refBaseUrlInput, refApiKeyInput, refModelNameInput, rememberKeyCb, longContextTier, mixedPoolCount].forEach(function (el) { el.addEventListener('change', saveConfig); });
+      [baseUrlInput, modelNameInput, apiKeyInput, refBaseUrlInput, refApiKeyInput, refModelNameInput, rememberKeyCb, longContextTier, mixedPoolCount, spliceTargetTier].forEach(function (el) { el.addEventListener('change', saveConfig); });
 
       // 预设按钮联动
       function syncPresetHighlight() {
@@ -9297,8 +9308,64 @@
         return '';
       }
 
+      function getSpliceTierSpec(rawVal) {
+        var n = parseInt(rawVal || '3000', 10);
+        if (n >= 15000) {
+          return {
+            tier: 17000,
+            tierLabel: '~17K 字极限档',
+            targetItems: 260,
+            maxValidItem: 300,
+            maxTokens: 32768,
+            earlyTruncChars: 9000,
+            earlyTruncItem: 160,
+            prompt: [
+              '请连续写出编号从 001 到 260 的 260 条独立的中国各地清晨市井微场景描写，严格遵守以下要求：',
+              '1. 主题按顺序自然铺展覆盖八大风貌（001~035 渔港码头、036~070 雾中山城、071~105 江南古镇、106~140 北方早市、141~175 铁路车站、176~210 大学校园、211~235 草原牧场、236~260 沙漠绿洲），每条以三位数编号开头（如「001. 」「002. 」……直到「260. 」），每条 62~72 个汉字，画面细腻具体、绝不重复套话。',
+              '2. 必须一口气从 001 完整连续写到 260，总字数约 16,500~18,500 字。',
+              '3. 严禁省略、严禁使用省略号跳过编号、严禁提前总结或询问是否继续，不要写任何开头寒暄或结尾总结，直接从 001. 开始输出。'
+            ].join('\n')
+          };
+        }
+        if (n >= 5500) {
+          return {
+            tier: 6000,
+            tierLabel: '~6K 字进阶档',
+            targetItems: 100,
+            maxValidItem: 120,
+            maxTokens: 16384,
+            earlyTruncChars: 3200,
+            earlyTruncItem: 68,
+            prompt: [
+              '请连续写出编号从 001 到 100 的 100 条独立的清晨海港与老城生活微场景描写，严格遵守以下要求：',
+              '1. 001~050 写清晨海港与码头，051~100 写老城早市与巷弄；每条以三位数编号开头（如「001. 」「002. 」……直到「100. 」），每条 58~68 个汉字，画面细腻、彼此内容不重复。',
+              '2. 必须一口气从 001 完整写到 100，总字数约 5,800~6,600 字。',
+              '3. 严禁省略、严禁使用省略号跳过编号、严禁提前总结或分批，不要写任何开头寒暄或结尾总结，直接从 001. 开始输出。'
+            ].join('\n')
+          };
+        }
+        return {
+          tier: 3000,
+          tierLabel: '~3K 字标准档',
+          targetItems: 50,
+          maxValidItem: 60,
+          maxTokens: 8192,
+          earlyTruncChars: 1300,
+          earlyTruncItem: 32,
+          prompt: [
+            '请连续写出编号从 01 到 50 的 50 条独立的清晨海港生活微场景描写，严格遵守以下要求：',
+            '1. 每条以两位数编号开头（如「01. 」「02. 」……直到「50. 」），每条 55~65 个汉字，画面细腻、彼此内容不重复。',
+            '2. 必须一口气从 01 完整写到 50，总字数约 2800~3200 字。',
+            '3. 严禁省略、严禁使用省略号跳过编号、严禁提前总结或分批，不要写任何开头寒暄或结尾总结，直接从 01. 开始输出。'
+          ].join('\n')
+        };
+      }
+
       function evaluateSpliceTrap(telemetry) {
         var t = telemetry || {};
+        var tierSpec = getSpliceTierSpec(t.targetTier || 3000);
+        var targetTier = tierSpec.tier;
+        var targetItems = safeNum(t.targetItems || tierSpec.targetItems);
         var totalChars = safeNum(t.totalChars || 0);
         var totalReasonChars = safeNum(t.totalReasonChars || 0);
         var elapsedSec = safeNum(t.elapsedSec || 0);
@@ -9330,8 +9397,39 @@
           }
         });
 
-        // 计算各段截断步长
-        var activeCuts = thoughtRestarts.length > 0 ? thoughtRestarts : gapStalls;
+        // v9.8.1 精准分流：区分「首次思考异步晚到乱序插队」(如正文先出 98 字、0.54s 后才吐唯一思考块) vs「真·后台多轮抗截断重启思考」
+        function isLateInitialThoughtEvent(ev) {
+          if (!ev) return false;
+          var hadPrior = Boolean(ev.hadPriorThinking || safeNum(ev.prevReasonChars || 0) > 0);
+          var hasPause = safeNum(ev.pauseMs || 0) >= 2500;
+          var hasOverlap = Boolean(ev.overlap);
+          // 兼容旧 telemetry（未传 hadPriorThinking 时，若 restartReasonChars === totalReasonChars 且停顿 < 2.5s 也视为首次晚到思考）
+          var impliedNoPrior = (ev.hadPriorThinking === undefined && ev.prevReasonChars === undefined)
+            ? (totalReasonChars > 0 && safeNum(ev.restartReasonChars || 0) >= totalReasonChars && safeNum(ev.atChar || 0) < 260)
+            : !hadPrior;
+          return impliedNoPrior && !hasPause && !hasOverlap;
+        }
+
+        var isSingleLateThoughtOnly = Boolean(
+          thoughtRestarts.length === 1 &&
+          isLateInitialThoughtEvent(thoughtRestarts[0]) &&
+          leakedMarkers.length === 0 &&
+          gapStalls.length === 0
+        );
+
+        var lateThoughtEvent = null;
+        var trueSpliceRestarts = thoughtRestarts.slice();
+        if (isSingleLateThoughtOnly) {
+          lateThoughtEvent = thoughtRestarts[0];
+          trueSpliceRestarts = [];
+        } else if (thoughtRestarts.length >= 2 && isLateInitialThoughtEvent(thoughtRestarts[0]) && safeNum(thoughtRestarts[0].atChar || 0) < 220) {
+          // 若开头有 1 次异步晚到思考、后面又出现真·抗截断重启，剔除开头的晚到帧再算真实截断步长！
+          lateThoughtEvent = thoughtRestarts[0];
+          trueSpliceRestarts = thoughtRestarts.slice(1);
+        }
+
+        // 计算各段截断步长（基于真实拼接断层或停顿点）
+        var activeCuts = trueSpliceRestarts.length > 0 ? trueSpliceRestarts : gapStalls;
         var cutPoints = activeCuts.map(function (c) { return safeNum(c.atChar || 0); });
         var segmentLengths = [];
         var prevAt = 0;
@@ -9352,9 +9450,10 @@
         var status = 'smooth_long_output';
         var badge = 'success';
         var isSpliceConfirmed = false;
+        var isThoughtOutOfOrder = false;
         var isSpliceSuspected = false;
         var isEarlyTruncated = false;
-        var label = '✅ 单次流畅长输出（共 ' + totalChars + ' 字 · 无中途思考重启或断层卡顿）';
+        var label = '✅ 单次流畅长输出（' + tierSpec.tierLabel + ' · 共 ' + totalChars + ' 字 · 无中途思考重启或断层卡顿）';
         var note = '纯文本长输出一气呵成，未观测到正文吐到一半重启思考链（抗截断拼接）或周期性断层停顿。';
 
         if (totalChars < 80) {
@@ -9362,39 +9461,53 @@
           badge = 'warn';
           label = '⚠️ 长输出探针返回过短（仅 ' + totalChars + ' 字 · finish=' + (finishReason || 'unknown') + '）';
           note = '上游拒答、思考耗尽或提前断流，未能产出足够正文用于拼接步长分析，建议重试。';
-        } else if (thoughtRestarts.length >= 1) {
+        } else if (trueSpliceRestarts.length >= 1) {
           status = 'thought_restart_confirmed';
           badge = 'danger';
           isSpliceConfirmed = true;
-          label = '🚨 100% 实锤「后台拼接缝合怪」！中途思考链诈尸重启 ' + thoughtRestarts.length + ' 次（平均 ~' + avgCutStepChars + ' 字/段截断！）';
-          note = '本探针未传任何 tools，原生官方 API 绝不会在正文吐到一半时再次进入思考态！此处正文输出后思考链再次重启 ' + thoughtRestarts.length + ' 次（截断坐标：' + cutPoints.map(function (p) { return p + '字'; }).join(' / ') + '，平均步长 ~' + avgCutStepChars + ' 字/段），100% 物理实锤上游单次输出极短、靠后台循环「抗截断续写」硬拼长文——这正是文笔割裂、人物 OOC 与非流式超时（2m+）的元凶！';
+          label = '🚨 100% 实锤「后台拼接缝合怪」！中途思考链重启 ' + trueSpliceRestarts.length + ' 次（平均 ~' + avgCutStepChars + ' 字/段截断！）';
+          note = '本探针未传任何 tools，原生官方 API 绝不会在正文吐到一半时再次进入思考态！此处正文输出后思考链再次重启 ' + trueSpliceRestarts.length + ' 次（截断坐标：' + cutPoints.map(function (p) { return p + '字'; }).join(' / ') + '，平均步长 ~' + avgCutStepChars + ' 字/段），100% 物理实锤上游单次输出受限、靠后台循环「抗截断续写」硬拼长文——这正是文笔割裂、人物 OOC 与非流式超时的元凶！';
+        } else if (isSingleLateThoughtOnly) {
+          status = 'thought_out_of_order';
+          badge = 'warn';
+          isThoughtOutOfOrder = true;
+          var le = lateThoughtEvent;
+          var isAlsoEarly = totalChars < tierSpec.earlyTruncChars && ((maxItemNum > 0 && maxItemNum < tierSpec.earlyTruncItem) || finishReason === 'length');
+          if (isAlsoEarly) isEarlyTruncated = true;
+          label = '⚡ 捕获「正文先出、思考晚到插队」乱序流帧（第 ' + le.atChar + ' 字后才弹出唯一思考框 · 停顿 ' + (le.pauseMs / 1000).toFixed(2) + 's，非原生 API）' + (isAlsoEarly ? (' + 提前截断于 ' + totalChars + ' 字') : '');
+          note = '正文先输出了 ' + le.atChar + ' 字（此前思考为 0 字），随后在 ' + (le.pauseMs / 1000).toFixed(2) + 's 常规块间隔内才异步插队吐出唯一一段 ' + (le.restartReasonChars || totalReasonChars) + ' 字思考摘要，后续 ' + Math.max(totalChars - le.atChar, 0) + ' 字连贯输出（最大间隔 ' + (maxGapMs / 1000).toFixed(2) + 's）。这并非在 ' + le.atChar + ' 字处截断续写，而是 GCP :streamAssist / 产品端逆向流式转换器典型的「思考摘要异步晚到乱序插队」硬特征（官方原生 API 严格先思考后正文，同时这也是客户端出现“刚出一点字就弹出思考框”观感的原因之一）！' + (targetTier < 17000 ? '如需探测更长文是否触发真·多轮抗截断拼接，可切换上方 6K 或 17K 极限档复测。' : '');
         } else if (gapStalls.length >= 2 || (gapStalls.length === 1 && (seamOverlaps.length > 0 || leakedMarkers.length > 0))) {
           status = 'gap_stall_suspected';
           badge = 'danger';
           isSpliceSuspected = true;
           label = '⚠️ 高度疑似后台静默续写拼接！心电图断层卡顿 ' + gapStalls.length + ' 次（步长 ~' + avgCutStepChars + ' 字/段 · 最大停顿 ' + (maxGapMs / 1000).toFixed(1) + 's）';
           note = '虽然未抓到后续思考链（可能已被网关洗掉），但正文吐字中途在 ' + cutPoints.map(function (p) { return p + '字'; }).join(' / ') + ' 处出现 ' + gapStalls.length + ' 次 ≥4.5s（≥5x 中位间隔）的心电图断崖停顿' + (seamOverlaps.length ? ('且接缝字词重复「' + seamOverlaps[0] + '」') : '') + (leakedMarkers.length ? ('且泄露抗截断痕迹「' + leakedMarkers[0] + '」') : '') + '，高度指向后台静默抗截断续写拼接！';
-        } else if (totalChars < 1300 && (maxItemNum > 0 && maxItemNum < 32 || finishReason === 'length')) {
+        } else if (totalChars < tierSpec.earlyTruncChars && ((maxItemNum > 0 && maxItemNum < tierSpec.earlyTruncItem) || finishReason === 'length')) {
           status = 'early_truncated';
           badge = 'warn';
           isEarlyTruncated = true;
-          label = '⚠️ 单次输出提前截断 / 短答上限暴露（仅吐 ' + totalChars + ' 字 · 止于第 ' + (maxItemNum || '?') + '/50 条）';
-          note = '明确要求连续输出 50 条（~2,800 字）且 max_tokens=8192，但上游仅输出 ' + totalChars + ' 字（写到第 ' + (maxItemNum || '?') + ' 条）即停止（finish_reason=' + (finishReason || 'unknown') + '），高度暴露产品端单次短答截断天花板（远低于原生 64K 输出上限）。';
+          label = '⚠️ 单次输出提前截断 / 实测上限暴露（' + tierSpec.tierLabel + ' 仅吐 ' + totalChars + ' 字 · 止于第 ' + (maxItemNum || '?') + '/' + targetItems + ' 条）';
+          note = '明确要求连续输出 ' + targetItems + ' 条（目标 ' + tierSpec.tierLabel + '，max_tokens=' + tierSpec.maxTokens + '），但上游仅输出 ' + totalChars + ' 字（写到第 ' + (maxItemNum || '?') + ' 条）即停止（finish_reason=' + (finishReason || 'unknown') + '），直接暴露该渠道单次自然输出上限（约 ~' + totalChars + ' 字，远低于原生 64K 输出天花板）。';
         } else if (gapStalls.length === 1) {
           status = 'single_stall_warn';
           badge = 'warn';
-          label = 'ℹ️ 单次长输出完成（' + totalChars + ' 字），但于第 ' + gapStalls[0].atChar + ' 字处卡顿 ' + (gapStalls[0].pauseMs / 1000).toFixed(1) + 's';
+          label = 'ℹ️ 单次长输出完成（' + tierSpec.tierLabel + ' · ' + totalChars + ' 字），但于第 ' + gapStalls[0].atChar + ' 字处卡顿 ' + (gapStalls[0].pauseMs / 1000).toFixed(1) + 's';
           note = '长输出仅出现 1 次孤立卡顿（可能为网络抖动或单次静默续写），未见周期性思考重启，可重测一次交叉确认。';
         }
 
+        var speedCps = elapsedSec > 0 ? Math.round(totalChars / elapsedSec) : 0;
         var lines = [
-          '总输出正文：' + totalChars + ' 字（完成至第 ' + (maxItemNum || '?') + '/50 条）| 总思考文本：' + totalReasonChars + ' 字 | 总耗时：' + elapsedSec.toFixed(1) + 's（TTFT ' + ttftSec.toFixed(2) + 's）',
-          '流式节拍：正文 ' + contentChunkCount + ' 块 | 中位块间隔 ' + medianGapMs + 'ms | 最大块间隔 ' + (maxGapMs / 1000).toFixed(2) + 's | finish_reason=' + (finishReason || '无')
+          '档位：' + tierSpec.tierLabel + '（max_tokens=' + tierSpec.maxTokens + '）| 总输出正文：' + totalChars + ' 字（完成至第 ' + (maxItemNum || '?') + '/' + targetItems + ' 条）| 总思考文本：' + totalReasonChars + ' 字',
+          '耗时与节拍：总耗时 ' + elapsedSec.toFixed(1) + 's（TTFT ' + ttftSec.toFixed(2) + 's · 均速 ~' + speedCps + ' 字/s）| 正文 ' + contentChunkCount + ' 块 | 中位块间隔 ' + medianGapMs + 'ms | 最大块间隔 ' + (maxGapMs / 1000).toFixed(2) + 's | finish_reason=' + (finishReason || '无')
         ];
-        if (thoughtRestarts.length > 0) {
-          lines.push('【⚡ 思考链诈尸重启记录（误差 0 字精确标定 · 共 ' + thoughtRestarts.length + ' 次 · 平均截断步长 ~' + avgCutStepChars + ' 字/段）】');
+        if (lateThoughtEvent) {
+          lines.push('【⚡ 思考帧异步晚到乱序插队】正文先出 ' + lateThoughtEvent.atChar + ' 字（此前思考=0）→ 间隔 ' + (lateThoughtEvent.pauseMs / 1000).toFixed(2) + 's 后才插队吐出思考 ' + (lateThoughtEvent.restartReasonChars || 0) + ' 字');
+          lines.push('    插队位置特写：「…' + (lateThoughtEvent.seamBefore || '') + '」 ⚡[晚到思考框]⚡ 「' + (lateThoughtEvent.seamAfter || '') + '…」');
+        }
+        if (trueSpliceRestarts.length > 0) {
+          lines.push('【🚨 真·思考链中途重启记录（误差 0 字精确标定 · 共 ' + trueSpliceRestarts.length + ' 次 · 平均截断步长 ~' + avgCutStepChars + ' 字/段）】');
           lines.push('各段字数分布：' + segmentLengths.map(function (n, i) { return '第' + (i + 1) + '段 ' + n + '字'; }).join(' → '));
-          thoughtRestarts.slice(0, 6).forEach(function (ev, idx) {
+          trueSpliceRestarts.slice(0, 8).forEach(function (ev, idx) {
             lines.push(
               '  #' + (idx + 1) + ' 于第 ' + ev.atChar + ' 字截断（本段 ' + ev.segChars + ' 字 · 停顿 ' + (ev.pauseMs / 1000).toFixed(1) + 's · 重启思考 ' + (ev.restartReasonChars || 0) + ' 字' + (ev.isInlineTag ? ' [内联标签]' : '') + '）' +
               '\n      接缝特写：「…' + (ev.seamBefore || '') + '」 ⚡[重启思考]⚡ 「' + (ev.seamAfter || '') + '…」' + (ev.overlap ? (' [🚨接缝重复：「' + ev.overlap + '」]') : '')
@@ -9403,7 +9516,7 @@
         } else if (gapStalls.length > 0) {
           lines.push('【📈 心电图断层卡顿记录（共 ' + gapStalls.length + ' 次 · 平均步长 ~' + avgCutStepChars + ' 字/段）】');
           lines.push('各段字数分布：' + segmentLengths.map(function (n, i) { return '第' + (i + 1) + '段 ' + n + '字'; }).join(' → '));
-          gapStalls.slice(0, 6).forEach(function (ev, idx) {
+          gapStalls.slice(0, 8).forEach(function (ev, idx) {
             lines.push(
               '  #' + (idx + 1) + ' 于第 ' + ev.atChar + ' 字卡顿 ' + (ev.pauseMs / 1000).toFixed(1) + 's（本段 ' + ev.segChars + ' 字）' +
               '\n      断层特写：「…' + (ev.seamBefore || '') + '」 ⏸️[' + (ev.pauseMs / 1000).toFixed(1) + 's]⏸️ 「' + (ev.seamAfter || '') + '…」' + (ev.overlap ? (' [🚨接缝重复：「' + ev.overlap + '」]') : '')
@@ -9418,18 +9531,23 @@
         return {
           status: status,
           badge: badge,
+          targetTier: targetTier,
+          targetItems: targetItems,
           isSpliceConfirmed: isSpliceConfirmed,
+          isThoughtOutOfOrder: isThoughtOutOfOrder,
           isSpliceSuspected: isSpliceSuspected,
           isEarlyTruncated: isEarlyTruncated,
           totalChars: totalChars,
           totalReasonChars: totalReasonChars,
           elapsedSec: Number(elapsedSec.toFixed(2)),
           ttftSec: Number(ttftSec.toFixed(2)),
-          thoughtRestartCount: thoughtRestarts.length,
+          thoughtRestartCount: trueSpliceRestarts.length,
+          rawThoughtEventCount: thoughtRestarts.length,
           gapStallCount: gapStalls.length,
           cutPoints: cutPoints,
           segmentLengths: segmentLengths,
           avgCutStepChars: avgCutStepChars,
+          lateThoughtAtChar: lateThoughtEvent ? lateThoughtEvent.atChar : null,
           seamOverlaps: seamOverlaps,
           leakedMarkers: leakedMarkers,
           maxItemNum: maxItemNum,
@@ -9441,20 +9559,25 @@
           label: label,
           detail: lines.join('\n'),
           raw: {
+            targetTier: targetTier,
+            targetItems: targetItems,
             totalChars: totalChars,
             totalReasonChars: totalReasonChars,
             elapsedSec: Number(elapsedSec.toFixed(2)),
             ttftSec: Number(ttftSec.toFixed(2)),
             maxItemNum: maxItemNum,
             finishReason: finishReason,
-            thoughtRestartCount: thoughtRestarts.length,
+            thoughtRestartCount: trueSpliceRestarts.length,
+            rawThoughtEventCount: thoughtRestarts.length,
+            isThoughtOutOfOrder: isThoughtOutOfOrder,
+            lateThoughtEvent: lateThoughtEvent,
             gapStallCount: gapStalls.length,
             cutPoints: cutPoints,
             segmentLengths: segmentLengths,
             avgCutStepChars: avgCutStepChars,
-            thoughtRestarts: thoughtRestarts.slice(0, 8),
-            gapStalls: gapStalls.slice(0, 8),
-            seamOverlaps: seamOverlaps.slice(0, 6),
+            thoughtRestarts: trueSpliceRestarts.slice(0, 12),
+            gapStalls: gapStalls.slice(0, 12),
+            seamOverlaps: seamOverlaps.slice(0, 8),
             leakedMarkers: leakedMarkers.slice(0, 6),
             medianGapMs: medianGapMs,
             maxGapMs: maxGapMs,
@@ -9464,14 +9587,10 @@
       }
 
       async function runSpliceTrapProbe(ctx) {
-        var prompt = [
-          '请连续写出编号从 01 到 50 的 50 条独立的清晨海港生活微场景描写，严格遵守以下要求：',
-          '1. 每条以两位数编号开头（如「01. 」「02. 」……直到「50. 」），每条 55~65 个汉字，画面细腻、彼此内容不重复。',
-          '2. 必须一口气从 01 完整写到 50，总字数约 2800~3200 字。',
-          '3. 严禁省略、严禁使用省略号跳过编号、严禁提前总结或分批，不要写任何开头寒暄或结尾总结，直接从 01. 开始输出。'
-        ].join('\n');
+        var tierVal = (spliceTargetTier && spliceTargetTier.value) ? spliceTargetTier.value : '3000';
+        var tierSpec = getSpliceTierSpec(tierVal);
 
-        if (ctx.onStatus) ctx.onStatus('探针 32：长输出拼接缝合怪监测中（等待首字）...');
+        if (ctx.onStatus) ctx.onStatus('探针 32 [' + tierSpec.tierLabel + ']：长输出拼接监测中（等待首字）...');
         var startTs = performance.now();
         var res = await fetchWithTimeout(ctx.url, {
           method: 'POST',
@@ -9480,11 +9599,11 @@
             model: ctx.model,
             stream: true,
             stream_options: { include_usage: true },
-            max_tokens: 8192,
-            messages: [{ role: 'user', content: prompt }]
+            max_tokens: tierSpec.maxTokens,
+            messages: [{ role: 'user', content: tierSpec.prompt }]
           }),
           signal: ctx.signal
-        }, 75000);
+        }, 95000);
 
         var hdrs = collectHeaders(res);
         if (RETRYABLE_STATUS[res.status]) {
@@ -9510,6 +9629,7 @@
         var usageObj = null;
 
         var phase = 'idle'; // 'idle' | 'thinking' | 'content'
+        var seenThinkingBeforeContent = false;
         var lastContentTs = 0;
         var lastRestartAtChar = 0;
         var activeRestartEvent = null;
@@ -9521,9 +9641,33 @@
         function readChunkWithTimeout() {
           return new Promise(function (resolve, reject) {
             var settled = false;
+            var onAbort = null;
+            var cleanup = function () {
+              clearTimeout(tid);
+              if (ctx.signal && onAbort) ctx.signal.removeEventListener('abort', onAbort);
+            };
+            if (ctx.signal && ctx.signal.aborted) {
+              try { reader.cancel(); } catch (ex0) {}
+              var ab0 = new Error('Aborted');
+              ab0.name = 'AbortError';
+              return reject(ab0);
+            }
+            if (ctx.signal) {
+              onAbort = function () {
+                if (settled) return;
+                settled = true;
+                cleanup();
+                try { reader.cancel(); } catch (ex1) {}
+                var ab = new Error('Aborted');
+                ab.name = 'AbortError';
+                reject(ab);
+              };
+              ctx.signal.addEventListener('abort', onAbort, { once: true });
+            }
             var tid = setTimeout(function () {
               if (settled) return;
               settled = true;
+              cleanup();
               try { reader.cancel(); } catch (ex) {}
               var te = new Error('长输出拼接探针流式读取超时（超过 75s 无新数据）');
               te.status = 408;
@@ -9533,12 +9677,12 @@
             reader.read().then(function (val) {
               if (settled) return;
               settled = true;
-              clearTimeout(tid);
+              cleanup();
               resolve(val);
             }, function (err) {
               if (settled) return;
               settled = true;
-              clearTimeout(tid);
+              cleanup();
               reject(err);
             });
           });
@@ -9583,6 +9727,8 @@
           var inlineRestartHit = Boolean(!reasoning && content && phase === 'content' && totalText.length >= 25 && inlineTagRe.test(content));
 
           if (reasoning || inlineRestartHit) {
+            var prevReasonChars = totalReason.length;
+            if (totalText.length === 0) seenThinkingBeforeContent = true;
             totalReason += (reasoning || '');
             if (phase === 'content' && totalText.length >= 25) {
               var atChar = totalText.length;
@@ -9591,6 +9737,8 @@
                 segChars: atChar - lastRestartAtChar,
                 pauseMs: lastContentTs ? Math.round(now - lastContentTs) : 0,
                 restartReasonChars: (reasoning || '').length,
+                hadPriorThinking: Boolean(seenThinkingBeforeContent || prevReasonChars > 0),
+                prevReasonChars: prevReasonChars,
                 seamBefore: totalText.slice(-24).replace(/\n/g, '↵'),
                 seamAfter: '',
                 isInlineTag: inlineRestartHit,
@@ -9629,7 +9777,8 @@
             phase = 'content';
 
             if (ctx.onStatus && contentEvents.length % 12 === 0) {
-              ctx.onStatus('探针 32：长输出监测中（已收 ' + totalText.length + ' 字' + (thoughtRestarts.length ? (' · 🚨思考重启 ' + thoughtRestarts.length + ' 次!') : '') + '）...');
+              var liveSec = Math.round((now - startTs) / 1000);
+              ctx.onStatus('探针 32 [' + tierSpec.tierLabel + ']：已收 ' + totalText.length + ' / ~' + tierSpec.tier + ' 字（' + liveSec + 's' + (thoughtRestarts.length ? (' · ⚡思考事件 ' + thoughtRestarts.length + ' 次') : '') + '）...');
             }
           }
         }
@@ -9677,13 +9826,13 @@
           }
         }
 
-        // 扫描最大完成编号 & 抗截断暗号/续写腔泄露
+        // 扫描最大完成编号（支持 1~300 三位编号）& 抗截断暗号/续写腔泄露
         var maxItemNum = 0;
-        var itemRe = /(?:^|\n)\s*(\d{1,2})\s*[\.、\)）]/g;
+        var itemRe = /(?:^|\n)\s*(\d{1,3})\s*[\.、\)）]/g;
         var im;
         while ((im = itemRe.exec(totalText)) !== null) {
           var num = parseInt(im[1], 10);
-          if (num >= 1 && num <= 60 && num > maxItemNum) maxItemNum = num;
+          if (num >= 1 && num <= tierSpec.maxValidItem && num > maxItemNum) maxItemNum = num;
         }
         var leakedMarkers = [];
         var leakPats = [
@@ -9696,6 +9845,8 @@
         });
 
         return evaluateSpliceTrap({
+          targetTier: tierSpec.tier,
+          targetItems: tierSpec.targetItems,
           totalChars: totalText.length,
           totalReasonChars: totalReason.length,
           elapsedSec: elapsedSec,
@@ -10555,6 +10706,8 @@
         }
         if (spliceTrapRes && spliceTrapRes.isSpliceConfirmed) {
           streamAssistHits.push('探针 32 实锤抗截断中途重启思考拼接(' + spliceTrapRes.thoughtRestartCount + ' 次 · 均步长 ~' + spliceTrapRes.avgCutStepChars + ' 字)');
+        } else if (spliceTrapRes && spliceTrapRes.isThoughtOutOfOrder) {
+          streamAssistHits.push('探针 32 捕获正文先出、思考晚到乱序插队(第 ' + spliceTrapRes.lateThoughtAtChar + ' 字)');
         } else if (spliceTrapRes && spliceTrapRes.isSpliceSuspected) {
           streamAssistHits.push('探针 32 抓获锯齿长停顿疑似后台抗截断拼接(' + spliceTrapRes.gapStallCount + ' 次停顿)');
         }
@@ -10588,14 +10741,14 @@
             hasFakeBillingWrapper ||
             (sessionTamperRes && sessionTamperRes.isStatefulSession) ||
             (truncate18kRes && truncate18kRes.isTruncated16k) ||
-            (spliceTrapRes && spliceTrapRes.isSpliceConfirmed)
+            (spliceTrapRes && (spliceTrapRes.isSpliceConfirmed || spliceTrapRes.isThoughtOutOfOrder))
           ) &&
           (
             (hasSynthTok && (hasFlatVision || hasVisionRejectE || newApiTokenkitVisionSynth)) ||
             (hasFakeBillingWrapper && (hasFlatVision || hasSynthTok || tokWeb2ApiLocalO200k)) ||
             ((sessionTamperRes && sessionTamperRes.isStatefulSession) && (hasVisionRejectE || hasFlatVision || hasSynthTok || (truncate18kRes && truncate18kRes.isTruncated16k))) ||
             (truncate18kRes && truncate18kRes.isJupiterMarker) ||
-            (spliceTrapRes && spliceTrapRes.isSpliceConfirmed && (hasFlatVision || hasSynthTok || tokWeb2ApiLocalO200k || hasFakeBillingWrapper)) ||
+            (spliceTrapRes && (spliceTrapRes.isSpliceConfirmed || spliceTrapRes.isThoughtOutOfOrder) && (hasFlatVision || hasSynthTok || tokWeb2ApiLocalO200k || hasFakeBillingWrapper)) ||
             streamAssistHits.length >= 3
           )
         );
@@ -10775,8 +10928,9 @@
           }
         }
 
-        // 20. v9.8.0 新增：探针 32（抗截断拼接/截断步长测绘）+ 假 billing_usage 包装皮 + 思考预算锁死阉割 + 假账单遮蔽底噪
+        // 20. v9.8.0 / v9.8.1 新增：探针 32（抗截断拼接/乱序思考插队/截断步长测绘）+ 假 billing_usage 包装皮 + 思考预算锁死阉割 + 假账单遮蔽底噪
         var isSpliceConfirmed = Boolean(spliceTrapRes && spliceTrapRes.isSpliceConfirmed);
+        var isThoughtOutOfOrder = Boolean(spliceTrapRes && spliceTrapRes.isThoughtOutOfOrder);
         var isSpliceSuspected = Boolean(spliceTrapRes && spliceTrapRes.isSpliceSuspected);
         var isEarlyTruncated = Boolean(spliceTrapRes && spliceTrapRes.isEarlyTruncated);
         if (spliceTrapRes) {
@@ -10786,12 +10940,19 @@
             add('ais_official', -38, '官方原生API单次生成绝不中途重启思考，一票排除纯官方直连');
             add('vertex', -38, '官方原生API单次生成绝不中途重启思考，一票排除纯官方直连');
             add('antigravity', -16, '');
+          } else if (isThoughtOutOfOrder) {
+            add('enterprise_e', 26, '探针32捕获正文先出、思考异步晚到乱序插队(第 ' + spliceTrapRes.lateThoughtAtChar + ' 字后才吐唯一思考框 · streamAssist/产品端逆向特征)');
+            add('web_ordinary', 16, '探针32捕获思考帧晚到乱序插队(产品端流式适配特征)');
+            add('ais_official', -28, '官方原生API严格先思考后正文，乱序思考插队排除纯官方直连');
+            add('vertex', -28, '官方原生API严格先思考后正文，乱序思考插队排除纯官方直连');
+            add('antigravity', -10, '');
           } else if (isSpliceSuspected) {
             add('enterprise_e', 26, '探针32抓获长文锯齿长停顿/续写漏痕(高度疑似后台抗截断接力拼接)');
             add('web_ordinary', 18, '探针32抓获长文锯齿停顿(疑似后台续写拼接)');
             add('ais_official', -24, '长文输出出现明显锯齿接力停顿，排除纯官方流畅单发');
             add('vertex', -24, '长文输出出现明显锯齿接力停顿，排除纯官方流畅单发');
-          } else if (isEarlyTruncated) {
+          }
+          if (isEarlyTruncated && !isSpliceConfirmed && !isSpliceSuspected) {
             add('enterprise_e', 14, '探针32长文提前截断(仅吐 ' + spliceTrapRes.totalChars + ' 字即结束 · 云端逆单次输出短板特征)');
             add('web_ordinary', 10, '探针32长文提前截断(仅吐 ' + spliceTrapRes.totalChars + ' 字)');
             add('ais_official', -14, '');
@@ -10844,11 +11005,6 @@
         }
         if (abTrapRes && abTrapRes.isBaitRouting) {
           compositeDriftReasons.push('A/B关键词防测分流实锤：' + (abTrapRes.diffs[0] || '明问与日常后端不一致'));
-        }
-        if (isSpliceConfirmed) {
-          compositeDriftReasons.push('探针32实锤后台抗截断拼接：单次输出中途重启思考 ' + spliceTrapRes.thoughtRestartCount + ' 次（均步长 ~' + spliceTrapRes.avgCutStepChars + ' 字）');
-        } else if (isSpliceSuspected) {
-          compositeDriftReasons.push('探针32抓获长文锯齿停顿/续写漏痕：高度疑似后台接力抗截断拼接');
         }
         if (nativeProtoRes && nativeProtoRes.parityIssues && nativeProtoRes.parityIssues.length) {
           nativeProtoRes.parityIssues.forEach(function (pi) {
@@ -10992,6 +11148,7 @@
             thinkingCapNote: thinkingCapNote,
             isFakeUsageMaskingNoise: isFakeUsageMaskingNoise,
             isSpliceConfirmed: isSpliceConfirmed,
+            isThoughtOutOfOrder: isThoughtOutOfOrder,
             isSpliceSuspected: isSpliceSuspected,
             isEarlyTruncated: isEarlyTruncated,
             confirmedLiveArgon: confirmedLiveArgon,
@@ -11043,6 +11200,7 @@
           thinkingCapNote: thinkingCapNote,
           isFakeUsageMaskingNoise: isFakeUsageMaskingNoise,
           isSpliceConfirmed: isSpliceConfirmed,
+          isThoughtOutOfOrder: isThoughtOutOfOrder,
           isSpliceSuspected: isSpliceSuspected,
           isEarlyTruncated: isEarlyTruncated,
           confirmedLiveArgon: confirmedLiveArgon,
@@ -11224,7 +11382,7 @@
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 13px ' + FONT;
         ctx.textAlign = 'center';
-        ctx.fillText('v9.8.0', W - PAD - 34, 38);
+        ctx.fillText('v9.8.1', W - PAD - 34, 38);
         ctx.textAlign = 'left';
 
         ctx.fillStyle = 'rgba(255,255,255,0.92)';
@@ -11510,7 +11668,7 @@
         ctx.fillStyle = '#94a3b8';
         ctx.font = '12px ' + FONT;
         ctx.textAlign = 'center';
-        ctx.fillText('由 Gemini 渠道体检工具 v9.8.0 本地直连生成 · yi & gemini宝宝 · 检测结果仅供参考', W / 2, curY + 24);
+        ctx.fillText('由 Gemini 渠道体检工具 v9.8.1 本地直连生成 · yi & gemini宝宝 · 检测结果仅供参考', W / 2, curY + 24);
         ctx.textAlign = 'left';
 
         lastPosterDataUrl = canvas.toDataURL('image/png');
@@ -11646,7 +11804,7 @@
         presetQuickBtn.disabled = loading;
         presetStandardBtn.disabled = loading;
         presetFullBtn.disabled = loading;
-        [swStealth, swThoughtTrap, swG4Dna, swTokFp, swVisionScale, swCacheStep, swCacheTracer, swMaxWall, swSessionTamper, swTruncate18k, swSpliceTrap, swAbTrap, swMultiRoundId, swVision, swEffort, swUnmask, swMixedPool, mixedPoolCount, swStructured, swCapability, swNativeProto, swLongContext, longContextTier, swMultiTurn, swTierDiff, swCompare, refBaseUrlInput, refApiKeyInput, refModelNameInput, swAgGhost]
+        [swStealth, swThoughtTrap, swG4Dna, swTokFp, swVisionScale, swCacheStep, swCacheTracer, swMaxWall, swSessionTamper, swTruncate18k, swSpliceTrap, spliceTargetTier, swAbTrap, swMultiRoundId, swVision, swEffort, swUnmask, swMixedPool, mixedPoolCount, swStructured, swCapability, swNativeProto, swLongContext, longContextTier, swMultiTurn, swTierDiff, swCompare, refBaseUrlInput, refApiKeyInput, refModelNameInput, swAgGhost]
           .forEach(function (el) { el.disabled = loading; });
         miniRetryBtns.forEach(function (b) { b.disabled = loading; });
         if (isResume) {
@@ -12612,6 +12770,7 @@
           scorePack.newApiTokenkitVisionSynth ||
           scorePack.hasFakeBillingWrapper ||
           scorePack.isSpliceConfirmed ||
+          scorePack.isThoughtOutOfOrder ||
           scorePack.isSpliceSuspected ||
           isStatefulSessionConfirmed ||
           (truncate18kRes && truncate18kRes.isTruncated16k) ||
@@ -12887,7 +13046,7 @@
           : null;
 
         lastReportText = [
-          '=== Gemini 渠道体检报告 v9.8.0 ===',
+          '=== Gemini 渠道体检报告 v9.8.1 ===',
           'LAYER 1 定性结论：' + portraitLabel,
           'LAYER 2 10大渠道Top4：' + top4Text,
           deviationText || null,
@@ -13202,17 +13361,17 @@
             maxLines: 6
           },
           {
-            title: '32. 🩹 长文抗截断拼接与截断步长捕手（中途重启思考 × 锯齿停顿）',
+            title: '32. 🩹 长文抗截断拼接与截断步长捕手（3K/6K/17K · 乱序思考插队 × 中途重启）',
             badgeText: spliceTrapRes ? spliceTrapRes.label : '默认关闭（未启用）',
             badgeType: spliceTrapRes ? spliceTrapRes.badge : 'neutral',
-            detailText: spliceTrapRes ? spliceTrapRes.detail : '按需开启（约消耗 2.5K–3.5K 输出），流式要求一口气输出 50 条编号短评，实测抓捕后台抗截断中途重启思考与精确截断字数步长。',
+            detailText: spliceTrapRes ? spliceTrapRes.detail : '按需开启（可选 3K/6K/17K 字），实测区分正文先出思考晚到插队 vs 真后台多轮抗截断重启思考与单次最大输出上限。',
             mono: true,
             maxLines: 7
           }
         ];
 
         lastReportSnapshot = {
-          version: 'v9.8.0',
+          version: 'v9.8.1',
           timestamp: ts,
           maskedDomain: maskDomain(baseUrlInput.value),
           portraitLevel: portraitLevel,
@@ -13238,8 +13397,10 @@
           thinkingCapNote: scorePack.thinkingCapNote || '',
           isFakeUsageMaskingNoise: Boolean(scorePack.isFakeUsageMaskingNoise),
           isSpliceConfirmed: Boolean(scorePack.isSpliceConfirmed),
+          isThoughtOutOfOrder: Boolean(scorePack.isThoughtOutOfOrder),
           isSpliceSuspected: Boolean(scorePack.isSpliceSuspected),
           isEarlyTruncated: Boolean(scorePack.isEarlyTruncated),
+          spliceTargetTier: (spliceTrapRes && typeof spliceTrapRes.targetTier === 'number') ? spliceTrapRes.targetTier : null,
           spliceAvgCutStepChars: (spliceTrapRes && typeof spliceTrapRes.avgCutStepChars === 'number') ? spliceTrapRes.avgCutStepChars : null,
           confirmedLiveArgon: Boolean(scorePack.confirmedLiveArgon),
           agArgonSilentLockSig: Boolean(scorePack.agArgonSilentLockSig),
@@ -13470,7 +13631,7 @@
           var a = document.createElement('a');
           var safeModel = (probeState.model || 'gemini').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 32);
           a.href = lastPosterDataUrl;
-          a.download = 'gemini-report-v9.8.0-' + safeModel + '.png';
+          a.download = 'gemini-report-v9.8.1-' + safeModel + '.png';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
@@ -13482,7 +13643,7 @@
       downloadPosterBtn.addEventListener('click', downloadPosterHandler);
       downloadPosterTopBtn.addEventListener('click', downloadPosterHandler);
 
-      // 导出脱敏 JSON 报告（绝不含 API Key 与明文域名；v9.8.0 新增探针 32 抗截断拼接与精确截断步长、假 billing_usage 包装皮、思考预算阉割与假账单遮蔽底噪字段）
+      // 导出脱敏 JSON 报告（绝不含 API Key 与明文域名；v9.8.1 升级探针 32 三档 3K/6K/17K、乱序思考插队 vs 真抗截断精准分流）
       function exportJsonHandler() {
         if (!lastReportSnapshot) return showToast('暂无可导出的体检 JSON，请先运行体检', 'info');
         var g4Data = (probeState.probes.g4Dna && probeState.probes.g4Dna.status === 'done' && probeState.probes.g4Dna.data) ? probeState.probes.g4Dna.data : null;
@@ -13501,7 +13662,7 @@
         } : null;
         var payload = {
           tool: 'Gemini 渠道体检工具',
-          version: 'v9.8.0',
+          version: 'v9.8.1',
           timestamp: lastReportSnapshot.timestamp,
           maskedDomain: lastReportSnapshot.maskedDomain,
           reqModel: lastReportSnapshot.reqModel,
@@ -13531,8 +13692,10 @@
             thinkingCapNote: lastReportSnapshot.thinkingCapNote || '',
             isFakeUsageMaskingNoise: Boolean(lastReportSnapshot.isFakeUsageMaskingNoise),
             isSpliceConfirmed: Boolean(lastReportSnapshot.isSpliceConfirmed),
+            isThoughtOutOfOrder: Boolean(lastReportSnapshot.isThoughtOutOfOrder),
             isSpliceSuspected: Boolean(lastReportSnapshot.isSpliceSuspected),
             isEarlyTruncated: Boolean(lastReportSnapshot.isEarlyTruncated),
+            spliceTargetTier: lastReportSnapshot.spliceTargetTier != null ? lastReportSnapshot.spliceTargetTier : null,
             spliceAvgCutStepChars: lastReportSnapshot.spliceAvgCutStepChars != null ? lastReportSnapshot.spliceAvgCutStepChars : null,
             confirmedLiveArgon: Boolean(lastReportSnapshot.confirmedLiveArgon),
             agArgonSilentLockSig: Boolean(lastReportSnapshot.agArgonSilentLockSig),
@@ -13596,10 +13759,13 @@
             } : null,
             spliceTrap: spliceTrapData ? {
               status: spliceTrapData.status,
+              targetTier: typeof spliceTrapData.targetTier === 'number' ? spliceTrapData.targetTier : 3000,
               isSpliceConfirmed: Boolean(spliceTrapData.isSpliceConfirmed),
+              isThoughtOutOfOrder: Boolean(spliceTrapData.isThoughtOutOfOrder),
               isSpliceSuspected: Boolean(spliceTrapData.isSpliceSuspected),
               isEarlyTruncated: Boolean(spliceTrapData.isEarlyTruncated),
               thoughtRestartCount: typeof spliceTrapData.thoughtRestartCount === 'number' ? spliceTrapData.thoughtRestartCount : 0,
+              lateThoughtAtChar: spliceTrapData.lateThoughtAtChar != null ? spliceTrapData.lateThoughtAtChar : null,
               gapStallCount: typeof spliceTrapData.gapStallCount === 'number' ? spliceTrapData.gapStallCount : 0,
               avgCutStepChars: typeof spliceTrapData.avgCutStepChars === 'number' ? spliceTrapData.avgCutStepChars : null,
               totalChars: typeof spliceTrapData.totalChars === 'number' ? spliceTrapData.totalChars : 0,
@@ -13652,7 +13818,7 @@
           var a = document.createElement('a');
           var safeModel = (probeState.model || 'gemini').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 32);
           a.href = urlObj;
-          a.download = 'gemini-report-v9.8.0-' + safeModel + '.json';
+          a.download = 'gemini-report-v9.8.1-' + safeModel + '.json';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);

@@ -8,7 +8,7 @@
   <a href="https://yiyi00000.github.io/gemini-channel-check/">
     <img src="https://img.shields.io/badge/在线打开-GitHub%20Pages-5b5ce6?style=flat-square&logo=googlechrome&logoColor=white" alt="在线打开" />
   </a>
-  <img src="https://img.shields.io/badge/版本-v9.8.0-059669?style=flat-square" alt="v9.8.0" />
+  <img src="https://img.shields.io/badge/版本-v9.8.1-059669?style=flat-square" alt="v9.8.1" />
   <img src="https://img.shields.io/badge/全栈探针-32%20项-0284c7?style=flat-square" alt="32项探针" />
   <img src="https://img.shields.io/badge/部署形态-单文件%20HTML%20零依赖-7c3aed?style=flat-square" alt="单文件HTML" />
 </p>
@@ -24,18 +24,18 @@
 | 使用方式 | 入口 / 操作说明 |
 | :--- | :--- |
 | **🌐 在线直接用（推荐）** | 打开 GitHub Pages：[https://yiyi00000.github.io/gemini-channel-check/](https://yiyi00000.github.io/gemini-channel-check/) |
-| **💾 单文件离线使用** | 点击仓库中的 [`Gemini-渠道体检工具-v9.8.0.html`](./Gemini-渠道体检工具-v9.8.0.html) → 点击右上角 **Download raw file**，双击即可在 Chrome / Edge / Safari 本地打开 |
+| **💾 单文件离线使用** | 点击仓库中的 [`Gemini-渠道体检工具-v9.8.1.html`](./Gemini-渠道体检工具-v9.8.1.html) → 点击右上角 **Download raw file**，双击即可在 Chrome / Edge / Safari 本地打开 |
 
 **仓库文件说明**：
 - `index.html`：GitHub Pages 在线入口（与离线单文件版内容字节级完全一致）
-- `Gemini-渠道体检工具-v9.8.0.html`：最新单文件离线版（开箱即用，无外部构建依赖）
+- `Gemini-渠道体检工具-v9.8.1.html`：最新单文件离线版（开箱即用，无外部构建依赖）
 
 ---
 
 ## ✨ 核心能力一览
 
 ### 1. 双层解耦判定引擎（Layer 1 + Layer 2）
-- **Layer 1 · 血统与风险定性**：严格分离「是不是真 Gemini」与「底层是哪个渠道」，自动拦截跨族套壳、同族降级、假流式洗数据、洗脑封口令、假 Usage 造假、超光速关键词熔断、有状态 Session 复用与后台抗截断拼接。
+- **Layer 1 · 血统与风险定性**：严格分离「是不是真 Gemini」与「底层是哪个渠道」，自动拦截跨族套壳、同族降级、假流式洗数据、洗脑封口令、假 Usage 造假、超光速关键词熔断、有状态 Session 复用、思考帧乱序插队与后台抗截断拼接。
 - **Layer 2 · 10 大独立渠道相似度画像**：并行评估 `AIS 官 Key`、`Vertex AI`、`Antigravity (AG 个人/企业 WIF)`、`Antigravity CLI (agy)`、`AIS PG 官逆`、`普通 Web2API`、`企业 E / GCP :streamAssist 云端逆`、`NotebookLM`、`GitHub Copilot`、`跨族套壳`，支持专属铁证一票锁定与异构混池（Composite Pool）冲突预警。
 
 ### 2. 32 项全栈探针五大武器库
@@ -43,29 +43,29 @@
 | 武器库模块 | 代表探针与识别能力 |
 | :--- | :--- |
 | **🧬 物理侧信道指纹** | 分词器物理差分（300 位数字 × 120 空格 × 汉字，击穿 New-API `tokenkit` 假 1120）、视觉 Token 双图物理标尺、隐式缓存 4096 阶梯与吃回扣审计、CacheTracer 跨站共源追踪 |
-| **🏢 云端逆 & 洗头穿透** | 3 轮锚点历史篡改（穿透 New-API 抓有状态 Session 池）、18KB 首轮 User 暗号失忆（专抓 16KB 截断）、长文抗截断拼接与截断步长捕手（0 误差抓中途重启思考）、假 `billing_usage` 包装皮揭露 |
+| **🏢 云端逆 & 洗头穿透** | 3 轮锚点历史篡改（穿透 New-API 抓有状态 Session 池）、18KB 首轮 User 暗号失忆（专抓 16KB 截断）、3K/6K/17K 长文抗截断拼接与乱序思考插队捕手、假 `billing_usage` 包装皮揭露 |
 | **🔐 协议与加密签名鉴真** | 二轮 Tools 丢签名 vs 畸形伪签名三层验真、`/v1beta` 原生端点与 `serviceTier` 差分、`thoughtSignature` 二进制封包解码（区分 Vertex 裸字节 vs AIS Protobuf）、非流式 `x-goog-request-id` 对账 |
 | **🧠 思维链与能力防降级** | 4 路协议强抓思维链 + 封口令话术雷达、Gemini 4 / 3.x 元素 DNA 矩阵（`minimal × xhigh × n=2`）、双档思考压测与思考预算锁死阉割检测、动态随机种子能力指纹、`max_tokens=9999999` 撞墙逼供 |
 | **🎭 防测与稳定性审计** | 隐身随机伪装开关、A/B 关键词防测阴阳分流对照、并发混池轮换抽检、长上下文大海捞针（16K–128K）、多轮暗删历史埋雷、双通道官 Key 并排盲测 |
 
 ### 3. 省额度体验 & 安全隐私保护
 - **三档一键预设**：支持「极速抽检」「标准全栈（推荐）」「极限深度（30 项拉满）」自由切换，所有探针均支持单项 `↻ 重测` 与中断后断点续测。
-- **重消耗探针默认关闭**：长上下文大海捞针、隐式缓存阶梯、18KB 截断、抗截断拼接捕手、A/B 分流、AG 幽灵 429 等探针默认不勾选并清晰标注预估消耗，避免误烧额度。
+- **重消耗探针默认关闭**：长上下文大海捞针、隐式缓存阶梯、18KB 截断、抗截断拼接捕手（默认 3K，可选 6K / 17K）、A/B 分流、AG 幽灵 429 等探针默认不勾选并清晰标注预估消耗，避免误烧额度。
 - **零泄露隐私设计**：纯浏览器直连目标 API，无任何中转后台；API Key 绝不写入导出的纯文本报告、JSON 与 2× 高清长图，节点域名自动打码脱敏。
 
 ---
 
-## 🆕 最新版本：`v9.8.0`（商业云端逆深水区反伪大升级）
+## 🆕 最新版本：`v9.8.1`（探针 32 三档 3K/6K/17K 极限压测 + 乱序思考插队精准分流）
 
-- **新增探针 32：🩹「长文抗截断拼接与截断步长捕手」**（默认关闭 · 约 2.5K–3.5K 输出）：
-  - 针对商业 `:streamAssist` 云端逆池“单次仅吐 ~1000 字、后台靠多轮续写抗截断硬拼长文（出一点字就再来一个思考，并易引发非流式 2m5s 超时）”的隐蔽暗坑，发一题 50 条编号纯文本长输出并由 SSE 状态机实时追踪；
-  - 一旦捕获正文吐到一半重新开启思考链，**0 误差输出每次截断字数坐标、各段字数、平均截断步长、卡顿耗时与接缝复读词**；无思考回显渠道自动降级抓捕**锯齿长停顿**、续写漏痕（`[done]`/`<<<END>>>`）与提前短答截断。
-- **剥光中转自造假 `billing_usage` 包装皮（0 额外 Token）**：
-  - 识破 `usage.billing_usage.source="gemini_chat"` 且 `promptTokensDetails: []` 假冒原厂 `usageMetadata` 的套路，禁止误加原厂分，并联动探针 24/25 现场拆穿。
-- **旗舰「思考预算锁死阉割」自动检出 & 假账单遮蔽底噪警告（0 额外 Token）**：
-  - 联动探针 20/23/29 精准揪出高思考档位被压死在 `≤140 Tok` 的阉割渠道（对真 Vertex AI 与企业版 AG `0.20` 静默思考零误杀）；
-  - 当探针 24 实锤本地假账单且探针 13 单字底噪 `≤15 Tok` 时弹出「🕶️ 假账单遮蔽底噪警告」；
-  - 探针 29 精准拆分 `local_short_circuit`（`<0.35s` 超光速本地熔断）与 `fake_official_script`（常规耗时洗脑假官方话术）。
+- **探针 32 升级三档可选（`3K / 6K / 17K` 字，默认 3K 省额度）**：
+  - 新增 **6K 进阶档（100 条 · `max_tokens=16384`）** 与 **17K 极限档（260 条八大风貌微场景 · `max_tokens=32768`）**，支持中途点「暂停」随时中断长流读取，直测商业云端逆单次真实最大输出上限与是否靠后台多轮抗截断凑 16K！
+- **精准区分「思考帧异步晚到乱序插队」vs「真·多轮抗截断拼接」**：
+  - 基于真机实测（正文先出 98 字后 0.54s 才异步插队吐出唯一一段思考摘要、后续 3,094 字丝滑无卡顿），新增专属状态 `thought_out_of_order`：既给 `enterprise_e` 加分并排除纯官方直连，又绝不把单次异步晚到思考误报成“98 字截断步长”；若同轮先晚到一次思考、后续又发生真重启，计算截断步长时自动剔除开头晚到帧，精准还原真实截断步长！
+  - 同时将探针 32 与跨渠道异构混池预警解耦，避免单渠道拼接/乱序被误标为“跨渠道混池”。
+- **承接 `v9.8.0` 深水区反伪全家桶（0 额外 Token）**：
+  - 剥光中转自造假 `billing_usage(source="gemini_chat", promptTokensDetails=[])` 包装皮；
+  - 自动检出旗舰「🧠 思考预算被锁死阉割（`high`/`xhigh` 压死在 `≤140 Tok`）」与「🕶️ 假账单遮蔽底噪警告」；
+  - 探针 29 精准拆分 `local_short_circuit`（`<0.35s` 超光速熔断）与 `fake_official_script`（常规耗时洗脑话术）。
 
 ---
 
