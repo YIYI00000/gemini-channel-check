@@ -7,12 +7,25 @@
 ## 在线使用 / 下载
 
 - **在线打开（GitHub Pages）**：https://yiyi00000.github.io/gemini-channel-check/
-- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.7.0.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
+- **离线下载**：点击仓库中的 `Gemini-渠道体检工具-v9.8.0.html` → 点击右上角 **Download raw file（下载）**，双击即可在任意现代浏览器（Chrome / Edge / Safari）本地打开运行。
 
 ## 文件说明
 
-- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.7.0.html` 内容完全一致）
-- `Gemini-渠道体检工具-v9.7.0.html`：单文件离线版（31 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+- `index.html`：GitHub Pages 在线入口（与 `Gemini-渠道体检工具-v9.8.0.html` 内容完全一致）
+- `Gemini-渠道体检工具-v9.8.0.html`：单文件离线版（32 项全栈探针 + 解耦 10 大渠道评分 + 2x 脱敏长图 + 结构化 JSON 导出）
+
+## v9.8.0 商业云端逆深水区反伪大升级（32 项全栈探针 · 抗截断拼接捕手 × 假账单包装皮 × 思考预算阉割）
+
+- **新增探针 32：🩹「长文抗截断拼接与截断步长捕手」（默认关闭 · 约 2.5K–3.5K 输出，可手动开启 / 极限深度拉满）**：
+  - 针对商业 `:streamAssist` 云端逆池“单次只吐 ~1000 字、后台靠多轮续写抗截断硬拼出长文（出一点字就再来一个思考，同时导致非流式长文 2m5s 超时）”的隐蔽暗坑，设计无工具纯文本 50 条编号长输出任务（`01.`–`50.`，`max_tokens=8192`）；
+  - 实时追踪 SSE 状态机（`idle` / `thinking` / `content`），一旦观测到正文输出到一半**重新开启思考链**（`reasoning_content` / `thinking` / `thought` / `<think>` 二次出现），**0 误差精确记录每次截断字数坐标（如 `986 / 1998 / 2985` 字）、各段长度、平均截断步长（如 `~995 字/次`）、停顿耗时与接缝复读重叠词**，直接实锤后台抗截断拼接；
+  - 同步提供无思考回显渠道兜底：自动捕获**锯齿状长停顿**（`gapMs ≥ max(4500ms, 5×中位间隔)`）与续写泄露标记（`[done]` / `<<<END>>>` / `好的继续为您`），以及无抗截断时的提前短答截断（`<1300 字`）。
+- **剥光中转自造假 `billing_usage` 包装皮（0 额外 Token）**：
+  - 识破商业云端逆在 `usage` 中塞入自造 `billing_usage: { source: "gemini_chat", gemini_usage_metadata: { ..., promptTokensDetails: [] } }` 伪装成原厂 `usageMetadata` 的新套路——禁止其触发 `hasGoogleNative`，并与探针 24（本地 `o200k_base` / `chars/4` / `tokenkit`）或探针 25（一口价视觉如 `768`/`782`）联动实锤假账单包装皮。
+- **旗舰「思考预算锁死阉割」自动检出 & 假账单遮蔽底噪警告（0 额外 Token）**：
+  - 联动探针 20（`high ≤ 140 Tok` 且 `≤ low + 15`）、探针 23（`xhigh ≤ 140 Tok` 且 `≤ minimal + 15`）与探针 29 B 轮，精准检出 `:streamAssist` 吞弃 `thinkingLevel` 导致的思考上限锁死阉割（对真 Vertex AI 与 GCP 企业版 AG `0.20` 静默思考零误杀）；
+  - 当探针 24 已实锤本地估算/造假 Usage 而探针 13 单字底噪 `≤ 15 Tok`（如 `1 Tok`）时，自动提示「🕶️ 假账单遮蔽底噪警告」，提醒不能排除企业框架或中转后台暗塞隐藏提示词；
+  - 探针 29 拆分为 `local_short_circuit`（`<0.35s` 且 `≥2500 tok/s` 超光速本地熔断）与 `fake_official_script`（常规耗时但吐出硬编/洗脑官方直连话术），结论更精准，不误标超光速。
 
 ## v9.7.0 2027 元旦大升级（31 项全栈探针 · 云端逆 / 商业池 / New-API 洗头全穿透物理照妖镜）
 
